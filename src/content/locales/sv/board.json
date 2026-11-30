@@ -16,6 +16,7 @@
   "evilWins": "De onda vinner",
   "playersView": "Spelarvy",
   "revealAll": "Visa alla",
+  "startReveal": "Börja visa",
   "revealSeat": "Visa {name}",
   "revealReminder": "Visa {label}",
   "revealHint": "Tryck på en bricka eller en påminnelse för att visa den för spelarna",

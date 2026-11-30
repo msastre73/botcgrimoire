@@ -54,6 +54,11 @@ test('the players\' view follows the game, hides every character, and shows each
   await button(page, 'Day 1').click()
   await button(page, 'Start').click()
   await expect(players.getByRole('timer')).toBeVisible()
+  // A running countdown takes the middle of the players' screen, large.
+  const reading = await players.getByRole('timer').boundingBox()
+  const viewport = players.viewportSize()
+  expect(Math.abs(reading.x + reading.width / 2 - viewport.width / 2)).toBeLessThan(viewport.width * 0.1)
+  expect(reading.height).toBeGreaterThan(60)
   await page.keyboard.press('Escape')
 
   await seat(page, 0).click()
@@ -95,8 +100,17 @@ test('the players\' view follows the game, hides every character, and shows each
   await expect(players.locator('[data-seat-context-target]').nth(0).locator('[aria-label]').first()).toHaveAttribute('aria-label', /^Seat 1(, |$)/)
   expect((await seatLabels(players)).some(label => characters.some(character => label.includes(character)))).toBe(false)
 
+  // With the players' window open the result offers the reveal. Starting it clears the middle of
+  // both screens, the result moving to the plaque, and greys every token for a tap to turn up.
   const hint = page.getByText('Tap a token or a reminder to reveal it to the players', { exact: true })
   await expect(hint).toBeVisible()
+  await expect(seat(page, 1)).not.toHaveAttribute('aria-label', /^Reveal /)
+  await button(page, 'Start revealing').click()
+  await expect(hint).toHaveCount(0)
+  await expect(button(page, 'Start revealing')).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: 'Evil wins' })).toHaveCount(0)
+  await expect(players.getByRole('status').filter({ hasText: 'Evil wins' })).toHaveCount(0)
+  await expect(players.getByText('Evil wins', { exact: true })).toBeVisible()
   await expect(seat(page, 1)).toHaveAttribute('aria-label', 'Reveal Seat 2')
   await seat(page, 1).click()
   await expect(seat(page, 1)).toHaveAttribute('aria-label', dealt[1])
@@ -112,7 +126,6 @@ test('the players\' view follows the game, hides every character, and shows each
   await expect(playersSeat).toContainText(new RegExp(reminder, 'i'))
   await expect(chip).toHaveAttribute('aria-label', `Remove ${reminder}`)
   await expect(button(page, 'Reveal all')).toBeDisabled()
-  await expect(hint).toHaveCount(0)
   await expect.poll(async () => (await seatLabels(players)).map(label => label.split(', ').slice(0, 2).join(', ')))
     .toEqual(dealt.map(label => label.split(', ').slice(0, 2).join(', ')))
 })

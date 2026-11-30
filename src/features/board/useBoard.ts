@@ -40,6 +40,8 @@ export interface BoardBinding {
   readonly revealed: readonly SeatId[] // after the ending, the seats turned face up for the table
   readonly revealedReminders: readonly EventId[] // and the reminders turned up with them
   readonly reveal: (seats: readonly SeatId[], reminders?: readonly EventId[]) => void
+  readonly revealing: boolean // the reveal has begun, whether or not a token is up yet
+  readonly startReveal: () => void
 }
 
 export const useBoard = (raw: string, replay = false): BoardBinding => {
@@ -148,6 +150,8 @@ export const useBoard = (raw: string, replay = false): BoardBinding => {
     revealed: (open ? session?.game.revealed : undefined) ?? noSeats,
     revealedReminders: (open ? session?.game.revealedReminders : undefined) ?? noReminders,
     reveal: store.reveal,
+    revealing: open && session?.game.revealed !== undefined,
+    startReveal: store.startReveal,
   }
 }
 

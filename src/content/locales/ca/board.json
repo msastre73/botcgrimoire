@@ -16,6 +16,7 @@
   "evilWins": "Guanyen els malvats",
   "playersView": "Vista dels jugadors",
   "revealAll": "Revela-ho tot",
+  "startReveal": "Comença a revelar",
   "revealSeat": "Revela {name}",
   "revealReminder": "Revela {label}",
   "revealHint": "Toca una fitxa o un recordatori per revelar-lo als jugadors",

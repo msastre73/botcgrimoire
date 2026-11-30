@@ -16,6 +16,7 @@
   "evilWins": "ฝ่ายร้ายชนะ",
   "playersView": "หน้าจอสำหรับผู้เล่น",
   "revealAll": "เปิดเผยทั้งหมด",
+  "startReveal": "เริ่มเปิดเผย",
   "revealSeat": "เปิดเผย {name}",
   "revealReminder": "เปิดเผย {label}",
   "revealHint": "แตะโทเคนหรือตัวช่วยจำเพื่อเปิดเผยให้ผู้เล่นเห็น",

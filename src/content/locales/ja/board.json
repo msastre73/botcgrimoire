@@ -16,6 +16,7 @@
   "evilWins": "悪陣営の勝利",
   "playersView": "プレイヤー用画面",
   "revealAll": "すべて公開",
+  "startReveal": "公開を始める",
   "revealSeat": "{name}を公開",
   "revealReminder": "{label}を公開",
   "revealHint": "トークンかリマインダーをタップしてプレイヤーに公開",

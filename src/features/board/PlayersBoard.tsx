@@ -12,6 +12,7 @@ import { useStore } from '../../store'
 import { palette, space, type } from '../../ui/theme'
 import { PlayersStage } from './PlayersStage'
 import { usePlayersSnapshot } from './usePlayersSnapshot'
+import { announceWindow } from './viewers'
 
 export const PlayersBoard = ({ id }: { readonly id: string }) => {
   const store = useStore()
@@ -28,6 +29,8 @@ export const PlayersBoard = ({ id }: { readonly id: string }) => {
   }, [id, open, focused])
   // A screen the table watches should not go dark mid-day.
   useKeepAwake(undefined, { suppressDeactivateWarnings: true })
+  // The board hears that this window is open, and offers the reveal.
+  useEffect(() => announceWindow(id), [id])
   const taken = usePlayersSnapshot(id)
   if (!taken) return <View style={[styles.message, { backgroundColor: palette.felt }]}>
     <Text style={[type.text.body, { color: palette.muted }]}>{store.t(missing ? 'board.missing' : 'common.loading')}</Text>

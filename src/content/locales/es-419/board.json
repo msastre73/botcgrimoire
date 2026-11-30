@@ -16,6 +16,7 @@
   "evilWins": "Ganan los malvados",
   "playersView": "Vista de los jugadores",
   "revealAll": "Revelar todo",
+  "startReveal": "Empezar a revelar",
   "revealSeat": "Revelar a {name}",
   "revealReminder": "Revelar {label}",
   "revealHint": "Toca una ficha o un recordatorio para revelarlo a los jugadores",

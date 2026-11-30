@@ -19,7 +19,7 @@ counting while the app is closed. The bag holds the
 tokens between Open grimoire and the deal; taking one appends nothing, and
 [the deal](#the-cursor) removes the bag. The revealed seats and reminders list the tokens the Storyteller has
 turned face up after the ending, for [the players' view](model.md#the-players-view). Saving them
-lets that window, which only reads, follow the reveal, and a reload keep it. They belong to one
+lets that window, which only reads, follow the reveal, and a reload keep it. An empty list is a reveal begun with nothing turned up yet. They belong to one
 ending: undoing it or ending again clears them, while undoing a later edit leaves them alone.
 
 ## Where it lives

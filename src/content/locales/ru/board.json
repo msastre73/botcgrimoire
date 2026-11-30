@@ -16,6 +16,7 @@
   "evilWins": "Победа Зла",
   "playersView": "Экран для игроков",
   "revealAll": "Открыть все",
+  "startReveal": "Начать раскрытие",
   "revealSeat": "Открыть: {name}",
   "revealReminder": "Открыть: {label}",
   "revealHint": "Нажмите на жетон или метку, чтобы открыть их игрокам",

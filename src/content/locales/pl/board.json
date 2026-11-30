@@ -16,6 +16,7 @@
   "evilWins": "Wygrywa zło",
   "playersView": "Widok dla graczy",
   "revealAll": "Odkryj wszystkie",
+  "startReveal": "Zacznij odkrywać",
   "revealSeat": "Odkryj: {name}",
   "revealReminder": "Odkryj: {label}",
   "revealHint": "Dotknij żetonu lub przypominajki, aby odkryć je graczom",

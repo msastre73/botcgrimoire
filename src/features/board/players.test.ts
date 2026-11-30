@@ -121,3 +121,9 @@ describe('a snapshot from another device', () => {
     for (const value of [null, 'text', { seats: [] }, { seats: [], clock: { phase: 'lunch' } }]) expect(readSnapshot(value)).toBeUndefined()
   })
 })
+
+test('the snapshot says when the reveal has begun', () => {
+  const { g, log } = table().night(1).add(() => ended).build()
+  expect(playersSnapshot(g, log, { locale: 'en', colour: 'forest', now: 0 }).revealing).toBeUndefined()
+  expect(playersSnapshot(g, log, { locale: 'en', colour: 'forest', revealed: [], now: 0 }).revealing).toBe(true)
+})

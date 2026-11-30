@@ -116,6 +116,7 @@ export interface PlayersSnapshot {
   readonly alive: number // at the count the table knows: by night, as at dusk
   readonly total: number
   readonly winner?: Alignment
+  readonly revealing?: boolean // the reveal has begun: the result leaves the middle for the grimoire
   readonly vote?: {
     readonly by?: string // a name; absent for the Storyteller
     readonly of?: string
@@ -129,7 +130,7 @@ export interface PlayersSnapshot {
   readonly timer?: { readonly remainingMs: number; readonly running: boolean }
 }
 
-export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, colour, revealed = [], reminders = [], dayTimer, now }: {
+export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, colour, revealed, reminders = [], dayTimer, now }: {
   readonly locale: Locale
   readonly colour: BoardColour
   readonly revealed?: readonly SeatId[] | undefined
@@ -137,7 +138,7 @@ export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, co
   readonly dayTimer?: DayTimer | undefined
   readonly now: number
 }): PlayersSnapshot => {
-  const seats = playerSeats(g, log, boardView(g, log, locale).seats, revealed, reminders)
+  const seats = playerSeats(g, log, boardView(g, log, locale).seats, revealed ?? [], reminders)
   // The count shows while the Storyteller's count is open, and goes when they end it.
   const latest = latestVote(g, log)
   const name = (seat: SeatId | 'storyteller') => seat === 'storyteller' ? undefined : g.seats.find(each => each.id === seat)?.name
@@ -151,6 +152,7 @@ export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, co
     alive: g.clock.phase === 'over' ? g.seats.filter(seat => seat.alive).length : seats.filter(seat => !seat.dead).length,
     total: g.seats.length,
     ...(g.clock.phase === 'over' && g.result?.winner ? { winner: g.result.winner } : {}),
+    ...(g.clock.phase === 'over' && revealed !== undefined ? { revealing: true } : {}),
     ...(latest && !latest.closed ? { vote: { ...(by !== undefined ? { by } : {}), ...(of !== undefined ? { of } : {}),
       exile: latest.exile, hands: latest.hands, count: latest.count, needed: latest.needed } } : {}),
     ...(remainingMs !== undefined && dayTimer ? { timer: { remainingMs, running: dayTimer.deadline !== undefined && remainingMs > 0 } } : {}),
@@ -202,6 +204,7 @@ export const readSnapshot = (value: unknown): PlayersSnapshot | undefined => {
     alive: count(value.alive),
     total: count(value.total),
     ...(value.winner === 'good' || value.winner === 'evil' ? { winner: value.winner } : {}),
+    ...(value.revealing === true ? { revealing: true } : {}),
     ...(vote ? { vote: { ...(typeof vote.by === 'string' ? { by: text(vote.by) } : {}), ...(typeof vote.of === 'string' ? { of: text(vote.of) } : {}),
       exile: vote.exile === true, hands: Array.isArray(vote.hands) ? vote.hands.map(hand => text(hand) as SeatId) : [],
       count: count(vote.count), needed: count(vote.needed) } } : {}),

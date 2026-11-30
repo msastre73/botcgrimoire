@@ -63,6 +63,7 @@ export interface Store {
   readonly updateDayTimer: (action: DayTimerAction) => void
   readonly setDraw: (draw: Draw | undefined) => void // the bag set aside for the players to draw
   readonly reveal: (seats: readonly SeatId[], reminders?: readonly EventId[]) => void // turn tokens and reminders face up after the ending
+  readonly startReveal: () => void // the ending's reveal begins: the middle clears and tokens go grey
   readonly t: Translate
 }
 
@@ -416,6 +417,7 @@ export const StoreProvider = ({ children, page }: { readonly children: ReactNode
   const reveal = useCallback((seats: readonly SeatId[], reminders?: readonly EventId[]) => {
     change((s) => cursor.reveal(s, seats, reminders))
   }, [change])
+  const startReveal = useCallback(() => change((s) => cursor.startReveal(s)), [change])
   const returnToPresent = useCallback(() => {
     if (live.current) replace(cursor.returnToPresent(live.current))
   }, [replace])
@@ -461,6 +463,7 @@ export const StoreProvider = ({ children, page }: { readonly children: ReactNode
       updateDayTimer,
       setDraw,
       reveal,
+      startReveal,
       t,
     }),
     [
@@ -494,6 +497,7 @@ export const StoreProvider = ({ children, page }: { readonly children: ReactNode
       updateDayTimer,
       setDraw,
       reveal,
+      startReveal,
       t,
     ],
   )

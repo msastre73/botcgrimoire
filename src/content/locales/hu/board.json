@@ -16,6 +16,7 @@
   "evilWins": "A gonoszok győznek",
   "playersView": "Játékosnézet",
   "revealAll": "Összes felfedése",
+  "startReveal": "Felfedés indítása",
   "revealSeat": "{name} felfedése",
   "revealReminder": "{label} felfedése",
   "revealHint": "Koppints egy jelölőre vagy emlékeztetőre, hogy felfedd a játékosoknak",

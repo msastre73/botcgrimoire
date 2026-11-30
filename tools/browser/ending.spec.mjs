@@ -32,28 +32,30 @@ const finish = async (page, winner, seats = 7) => {
 test.describe('on a tablet', () => {
   test.use({ serviceWorkers: 'block', reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } })
 
-  test('a finished game offers its actions under the result and goes Home without asking', async ({ page }) => {
+  test('a finished game offers its actions under Undo, leaves the middle to the result and goes Home without asking', async ({ page }) => {
     await finish(page, 'Good wins')
     // Show a card and More have nothing left to do, so only Undo stays at the edge.
     await expect(button(page, 'More')).toHaveCount(0)
     await expect(button(page, 'Show a card')).toHaveCount(0)
     await expect(button(page, 'Undo')).toBeVisible()
-    // Nor does a seat's menu offer a card: nothing is left to show. The first tap on a token turns
-    // it face up for the table, and the next opens its menu.
-    await expect(seat(page, 0)).toHaveAttribute('aria-label', /^Reveal Seat 1$/)
-    await seat(page, 0).click()
+    // With no players' view open there is nothing to reveal, so no token is greyed and the
+    // reveal is not offered.
+    await expect(button(page, 'Start revealing')).toHaveCount(0)
     await expect(seat(page, 0)).not.toHaveAttribute('aria-label', /^Reveal /)
+    // Nor does a seat's menu offer a card: nothing is left to show.
     await seat(page, 0).click()
     const menu = page.locator('[role="group"][data-layer]')
     await expect(menu).toBeVisible()
     await expect(menu.getByRole('button', { name: 'Show a card', exact: true })).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(menu).toHaveCount(0)
+    // Play again, Replay and Home stand in a column under Undo, clear of every seat.
+    const undo = await button(page, 'Undo').boundingBox()
     const playAgain = await button(page, 'Play again').boundingBox()
     const home = await button(page, 'Home').boundingBox()
-    const words = await page.getByRole('status').filter({ hasText: 'Good wins' }).boundingBox()
-    expect(playAgain.y).toBeGreaterThan(words.y)
-    expect(Math.abs(playAgain.x + playAgain.width / 2 - (words.x + words.width / 2))).toBeLessThan(2)
+    expect(Math.abs(playAgain.x - undo.x)).toBeLessThan(8)
+    expect(playAgain.y).toBeGreaterThan(undo.y + undo.height)
+    expect(home.y).toBeGreaterThan(playAgain.y)
     await clearOfSeats(page, { ...playAgain, height: home.y + home.height - playAgain.y })
 
     await button(page, 'Replay').click()
@@ -106,14 +108,13 @@ test.describe('on a tablet', () => {
 test.describe('on a phone', () => {
   test.use({ serviceWorkers: 'block', reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
 
-  test('the actions dock at the foot, clear of every seat, and Undo takes them away with the result', async ({ page }) => {
+  test('the actions stand under Undo, clear of every seat, and Undo takes them away with the result', async ({ page }) => {
     await finish(page, 'Evil wins', 10)
     const playAgain = await button(page, 'Play again').boundingBox()
     const home = await button(page, 'Home').boundingBox()
-    expect(playAgain.y + playAgain.height).toBeGreaterThan(844 - 80)
-    expect(Math.abs(home.y - playAgain.y)).toBeLessThan(playAgain.height)
-    expect(playAgain.x).toBeLessThan(home.x)
-    await clearOfSeats(page, { x: 0, y: playAgain.y, width: 390, height: playAgain.height })
+    expect(playAgain.y).toBeLessThan(844 / 2)
+    expect(home.y).toBeGreaterThan(playAgain.y)
+    await clearOfSeats(page, { ...playAgain, height: home.y + home.height - playAgain.y })
 
     await button(page, 'Undo').click()
     await expect(button(page, 'Play again')).toHaveCount(0)

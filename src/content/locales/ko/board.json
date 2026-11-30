@@ -16,6 +16,7 @@
   "evilWins": "악 승리",
   "playersView": "플레이어 화면",
   "revealAll": "모두 공개",
+  "startReveal": "공개 시작",
   "revealSeat": "{name} 공개",
   "revealReminder": "{label} 공개",
   "revealHint": "토큰이나 기록 토큰을 탭해 플레이어에게 공개하세요",

@@ -45,7 +45,10 @@ const Stage = ({ snapshot, at, t, corner }: { readonly snapshot: PlayersSnapshot
   const insets = useSafeAreaInsets()
   const window = useLayoutViewport()
   const [clockHeight, setClockHeight] = useState(68)
-  const { seats, vote, clock, winner } = snapshot
+  const { seats, vote, clock, winner, revealing } = snapshot
+  // A running discussion timer takes the middle, large, while no count holds it.
+  const bigTimer = clock.phase === 'day' && !vote && snapshot.timer?.running ? snapshot.timer : undefined
+  const winLabel = winner ? t(winner === 'good' ? 'board.goodWins' : 'board.evilWins') : undefined
   const width = window.width - insets.left - insets.right
   const height = Math.max(0, window.height - insets.top - insets.bottom)
   const landscape = window.width > window.height
@@ -75,8 +78,12 @@ const Stage = ({ snapshot, at, t, corner }: { readonly snapshot: PlayersSnapshot
               <SeatRing seats={seats} band={geometry.band} geometry={ring} free={free} obstacles={geometry.obstacles} t={t} readOnly
                 {...(vote ? { hands: vote.hands } : {})} />
             </View>
-            {winner ? <VictoryAnnouncement winner={winner} label={t(winner === 'good' ? 'board.goodWins' : 'board.evilWins')}
+            {/* Once the reveal begins the result moves to the plaque, so the grimoire is clear. */}
+            {winner && winLabel && !revealing ? <VictoryAnnouncement winner={winner} label={winLabel}
               boxes={centreBoxes(ring, seatMetrics, resultWidth)} band={ring.band} left={left} top={top} /> : null}
+            {bigTimer ? <View pointerEvents="none" style={[styles.bigTimer, { left, top, width: ring.band.width, height: ring.band.height }]}>
+              <Countdown timer={bigTimer} at={at} t={t} large={Math.round(Math.min(112, ring.band.width / 5))} />
+            </View> : null}
             {vote ? <View role="status" aria-live="polite" style={[styles.vote, { width: voteWidth, minHeight: voteHeight },
               voteAt ? { left: left + voteAt.x - voteWidth / 2, top: top + voteAt.y - voteHeight / 2 }
                 : { left: (geometry.columnWidth - voteWidth) / 2, bottom: space.md }]}>
@@ -96,10 +103,10 @@ const Stage = ({ snapshot, at, t, corner }: { readonly snapshot: PlayersSnapshot
         {corner ? <View style={[styles.corner, { top: insets.top + space.md, left: insets.left + space.md }]}>{corner}</View> : null}
         <View onLayout={event => setClockHeight(event.nativeEvent.layout.height)}
           style={[styles.clock, { right: insets.right + space.md, bottom: insets.bottom + space.md }]}>
-          <Clock width={geometry.clockWidth} phase={phaseLabel(clock, t)}
+          <Clock width={geometry.clockWidth} phase={revealing && winLabel ? winLabel : phaseLabel(clock, t)}
             phaseIcon={clock.phase === 'day' ? 'sun' : clock.phase === 'night' ? 'order' : 'setup'}
             aliveLabel={t('board.aliveCount', { alive: snapshot.alive, total: snapshot.total })}
-            timer={clock.phase === 'day' && snapshot.timer ? <Countdown timer={snapshot.timer} at={at} t={t} /> : null} />
+            timer={clock.phase === 'day' && snapshot.timer && !bigTimer ? <Countdown timer={snapshot.timer} at={at} t={t} /> : null} />
         </View>
       </View>
     </PageEnter>
@@ -108,7 +115,8 @@ const Stage = ({ snapshot, at, t, corner }: { readonly snapshot: PlayersSnapshot
 
 // The discussion timer as the Storyteller's plaque reads it, counted down here from the moment
 // the snapshot was taken, so it keeps going between snapshots.
-const Countdown = ({ timer, at, t }: { readonly timer: NonNullable<PlayersSnapshot['timer']>; readonly at: number; readonly t: Translate }) => {
+const Countdown = ({ timer, at, t, large }: { readonly timer: NonNullable<PlayersSnapshot['timer']>; readonly at: number; readonly t: Translate
+  readonly large?: number }) => { // the large reading's font size, for the middle of the ring
   const deadline = timer.running ? at + timer.remainingMs : undefined
   const [now, setNow] = useState(at)
   useEffect(() => {
@@ -125,6 +133,11 @@ const Countdown = ({ timer, at, t }: { readonly timer: NonNullable<PlayersSnapsh
   }, [deadline])
   const remaining = deadline === undefined ? timer.remainingMs : Math.max(0, Math.min(timer.remainingMs, deadline - now))
   const time = formatElapsed(Math.ceil(remaining / 1000) * 1000)
+  if (large) return <View style={styles.large}>
+    <Text accessibilityRole="timer" accessibilityLabel={t('day.timerSummary', { time })}
+      style={[type.display.title, tabular, styles.largeTime, { fontSize: large, lineHeight: Math.round(large * 1.08) }]}>{time}</Text>
+    {remaining === 0 ? <Text style={[type.text.body, styles.status]}>{t('day.timerFinished')}</Text> : null}
+  </View>
   return <View style={styles.summary}>
     <View style={styles.reading}>
       <Icon name={!timer.running && remaining > 0 ? 'pause' : 'history'} size={14} color={palette.text} />
@@ -152,4 +165,9 @@ const styles = StyleSheet.create({
   reading: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   countdown: { color: palette.text, fontSize: 12 },
   status: { color: palette.parchment, fontSize: 12 },
+  bigTimer: { position: 'absolute', zIndex: 1, alignItems: 'center', justifyContent: 'center' },
+  // Read across a room: the countdown is the one thing in the middle.
+  large: { alignItems: 'center', gap: space.xs, paddingHorizontal: space.lg, paddingVertical: space.md, borderRadius: radius.control,
+    backgroundColor: '#100b0bcc' },
+  largeTime: { color: palette.text },
 })

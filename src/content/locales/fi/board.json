@@ -16,6 +16,7 @@
   "evilWins": "Paha voittaa",
   "playersView": "Pelaajien näkymä",
   "revealAll": "Paljasta kaikki",
+  "startReveal": "Aloita paljastus",
   "revealSeat": "Paljasta {name}",
   "revealReminder": "Paljasta {label}",
   "revealHint": "Napauta merkkiä tai muistutusta paljastaaksesi sen pelaajille",

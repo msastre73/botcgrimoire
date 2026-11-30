@@ -16,6 +16,7 @@
   "evilWins": "De onde vinner",
   "playersView": "Spillervisning",
   "revealAll": "Vis alle",
+  "startReveal": "Begynn å vise",
   "revealSeat": "Vis {name}",
   "revealReminder": "Vis {label}",
   "revealHint": "Trykk på en brikke eller en påminnelse for å vise den til spillerne",

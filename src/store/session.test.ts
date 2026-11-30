@@ -3,7 +3,7 @@ import { asCharacterId } from '../content'
 import { game, kill, nominate, token, vote } from '../engine/testing/board'
 import { deserialize, newGame, serialize } from './saved'
 import type { Session } from './session'
-import { append, appendAll, boardOf, canUndo, inLocale, lookAt, openSession, redo, returnToPresent, reveal, undo } from './session'
+import { append, appendAll, boardOf, canUndo, inLocale, lookAt, openSession, redo, returnToPresent, reveal, startReveal, undo } from './session'
 
 const start = () => openSession(newGame('tb', 1000))
 
@@ -315,4 +315,16 @@ describe('the reveal after the ending', () => {
   test('a saved list of anything but seat ids is refused', () => {
     expect(() => deserialize(serialize({ ...over().game, revealed: [asSeatId('')] }))).toThrow()
   })
+})
+
+test('the reveal begins as its own step, only once the game is over', () => {
+  const seats = ['Ann'].map((name, at) => ({ kind: 'addSeat' as const, seat: asSeatId(name), name, at, character: asCharacterId('chef'), alignment: 'good' as const }))
+  const played = appendAll(start(), seats, 1001)
+  expect(startReveal(played)).toBe(played)
+  const ended = append(played, { kind: 'endGame', winner: 'good' }, 1002)
+  const begun = startReveal(ended)
+  expect(begun.game.revealed).toEqual([])
+  expect(startReveal(begun)).toBe(begun)
+  expect(deserialize(serialize(begun.game)).revealed).toEqual([])
+  expect(undo(begun, 1003).game.revealed).toBeUndefined()
 })

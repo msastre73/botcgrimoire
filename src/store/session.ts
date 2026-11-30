@@ -36,6 +36,11 @@ const withLog = (s: Session, log: readonly Event[], now: number): SavedGame => {
 // After the ending the Storyteller turns tokens face up one by one, for the table to see, and any
 // reminder they choose with them. It is display, like an open reference, so it records no event
 // and undo leaves it alone.
+// Starting the reveal is its own step, so the result can leave the middle of both screens and the
+// table watches the grimoire turned up. An empty list of revealed seats is a reveal begun.
+export const startReveal = (s: Session): Session =>
+  isLookingBack(s) || boardOf(s).clock.phase !== 'over' || s.game.revealed ? s : { ...s, game: { ...s.game, revealed: [] } }
+
 export const reveal = (s: Session, seats: readonly SeatId[], reminders: readonly EventId[] = []): Session => {
   if (isLookingBack(s) || boardOf(s).clock.phase !== 'over') return s
   const board = boardOf(s)

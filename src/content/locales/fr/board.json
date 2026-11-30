@@ -16,6 +16,7 @@
   "evilWins": "Le Mal gagne",
   "playersView": "Vue des joueurs",
   "revealAll": "Tout révéler",
+  "startReveal": "Commencer la révélation",
   "revealSeat": "Révéler {name}",
   "revealReminder": "Révéler {label}",
   "revealHint": "Touchez un jeton ou un rappel pour le révéler aux joueurs",

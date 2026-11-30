@@ -16,6 +16,7 @@
   "evilWins": "邪恶阵营获胜",
   "playersView": "玩家视图",
   "revealAll": "全部揭示",
+  "startReveal": "开始揭示",
   "revealSeat": "揭示 {name}",
   "revealReminder": "揭示 {label}",
   "revealHint": "点击标记或提示标记，向玩家揭示",

@@ -235,16 +235,19 @@ block. It ends with Done alone: the Storyteller records the death.
 
 End game asks who won, good or evil. The app never detects a win.
 
-A finished game offers three things under the result: Play again, Replay and Home. Show a card, in
+A finished game offers three things in a column under Undo: Play again, Replay and Home. Show a card, in
 the toolbar and in a seat's menu, and More go, since nothing is left to show or arrange, and Undo
 stays, the way back from a wrong winner. Home leaves without asking, as there is nothing to resume.
 
-Every token starts face down after the ending, grey on the Storyteller's board, so the table sees
-the grimoire turned up a seat at a time. A tap on a grey token turns it up; once it is up, a tap
-opens the seat's menu as before. A reminder is grey too, and a tap turns it up with its seat, after
-which a tap takes it off as ever. Reveal all, in the toolbar's corner beside the players' view,
-turns up the rest. Under the result a line says a tap reveals a token or a reminder, until no
-token is left face down. The reveal is not an edit ([Model](model.md#the-players-view)).
+While a players' view is open, in a window on this device or on another screen, the result
+offers Start revealing, with a line saying a tap reveals a token or a reminder. With none open
+there is no one to reveal to, so the board stays as it ended. Starting the reveal clears the
+middle of both screens, the result moving to the plaque, so the table watches the grimoire turned
+up a seat at a time. Every token is then grey on the Storyteller's board, and a tap on one turns
+it up; once it is up, a tap opens the seat's menu as before. A reminder is grey too, and a tap
+turns it up with its seat, after which a tap takes it off as ever. Reveal all, in the toolbar's
+corner beside the players' view, turns up the rest. The reveal is not an edit
+([Model](model.md#the-players-view)).
 
 Play again is how a group plays its next game without typing its names again. It opens New game
 on the script list with the finished game's players in the seats, in the order they sat and as

@@ -353,12 +353,14 @@ result at once, and the rest is only the way out: the loser greys as a dead toke
 glides to where the result shows and fades as its words rise.
 
 The result of End game shows at the ring's centre without covering any token or name, and never
-blocks or dims the board. In replay the seats are read only. Play again, Replay and Home sit
-under the result where the middle holds them as well. On a phone they always dock at the foot in
-a compact row, Play again first, so they are in the same place every game whatever the table's
-size, and the bluffs and the plaque step aside for them. On a wider screen they dock there only
-when the middle is too small, and a board on its side then gives its foot up to them, as a
-portrait one always keeps it.
+blocks or dims the board. In replay the seats are read only. Play again, Replay and Home stand
+in a column of glyphs under Undo, in the toolbar's frame, so the middle is left to the result and
+the ring keeps clear of the column as it does of Undo. Start revealing sits under the result
+where the middle holds it as well. On a phone it always docks at the foot, so it is in the same
+place every game whatever the table's size, and the bluffs and the plaque step aside for it. On a
+wider screen it docks there only when the middle is too small, and a board on its side then gives
+its foot up to it, as a portrait one always keeps it. Once the reveal starts the result leaves
+the middle and the plaque reads it in place of the phase.
 
 A token not yet turned up after the ending is drawn fully grey, dead or alive, so its side does not
 show before it is revealed, and it turns to its colours on the tap that reveals it.
@@ -367,6 +369,8 @@ The players' view is the board with nothing to tap: the velvet, the ring in the 
 layout and the plaque. A seat whose character is not shown is a face-down token, the bare disc, so
 a death still greys it as it does a dealt token. The count sits in the ring's middle, or where a
 laid-out room leaves space, with the nomination above a large total and the votes it needs below.
+A running discussion timer takes the middle while no count does, large enough to read across a
+room, and the plaque drops its own reading meanwhile.
 Raised hands keep the brass ring and their numbers. The result shows as it does on the board.
 Pairing another screen shows each code as a QR code, black on white for the camera, with its text
 under it to paste where no camera reads it: a computer's webcam faces the user, so the other

@@ -34,9 +34,10 @@ export interface BoardMeasures {
   readonly seats: number
   readonly strip: number // loose characters and Storyteller grants
   readonly foot?: boolean // a board on its side keeps its status band whole, for actions docked over it
+  readonly corner?: number // the top-left controls' height: Undo, and a finished game's actions under it
 }
 
-export const boardGeometry = ({ width, height, landscape, live, reserved, toolbar, bluffs, clockHeight, seats, strip, foot = false }: BoardMeasures) => {
+export const boardGeometry = ({ width, height, landscape, live, reserved, toolbar, bluffs, clockHeight, seats, strip, foot = false, corner = undoSize }: BoardMeasures) => {
   // The foot is two corners, the bluffs and the plaque, with seats between them, on a board on its
   // side and in replay, where no vote docks over it.
   const sideways = (landscape || !live) && !foot
@@ -53,7 +54,7 @@ export const boardGeometry = ({ width, height, landscape, live, reserved, toolba
   // there, and so does a board on its side whose finished game docks its actions.
   const controls = {
     top: [
-      { left: space.md, top: space.md, width: undoSize, height: undoSize },
+      { left: space.md, top: space.md, width: undoSize, height: corner },
       { left: width - space.md - toolbar.width, top: space.md, ...toolbar },
       ...(strip > 0 ? [{ left: columnWidth - space.md - utilitiesWidth, top: toolbarHeight,
         width: utilitiesWidth, height: tokenStripHeight }] : []),

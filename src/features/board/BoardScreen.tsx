@@ -2,7 +2,7 @@
 // the paper overlays the board, without shrinking the seating circle to an unusable strip.
 import { useKeepAwake } from 'expo-keep-awake'
 import type { ComponentType, ReactNode, RefObject } from 'react'
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import type { ViewInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -23,7 +23,7 @@ import type { BoardPanels } from '../../ui/Panel'
 import { PanelVisibilityContext } from '../../ui/Panel'
 import { PageEnter, Screen } from '../../ui/Screen'
 import { usePhone } from '../../ui/breakpoint'
-import { hairline, palette, radius, seatMetrics, shadows, space, tokenSize, type } from '../../ui/theme'
+import { hairline, palette, radius, seatMetrics, shadows, space, tokenSize, touch, type } from '../../ui/theme'
 import type { Size } from '../../ui/theme'
 import { Token } from '../../ui/Token'
 import { Velvet } from '../../ui/Velvet'
@@ -41,7 +41,7 @@ import { ReplayBar, replayBarHeight } from './ReplayBar'
 import { ReferenceRail } from './ReferenceRail'
 import type { ReferenceTab } from './ReferenceRail'
 import { useReferenceDrawer } from './useReferenceDrawer'
-import { boardGeometry, centrePanelWidth, tokenStripHeight, toolbarHeight } from './boardGeometry'
+import { boardGeometry, centrePanelWidth, tokenStripHeight, toolbarHeight, undoSize } from './boardGeometry'
 import { ArrangeControls, hintRoom } from './ArrangeControls'
 import { centreSpot, isFree, layoutPositions, toPlace } from './freeLayout'
 import type { Point } from './freeLayout'
@@ -57,8 +57,8 @@ import { VictoryAnnouncement } from './VictoryAnnouncement'
 import { ConnectScreen } from './ConnectScreen'
 import { PlayersButton } from './PlayersButton'
 import { usePlayersSnapshot } from './usePlayersSnapshot'
-import { shareSnapshot } from './viewers'
-import { GameOverActions, actionsRoom } from './GameOverActions'
+import { isWatched, shareSnapshot, subscribeViewers } from './viewers'
+import { GameOverActions, StartReveal, revealRoom } from './GameOverActions'
 import { fitsUnder } from './victory'
 
 export interface BoardHistoryProps {
@@ -231,22 +231,28 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   const live = !b.lookingBack
   const seatCount = b.view?.seats.length ?? 0
   const stripCount = b.view ? b.view.loose.length + b.view.grants.length : 0
-  const measures = useMemo(() => ({ width: availableWidth, height: availableHeight, landscape, live,
+  // A finished game's actions stand under Undo, and the ring keeps clear of the whole column.
+  const over = b.board?.clock.phase === 'over' && !b.lookingBack
+  const [actionsHeight, setActionsHeight] = useState(3 * touch + 2 * space.xxs + 2 * (space.xxs + hairline))
+  const corner = over ? undoSize + space.xs + actionsHeight : undoSize
+  const measures = useMemo(() => ({ width: availableWidth, height: availableHeight, landscape, live, corner,
     reserved: reservedWidth, toolbar: live ? toolbarSize : exitSize, bluffs: bluffsSize, clockHeight, seats: seatCount, strip: stripCount }),
-  [availableWidth, availableHeight, landscape, live, reservedWidth, toolbarSize, exitSize, bluffsSize, clockHeight, seatCount, stripCount])
+  [availableWidth, availableHeight, landscape, live, corner, reservedWidth, toolbarSize, exitSize, bluffsSize, clockHeight, seatCount, stripCount])
   const opened = useMemo(() => boardGeometry(measures), [measures])
   // Where the seats are drawn: laid out as the room, or on the circle.
   const places = useMemo(() => b.view?.seats.map(seat => seat.place) ?? [], [b.view])
   const free = isFree(places)
   const placed = useCallback((at: RingGeometry) => free ? { ...at, positions: layoutPositions(at, places, seatMetrics) } : at, [free, places])
-  // A finished game's actions go under the result where the middle holds them both. On a phone,
-  // in thumb reach, or where the middle is too small, they dock at the foot, and a board on its
-  // side then gives its foot up to them as a portrait one always does.
-  const over = b.board?.clock.phase === 'over' && !b.lookingBack
+  // With a players' view open, a finished game offers Start revealing under the result where the
+  // middle holds both. On a phone, or where the middle is too small, it docks at the foot, and a
+  // board on its side then gives its foot up to it as a portrait one always does. Once the reveal
+  // begins the middle clears, so the table watches the grimoire.
   const winner = b.board?.clock.phase === 'over' ? b.board.result?.winner : undefined
-  const actionsCentred = useMemo(() => over && !!winner && !phone
-    && fitsUnder(centreBoxes(placed(opened.ring), seatMetrics, resultWidth), actionsRoom), [over, winner, phone, placed, opened])
-  const actionsDocked = over && !actionsCentred
+  const watched = useSyncExternalStore(subscribeViewers, () => isWatched(id), () => false)
+  const offerReveal = over && watched && !b.revealing
+  const revealCentred = useMemo(() => offerReveal && !!winner && !phone
+    && fitsUnder(centreBoxes(placed(opened.ring), seatMetrics, resultWidth), revealRoom), [offerReveal, winner, phone, placed, opened])
+  const actionsDocked = offerReveal && !revealCentred
   const footDocked = actionsDocked && landscape
   const geometry = useMemo(() => footDocked ? boardGeometry({ ...measures, foot: true }) : opened, [footDocked, measures, opened])
   const ring = useMemo(() => placed(geometry.ring), [placed, geometry.ring])
@@ -371,17 +377,18 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
     if (back.length > 0 && live) e.appendAll(back)
   }
 
-  // After the ending every token starts face down, greyed, until the Storyteller turns it up with a
-  // tap, or all at once, for the table to see. A reminder is turned up only by its own tap, since
+  // Once the reveal begins every token is face down, greyed, until the Storyteller turns it up with
+  // a tap, or all at once, for the table to see. A reminder is turned up only by its own tap, since
   // most are working notes, while one such as the Drunk's says who a player really was.
-  const veiled = live && over ? view.seats.filter(seat => !b.revealed.includes(seat.id)).map(seat => seat.id) : []
+  const revealing = live && over && b.revealing
+  const veiled = revealing ? view.seats.filter(seat => !b.revealed.includes(seat.id)).map(seat => seat.id) : []
   const veil = (seat: SeatView): SeatView => {
     const chips = seat.chips.some(chip => chip.character !== undefined && chip.placedBy !== undefined && !b.revealedReminders.includes(chip.placedBy))
       ? seat.chips.map(chip => chip.character !== undefined && chip.placedBy !== undefined && !b.revealedReminders.includes(chip.placedBy) ? { ...chip, veiled: true } : chip)
       : seat.chips
     return veiled.includes(seat.id) || chips !== seat.chips ? { ...seat, chips, ...(veiled.includes(seat.id) ? { veiled: true } : {}) } : seat
   }
-  const ringSeats = live && over ? view.seats.map(veil) : view.seats
+  const ringSeats = revealing ? view.seats.map(veil) : view.seats
   const phaseAction = live && !over
   const toolbar = <BoardToolbar t={t}
     arranging={arranging} onArrange={toggleArrange}
@@ -390,9 +397,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
     onLoose={openLoose} looseDisabled={looseChoices(board.script).length === 0}
     onHistory={openHistory} historyDisabled={b.chapters.length === 0} onPlayers={openPlayers} onPlayersElsewhere={openConnect} onEnd={openEnd} onHome={askHome}
     />
-  // A finished game leaves nothing to resume, so its Home leaves without asking.
-  const revealHint = veiled.length > 0 ? t('board.revealHint') : undefined
-  const actions = <GameOverActions t={t} hint={revealHint} onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome} />
+  const startReveal = <StartReveal t={t} onStart={b.startReveal} />
 
   const table = (
     <View
@@ -437,7 +442,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
               {...(b.replay ? { lit: b.replay.steps[b.replay.at]!.seats } : {})}
               {...(turnAt ? { turnAt } : {})} turnDocked={turnDocked} onTurnSize={updateTurnSize}
               panelDocked={panelDocked} {...(panelAt ? { panelAt } : {})} deal={deal} showCards={live && !over}
-              {...(live && over ? { onReveal: (seat: SeatId, reminder?: EventId) => b.reveal([seat], reminder !== undefined ? [reminder] : []) } : {})}
+              {...(revealing ? { onReveal: (seat: SeatId, reminder?: EventId) => b.reveal([seat], reminder !== undefined ? [reminder] : []) } : {})}
               {...(live ? { onAddReminder: addReminder, onRemoveReminder: removeReminder, onEditNote: editNote } : {})}
               {...(reminderTarget !== undefined ? { ringed: reminderTarget } : {})}
               {...(live && !arranging ? { onMoveReminder: moveReminder } : {})} {...(arranging && live && seatCount < maxSeats ? { onGap: addSeat } : {})}
@@ -445,9 +450,9 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
                 ...(seatCount > 1 ? { onTurn: turnSeats, onMoveSeat: moveSeat, onPlaceSeat: placeSeat,
                 onChooseSeat: setChosenSeat, ...(chosenSeat !== undefined ? { chosenSeat } : {}) } : {}) } : {})} />
           </View>
-          {winner ? <VictoryAnnouncement winner={winner} label={t(winner === 'good' ? 'board.goodWins' : 'board.evilWins')}
+          {winner && !revealing ? <VictoryAnnouncement winner={winner} label={t(winner === 'good' ? 'board.goodWins' : 'board.evilWins')}
             boxes={resultBoxes} band={ring.band} left={(columnWidth - geometry.band.width) / 2}
-            {...(actionsCentred ? { actions: { node: actions, room: actionsRoom } } : {})}
+            {...(revealCentred ? { actions: { node: startReveal, room: revealRoom } } : {})}
             top={geometry.fitted ? 0 : utilitiesHeight} /> : null}
         </View>
 
@@ -480,8 +485,9 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
             actionsDocked ? styles.aside : null]}>
           <PhasePlaque t={t} windowOpen={phaseAction && (phaseOpen || choosingSeats)}
             clock={{ width: clockWidth,
-              // A result on the velvet says the game is over; an older ending without one needs saying here.
-              phase: over && !winner ? b.phaseLabel
+              // A result on the velvet says the game is over; an older ending without one needs saying
+              // here, and so does one whose reveal has cleared the middle.
+              phase: over && revealing && winner ? t(winner === 'good' ? 'board.goodWins' : 'board.evilWins') : over && !winner ? b.phaseLabel
                 : b.statusPhase === 'setup' ? t('board.setup') : t(b.statusPhase === 'day' ? 'board.day' : 'board.night', { n: board.clock.night }),
               timer: !b.lookingBack && board.clock.phase === 'day' ? timer : null,
               phaseIcon: b.statusPhase === 'setup' ? 'setup' : b.statusPhase === 'day' ? 'sun' : 'order',
@@ -510,8 +516,13 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
           hint={seatCount > 1 ? chosenSeat !== undefined ? t('board.arrangeChosen', { name: board.seats.find(seat => seat.id === chosenSeat)?.name ?? '' })
             : t('board.arrangeHint') : undefined}
           style={[styles.dockedPanel, { left: insets.left + (availableWidth - dockWidth) / 2, width: dockWidth, bottom: insets.bottom + space.xs }]} /> : null}
-        {actionsDocked ? <GameOverActions t={t} docked hint={revealHint} onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome}
+        {actionsDocked ? <StartReveal t={t} docked onStart={b.startReveal}
           style={[styles.dockedPanel, styles.dockedActions, { left: insets.left, right: insets.right, bottom: insets.bottom + space.md }]} /> : null}
+        {/* A finished game leaves nothing to resume, so its Home leaves without asking. */}
+        {live && over ? <View onLayout={event => setActionsHeight(event.nativeEvent.layout.height)}
+          style={[styles.floatingToolbar, { top: insets.top + space.md + undoSize + space.xs, left: insets.left + space.md }]}>
+          <GameOverActions t={t} onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome} />
+        </View> : null}
         {/* A finished game needs neither Show a card nor More: what it offers is under the result. */}
         {live && !over ? <View onLayout={event => {
           const { width, height } = event.nativeEvent.layout
@@ -524,7 +535,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
           setToolbarSize(sameSize({ width, height }))
         }} style={[styles.floatingToolbar, styles.edge, { top: insets.top + space.md, right: insets.right + space.md }]}>
           <PlayersButton t={t} onHere={openPlayers} onElsewhere={openConnect} />
-          <EdgeButton icon="show" label={t('board.revealAll')} onPress={() => b.reveal(veiled)} disabled={veiled.length === 0} />
+          {revealing ? <EdgeButton icon="show" label={t('board.revealAll')} onPress={() => b.reveal(veiled)} disabled={veiled.length === 0} /> : null}
         </View> : null}
         {/* Alone in its corner, away from Show a card and More: nothing puts an undone action
             back, so a tap aimed at another control must never land here. */}

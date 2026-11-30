@@ -16,6 +16,7 @@
   "evilWins": "Evil wins",
   "playersView": "Players' view",
   "revealAll": "Reveal all",
+  "startReveal": "Start revealing",
   "revealSeat": "Reveal {name}",
   "revealReminder": "Reveal {label}",
   "revealHint": "Tap a token or a reminder to reveal it to the players",
