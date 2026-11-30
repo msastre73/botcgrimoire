@@ -87,7 +87,6 @@
   "marked": "Merkitty",
   "shown": "Pelaajalle {name} näytettiin kortti",
   "shownWords": "Pelaajalle {name} näytettiin: {words}",
-  "shownAbout": "Pelaajalle {name} näytettiin, että {other} on",
   "shownTo": "Näytetty pelaajalle",
   "editCard": "Muokkaa korttia"
 }

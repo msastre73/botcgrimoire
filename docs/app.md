@@ -146,37 +146,35 @@ it, so the tray and the log hold the set the card came up with. The not-in-play 
 same drawer while no bluffs are saved, so there is one surface for the job, and there Show is the
 drawer's leading button, since the Demon is awake and waiting for the card.
 
-There is one card, and it is always its own editor: what the Storyteller sees on it is what the
-player will read, so nothing separates filling a card from showing it. The card is words, tokens or
-both. A tap on its words raises the device's keyboard, and its switch or a tap on a token raises
-the token keys, where a second tap on a key takes its token back off. It takes any number of
-tokens, so the tokens alone, which the night sheet asks for more often than any info token, are the
-card with no words. A tap on the felt, or on the keyboard that is up, puts the keyboards away
-before the device is turned to the player. A third keyboard lists the players: one chosen goes
-under the tokens, as This player is names them, or on a token of its own on a card without any.
-The blank card leaves on its cross. A written card closes on its tick, which records it, and its
-arrow wipes it back to what the blank card offers, so a card started wrong is started again
-without leaving it.
+A card is made in three steps, each on the whole screen: its menu, its editor and its viewer, the
+card as the player reads it. A card is words, tokens or both, and may name players. Show a card,
+in More or in a seat's menu, opens the menu; from a seat the card is for that seat's player. The
+menu offers a line to write anything, then the answers a night asks for most after tokens, each one
+tap: Yes and No, then the counts 0 to 5. Under them, one line each, come the cards about a player:
+You are, only on a seat's card and for its player, then This player is and Player name. Then come
+the official phrases in the order a first night uses them, This is the Demon, These are your
+Minions, These characters are not in play and This character selected you, then the script's own
+character cards ([Content](content.md#homebrew-characters)). An answer needs no editing, so it goes
+straight to the viewer. Anything else opens the editor already written, in capitals for a word or
+an official phrase as the printed info tokens are, on the keys it needs next: This character
+selected you on the token keys, Player name on the players' names. This player is first lists the
+other players, each behind the token on their seat, which only the Storyteller sees there, and
+writes the editor from the one chosen: their token and their name under it. The not-in-play
+phrase writes the saved bluffs. Nothing is kept from one card to the next.
 
-Show a card, in More or in a seat's menu, opens the card blank, with neither keyboard up, so
-everything it offers is in view. From a seat it is the card for that seat's player. While it is
-empty and at rest it offers first the answers a night asks for most after tokens, each one tap:
-Yes and No, then the counts 0 to 5. A larger number is typed. Under them it offers, one line each,
-the cards about a player: You are, only on a seat's card and for its player, then This player is
-and Player name. Then come the official phrases in the order a first night uses them, This is the Demon, These are
-your Minions, These characters are not in play and This character selected you, then the script's
-own character cards ([Content](content.md#homebrew-characters)). Picking one only writes the card,
-in capitals for a word or an official phrase as the printed info tokens are, and it can still be
-changed. The not-in-play phrase writes the saved bluffs under its words, and This character
-selected you brings up the token keys, since it is about a character. Nothing is kept from one
-card to the next. The prompt to write shows only on the empty card at rest and while the letters
-are up, so a card of tokens alone never shows it to the player.
+The editor shows the card's three parts, its text, its tokens and the players it names, beside the
+keys for the part being changed, which is edged in brass. An empty part is one large add. A part
+with something in it has a pencil, which changes it: a tap on a key takes the place of the one token
+or player there, or with several takes one off or puts it on. The tokens and the players also
+have a smaller add, which puts one more beside them. The token keys end with the players' names,
+each a brass token of its own, which belongs to no team. The players' keys list the players. The
+arrow goes back to the menu and wipes the card, so a card started wrong is started again without
+leaving it, and Show card opens the viewer.
 
-This player is and Player name first list the other players, each behind the token on their seat,
-which only the Storyteller sees there. The player chosen writes This player is with their token and
-their name under it, or puts their name on a brass token of its own, which belongs to no team. A
-tap on that name, or on the name token, chooses another player and leaves the token alone, and a
-tap on the token brings up the keys, so each half changes on its own.
+The viewer draws the card as the player reads it: the words, the tokens under them, and the
+players under the tokens, set as large as the words. A card that names players but has no token
+draws each player on a name token instead. Its arrow goes back to the editor; its tick closes the
+card and records it. Escape does what the corner's first control does, a step at a time.
 
 Only You are tells a side, as the official app sends one with a thumb. It starts from the
 character its player believes and shows the side they believe, read from the board, so a side
@@ -186,13 +184,13 @@ starts from the seat's character, or from nothing on a disguised seat, where the
 up for the Storyteller to type it: the Demon must learn a real Marionette or Lunatic, but a Drunk's
 real token must never go out on a hasty tap.
 
-The Storyteller can change any card's words and characters, since a poisoned player may be shown
-something false. The keys are the whole script, since a Lunatic may be shown any good characters.
+The Storyteller can change any card's words, characters and players, since a poisoned player may
+be shown something false. The keys are the whole script, since a Lunatic may be shown any good characters.
 Changing the not-in-play card changes only what this card shows, never the saved bluffs. A card's
 tokens leave out the night and reminder marks, as the setup reveal does. A card opened from a seat
-is recorded when it closes, as it last read, with the player it went to and the players it named,
-so History tells what each player was shown. A card opened from More went to nobody in particular
-and records nothing, nor does a card closed empty.
+is recorded on the viewer's tick, as it read, with the player it went to, the name tokens and the
+players it named, so History tells what each player was shown. A card opened from More went to
+nobody in particular and records nothing, and the menu's cross shows and records nothing.
 
 The character and night references open from the board's edge. Whether they are open is a
 display choice, never a game event ([UI](ui.md#the-board)). The character reference opens on the

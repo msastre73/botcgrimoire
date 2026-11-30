@@ -89,8 +89,6 @@
   "cardYes": "Igen",
   "cardNo": "Nem",
   "notePlaceholder": "Írd be az üzeneted",
-  "noteKeyboard": "Billentyűzet",
-  "noteLetters": "Betűk",
   "noteTokens": "Jelölők",
   "sheetFirstNight": "Első éjszaka",
   "sheetOtherNights": "További éjszakák",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Képernyők leválasztása",
   "cardPlayerName": "Játékos neve",
   "choosePlayer": "Válassz játékost",
-  "changePlayer": "Másik játékos",
-  "notePlayers": "Játékosok"
+  "notePlayers": "Játékosok",
+  "noteText": "Szöveg",
+  "showCard": "Kártya mutatása",
+  "cardPlayerNames": "Játékosnevek",
+  "editText": "Szöveg szerkesztése",
+  "editTokens": "Jelölők cseréje",
+  "addToken": "Jelölő hozzáadása",
+  "editPlayers": "Játékosok cseréje",
+  "addPlayer": "Játékos hozzáadása"
 }

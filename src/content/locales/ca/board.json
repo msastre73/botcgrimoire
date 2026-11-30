@@ -89,8 +89,6 @@
   "cardYes": "Sí",
   "cardNo": "No",
   "notePlaceholder": "Escriviu el vostre missatge",
-  "noteKeyboard": "Teclat",
-  "noteLetters": "Lletres",
   "noteTokens": "Fitxes",
   "sheetFirstNight": "Primera nit",
   "sheetOtherNights": "Altres nits",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Desconnecta les pantalles",
   "cardPlayerName": "Nom de jugador",
   "choosePlayer": "Tria un jugador",
-  "changePlayer": "Canvia el jugador",
-  "notePlayers": "Jugadors"
+  "notePlayers": "Jugadors",
+  "noteText": "Text",
+  "showCard": "Mostra la carta",
+  "cardPlayerNames": "Noms dels jugadors",
+  "editText": "Edita el text",
+  "editTokens": "Canvia les fitxes",
+  "addToken": "Afegeix una fitxa",
+  "editPlayers": "Canvia els jugadors",
+  "addPlayer": "Afegeix un jugador"
 }

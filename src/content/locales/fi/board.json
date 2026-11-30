@@ -89,8 +89,6 @@
   "cardYes": "Kyllä",
   "cardNo": "Ei",
   "notePlaceholder": "Kirjoita viestisi",
-  "noteKeyboard": "Näppäimistö",
-  "noteLetters": "Kirjaimet",
   "noteTokens": "Merkit",
   "sheetFirstNight": "Ensimmäinen yö",
   "sheetOtherNights": "Muut yöt",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Katkaise näytöt",
   "cardPlayerName": "Pelaajan nimi",
   "choosePlayer": "Valitse pelaaja",
-  "changePlayer": "Vaihda pelaaja",
-  "notePlayers": "Pelaajat"
+  "notePlayers": "Pelaajat",
+  "noteText": "Teksti",
+  "showCard": "Näytä kortti",
+  "cardPlayerNames": "Pelaajien nimet",
+  "editText": "Muokkaa tekstiä",
+  "editTokens": "Vaihda merkit",
+  "addToken": "Lisää merkki",
+  "editPlayers": "Vaihda pelaajat",
+  "addPlayer": "Lisää pelaaja"
 }

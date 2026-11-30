@@ -89,8 +89,6 @@
   "cardYes": "はい",
   "cardNo": "いいえ",
   "notePlaceholder": "メッセージを入力",
-  "noteKeyboard": "キーボード",
-  "noteLetters": "文字",
   "noteTokens": "トークン",
   "sheetFirstNight": "最初の夜",
   "sheetOtherNights": "他の夜",
@@ -127,6 +125,13 @@
   "disconnectScreens": "画面の接続を切る",
   "cardPlayerName": "プレイヤー名",
   "choosePlayer": "プレイヤーを選択",
-  "changePlayer": "プレイヤーを変更",
-  "notePlayers": "プレイヤー"
+  "notePlayers": "プレイヤー",
+  "noteText": "テキスト",
+  "showCard": "カードを見せる",
+  "cardPlayerNames": "プレイヤー名",
+  "editText": "テキストを編集",
+  "editTokens": "トークンを変更",
+  "addToken": "トークンを追加",
+  "editPlayers": "プレイヤーを変更",
+  "addPlayer": "プレイヤーを追加"
 }

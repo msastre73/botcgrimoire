@@ -20,7 +20,7 @@ const useShowBluffs = () => {
   const words = useCardWords()
   return (ids: readonly CharacterId[]) => {
     if (ids.length === 0) return
-    interaction.showCard({ words: words('notInPlay'), characters: ids.map((c) => ({ id: c, name: e.name(c) })) })
+    interaction.showCard({ words: words('notInPlay'), characters: ids.map((c) => ({ id: c, name: e.name(c) })), stage: 'viewer' })
   }
 }
 

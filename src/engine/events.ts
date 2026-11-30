@@ -127,8 +127,9 @@ export type Payload =
   | { readonly kind: 'revoke'; readonly grantedBy: EventId }
   | { readonly kind: 'override'; readonly note: string }
   // What a player was shown on a card, recorded when the card closed: its words and tokens, the
-  // side it tinted them, the player This player is named and a player's name token.
-  | { readonly kind: 'showed'; readonly to: SeatId; readonly words: string; readonly characters: readonly CharacterId[]; readonly about?: SeatId; readonly named?: SeatId; readonly alignment?: Alignment }
+  // side it tinted them, players' names on tokens of their own and the players it was about.
+  // `about` and `named` are the single players of the first saves, read as one-player lists.
+  | { readonly kind: 'showed'; readonly to: SeatId; readonly words: string; readonly characters: readonly CharacterId[]; readonly names?: readonly SeatId[]; readonly players?: readonly SeatId[]; readonly about?: SeatId; readonly named?: SeatId; readonly alignment?: Alignment }
   // History's own mark on a vote, which changes no board field: the vote marked or not as the
   // Storyteller tells it, whoever stands on the block.
   | { readonly kind: 'markNomination'; readonly nomination: EventId; readonly marked: boolean }
@@ -144,3 +145,8 @@ export const isBoardEdit = (payload: { readonly kind: string }): boolean =>
 export const unreachable = (x: never): never => {
   throw new Error(`unhandled ${JSON.stringify(x)}`)
 }
+
+// A shown card's players' name tokens and the players it was about, from either way it was saved.
+type Showed = Extract<Payload, { readonly kind: 'showed' }>
+export const shownNames = (e: Showed): readonly SeatId[] => e.names ?? (e.named ? [e.named] : [])
+export const shownPlayers = (e: Showed): readonly SeatId[] => e.players ?? (e.about ? [e.about] : [])

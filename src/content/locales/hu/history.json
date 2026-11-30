@@ -87,7 +87,6 @@
   "marked": "Jelölve",
   "shown": "{name} kapott egy kártyát",
   "shownWords": "{name} ezt látta: {words}",
-  "shownAbout": "{name} azt látta, hogy {other}:",
   "shownTo": "Kinek mutattad",
   "editCard": "Kártya szerkesztése"
 }

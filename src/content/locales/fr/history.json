@@ -87,7 +87,6 @@
   "marked": "Marqué",
   "shown": "On a montré une carte à {name}",
   "shownWords": "On a montré à {name} : {words}",
-  "shownAbout": "On a montré à {name} que {other} est",
   "shownTo": "Montrée à",
   "editCard": "Modifier la carte"
 }

@@ -42,7 +42,7 @@ export const seatCard = (g: Grimoire, kind: SeatCard, seat: SeatId, words: strin
   const characters = seatStart(g, kind, seat).map((id) => ({ id, name: name(id) }))
   // This player is tells a character, never a side: an evil Nightwatchman shown in red would
   // give their alignment away to the player they woke.
-  return kind === 'youAre' ? { words, characters, tint: identity.alignment } : { words, characters, about: { id: seat, name: record.name } }
+  return kind === 'youAre' ? { words, characters, tint: identity.alignment } : { words, characters, players: [{ id: seat, name: record.name }] }
 }
 
 // The players a card can name, in seat order, each with the token on their seat and where This

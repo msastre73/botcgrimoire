@@ -4,7 +4,7 @@
 // marks the board when nobody stands marked that day.
 import type { Alignment, CharacterId } from '../../content'
 import type { Event, EventId, Grimoire, Payload, SeatId } from '../../engine'
-import { today } from '../../engine'
+import { shownNames, shownPlayers, today } from '../../engine'
 import type { LogChange } from '../../store/rewrite'
 import { removedBy } from '../../store/rewrite'
 import type { Line } from './GameChronicle'
@@ -23,8 +23,8 @@ export interface ShownCard {
   readonly to: SeatId
   readonly words: string
   readonly characters: readonly CharacterId[]
-  readonly about?: SeatId
-  readonly named?: SeatId
+  readonly names: readonly SeatId[]
+  readonly players: readonly SeatId[]
   readonly alignment?: Alignment
 }
 
@@ -79,8 +79,8 @@ export const editorOf = (log: readonly Event[], board: Grimoire, line: Line): Ed
     case 'shown': {
       const e = log[fact.edit]
       return e?.kind === 'showed' ? {
-        kind: 'shown', to: e.to, words: e.words, characters: e.characters, ...(e.about ? { about: e.about } : {}),
-        ...(e.named ? { named: e.named } : {}), ...(e.alignment ? { alignment: e.alignment } : {}),
+        kind: 'shown', to: e.to, words: e.words, characters: e.characters, names: shownNames(e), players: shownPlayers(e),
+        ...(e.alignment ? { alignment: e.alignment } : {}),
       } : undefined
     }
     case 'joins': {
@@ -154,8 +154,10 @@ export const correction = (log: readonly Event[], board: Grimoire, line: Line, e
   }
   switch (edited.kind) {
     case 'shown': {
-      const { kind: _kind, ...card } = edited
-      if (fact.kind === 'shown') edit(fact.edit, e => e.kind === 'showed' ? { kind: 'showed', ...card } : undefined)
+      // Written again whole in the current form, so a card from the first saves loses its single fields.
+      const { kind: _kind, names, players, ...card } = edited
+      if (fact.kind === 'shown') edit(fact.edit, e => e.kind === 'showed' ? { kind: 'showed', ...card,
+        ...(names.length ? { names } : {}), ...(players.length ? { players } : {}) } : undefined)
       break
     }
     case 'text':

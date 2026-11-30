@@ -89,8 +89,6 @@
   "cardYes": "Да",
   "cardNo": "Нет",
   "notePlaceholder": "Напишите сообщение",
-  "noteKeyboard": "Клавиатура",
-  "noteLetters": "Буквы",
   "noteTokens": "Жетоны",
   "sheetFirstNight": "Первая ночь",
   "sheetOtherNights": "Другие ночи",
@@ -130,6 +128,13 @@
   "disconnectScreens": "Отключить экраны",
   "cardPlayerName": "Имя игрока",
   "choosePlayer": "Выберите игрока",
-  "changePlayer": "Сменить игрока",
-  "notePlayers": "Игроки"
+  "notePlayers": "Игроки",
+  "noteText": "Текст",
+  "showCard": "Показать карту",
+  "cardPlayerNames": "Имена игроков",
+  "editText": "Изменить текст",
+  "editTokens": "Сменить жетоны",
+  "addToken": "Добавить жетон",
+  "editPlayers": "Сменить игроков",
+  "addPlayer": "Добавить игрока"
 }

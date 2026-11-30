@@ -89,8 +89,6 @@
   "cardYes": "예",
   "cardNo": "아니요",
   "notePlaceholder": "메시지를 입력하세요",
-  "noteKeyboard": "키보드",
-  "noteLetters": "글자",
   "noteTokens": "토큰",
   "sheetFirstNight": "첫날 밤",
   "sheetOtherNights": "다른 밤",
@@ -127,6 +125,13 @@
   "disconnectScreens": "화면 연결 끊기",
   "cardPlayerName": "플레이어 이름",
   "choosePlayer": "플레이어 선택",
-  "changePlayer": "플레이어 변경",
-  "notePlayers": "플레이어"
+  "notePlayers": "플레이어",
+  "noteText": "텍스트",
+  "showCard": "카드 보여 주기",
+  "cardPlayerNames": "플레이어 이름",
+  "editText": "텍스트 편집",
+  "editTokens": "토큰 변경",
+  "addToken": "토큰 추가",
+  "editPlayers": "플레이어 변경",
+  "addPlayer": "플레이어 추가"
 }

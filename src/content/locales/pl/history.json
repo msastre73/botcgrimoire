@@ -91,7 +91,6 @@
   "marked": "Zaznaczony",
   "shown": "{name} zobaczył kartę",
   "shownWords": "{name} zobaczył: {words}",
-  "shownAbout": "{name} zobaczył, że {other} to",
   "shownTo": "Pokazano graczowi",
   "editCard": "Edytuj kartę"
 }

@@ -107,7 +107,10 @@ test('History tells a shown card to another player and changes the card', async 
   const editor = page.getByRole('dialog', { name: 'Edit' })
   await editor.getByRole('button', { name: 'Seat 2', exact: true }).click()
   await editor.getByRole('button', { name: 'Edit the card', exact: true }).click()
+  // The card comes up in its editor, as it was shown, and goes back to History on its tick.
+  await card.getByRole('button', { name: 'Edit the text', exact: true }).click()
   await card.getByRole('textbox', { name: 'Message' }).fill('NO')
+  await card.getByRole('button', { name: 'Show card', exact: true }).click()
   await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(editor.getByRole('button', { name: 'Edit the card', exact: true })).toContainText('NO')
   await editor.getByRole('button', { name: 'Save', exact: true }).click()

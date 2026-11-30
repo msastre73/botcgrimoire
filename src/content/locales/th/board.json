@@ -89,8 +89,6 @@
   "cardYes": "ใช่",
   "cardNo": "ไม่ใช่",
   "notePlaceholder": "เขียนข้อความของคุณ",
-  "noteKeyboard": "แป้นพิมพ์",
-  "noteLetters": "ตัวอักษร",
   "noteTokens": "โทเคน",
   "sheetFirstNight": "คืนแรก",
   "sheetOtherNights": "คืนต่อๆ ไป",
@@ -127,6 +125,13 @@
   "disconnectScreens": "ตัดการเชื่อมต่อหน้าจอ",
   "cardPlayerName": "ชื่อผู้เล่น",
   "choosePlayer": "เลือกผู้เล่น",
-  "changePlayer": "เปลี่ยนผู้เล่น",
-  "notePlayers": "ผู้เล่น"
+  "notePlayers": "ผู้เล่น",
+  "noteText": "ข้อความ",
+  "showCard": "แสดงการ์ด",
+  "cardPlayerNames": "ชื่อผู้เล่น",
+  "editText": "แก้ไขข้อความ",
+  "editTokens": "เปลี่ยนโทเคน",
+  "addToken": "เพิ่มโทเคน",
+  "editPlayers": "เปลี่ยนผู้เล่น",
+  "addPlayer": "เพิ่มผู้เล่น"
 }

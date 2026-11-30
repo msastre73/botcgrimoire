@@ -89,8 +89,6 @@
   "cardYes": "Ja",
   "cardNo": "Nej",
   "notePlaceholder": "Skriv ditt meddelande",
-  "noteKeyboard": "Tangentbord",
-  "noteLetters": "Bokstäver",
   "noteTokens": "Brickor",
   "sheetFirstNight": "Första natten",
   "sheetOtherNights": "Övriga nätter",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Koppla från skärmar",
   "cardPlayerName": "Spelarnamn",
   "choosePlayer": "Välj en spelare",
-  "changePlayer": "Byt spelare",
-  "notePlayers": "Spelare"
+  "notePlayers": "Spelare",
+  "noteText": "Text",
+  "showCard": "Visa kortet",
+  "cardPlayerNames": "Spelarnamn",
+  "editText": "Redigera texten",
+  "editTokens": "Byt brickor",
+  "addToken": "Lägg till en bricka",
+  "editPlayers": "Byt spelare",
+  "addPlayer": "Lägg till en spelare"
 }

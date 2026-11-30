@@ -55,15 +55,17 @@ describe('History\'s corrections', () => {
     expect(told.filter(f => f.kind === 'nomination').map(f => f.kind === 'nomination' && f.marked)).toEqual([true, true])
   })
 
-  test('a card shown is told again to another player, with what it showed', () => {
+  test('a card shown is told again to another player, with what it showed, and a first save reads as lists', () => {
+    // The first saves named one player in `about`; the editor reads it as a list of one.
     const { log, id } = table().night(1, [seat => ({ kind: 'showed', to: seat('Bob'), words: 'THIS PLAYER IS', characters: [asCharacterId('imp')], about: seat('Ann') })]).build()
     const board = reduce('tb', log)
     const line = fact(log, 'shown')
-    expect(editorOf(log, board, line)).toEqual({ kind: 'shown', to: id('Bob'), words: 'THIS PLAYER IS', characters: ['imp'], about: id('Ann') })
-    const { change } = correction(log, board, line, { kind: 'shown', to: id('Cat'), words: '', characters: [], named: id('Dan') })
-    const told = facts(rewriteLog('tb', log, change!)!.log).find(f => f.kind === 'shown')
-    expect(told).toMatchObject({ to: { name: 'Cat' }, named: { name: 'Dan' }, words: '', characters: [] })
-    expect(told && 'about' in told).toBe(false)
+    expect(editorOf(log, board, line)).toEqual({ kind: 'shown', to: id('Bob'), words: 'THIS PLAYER IS', characters: ['imp'], names: [], players: [id('Ann')] })
+    const { change } = correction(log, board, line, { kind: 'shown', to: id('Cat'), words: '', characters: [], names: [id('Dan')], players: [id('Ann'), id('Bob')] })
+    const rewritten = rewriteLog('tb', log, change!)!.log
+    const told = facts(rewritten).find(f => f.kind === 'shown')
+    expect(told).toMatchObject({ to: { name: 'Cat' }, names: [{ name: 'Dan' }], players: [{ name: 'Ann' }, { name: 'Bob' }], words: '', characters: [] })
+    expect(rewritten.find(e => e.kind === 'showed')).not.toHaveProperty('about')
   })
 
   test('only a deletion that changes the board asks first', () => {

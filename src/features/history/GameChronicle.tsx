@@ -37,7 +37,8 @@ interface Sentence {
   readonly names: readonly string[] // set in bold
   readonly icon: Player | IconName
   readonly tokens?: readonly CharacterId[] // a shown card's tokens, after its words
-  readonly named?: string // a shown card's name token, after those
+  readonly named?: readonly string[] // a shown card's name tokens, after those
+  readonly about?: readonly string[] // the players a shown card named under its tokens, last
 }
 
 // The sentence split around the names it mentions, longest name first so "Ann" never cuts "Anna".
@@ -98,11 +99,8 @@ const lineOf = (fact: Exclude<Told, Nomination>, locale: Locale, t: Translate): 
       return { text: fact.text, names: [], icon: 'edit' }
     case 'shown': {
       const words = fact.words.trim()
-      const named = fact.named ? { named: name(fact.named) } : {}
-      if (fact.about) return { text: t('history.shownAbout', { name: name(fact.to), other: name(fact.about) }), names: [name(fact.to), name(fact.about)],
-        icon: 'show', tokens: fact.characters, ...named }
       return { text: words ? t('history.shownWords', { name: name(fact.to), words }) : t('history.shown', { name: name(fact.to) }),
-        names: [name(fact.to)], icon: 'show', tokens: fact.characters, ...named }
+        names: [name(fact.to)], icon: 'show', tokens: fact.characters, named: fact.names.map(name), about: fact.players.map(name) }
     }
   }
 }
@@ -255,7 +253,8 @@ export const Chapters = ({ chapters, ending, locale, t, factsOrder = 'earliest',
                 <span className="history-fact-text"><Bold text={line.text} names={line.names} />
                   {line.tokens?.length ? <span className="history-shown-tokens">{line.tokens.map((id, k) =>
                     <span key={k} title={gameText(locale).role(id as CharacterId).name}><CharacterIcon id={id} size={20} lazy /></span>)}</span> : null}
-                  {line.named ? <span className="history-shown-name">{line.named}</span> : null}
+                  {line.named?.map((n, k) => <span key={k} className="history-shown-name">{n}</span>)}
+                  {line.about?.length ? <strong className="history-shown-about">{line.about.join(', ')}</strong> : null}
                 </span>
                 {actions?.({ kind: 'fact', fact })}
               </li>

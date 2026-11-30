@@ -16,7 +16,7 @@ const hand = (who: string) => vote(who, undefined, 1, true)
 // Each fact as a short line, so a test reads as the story it checks.
 const line = (fact: Fact): string => {
   if (fact.kind === 'note') return `note: ${fact.text}`
-  if (fact.kind === 'shown') return `${fact.to.name} shown${fact.about ? ` ${fact.about.name} is` : ''}: ${fact.words} ${fact.characters.join(' ')}`.trim()
+  if (fact.kind === 'shown') return `${fact.to.name} shown${fact.players.length ? ` ${fact.players.map(p => p.name).join(', ')} is` : ''}: ${fact.words} ${fact.characters.join(' ')}`.trim()
   if (fact.kind !== 'nomination') return `${fact.player.name} ${fact.kind}${fact.kind === 'becomes' ? ` ${fact.player.character}` : ''}`
   const side = (s: typeof fact.by) => (s === 'storyteller' ? 'Storyteller' : s.name)
   return `${fact.exile ? 'exile' : side(fact.by)} → ${side(fact.of)}: ${fact.count} (${fact.hands.map(h => h.player.name + (h.ghost ? '†' : '')).join(', ')})${fact.marked ? ' marked' : ''}`

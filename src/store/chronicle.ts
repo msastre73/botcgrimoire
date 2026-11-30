@@ -4,7 +4,7 @@
 import type { Alignment, CharacterId, Script } from '../content'
 import { isEmptySeat } from '../content'
 import type { Event, EventId, Grimoire, Phase, Seat, SeatId, TokenInstance } from '../engine'
-import { apply, emptyGrimoire, onTheBlock, seatById, today } from '../engine'
+import { apply, emptyGrimoire, onTheBlock, seatById, shownNames, shownPlayers, today } from '../engine'
 
 // A seat as it stood when the fact happened.
 export interface Player {
@@ -29,7 +29,7 @@ export type Fact =
       readonly opened: EventId // the nomination's own edit, which its hands and total name
       readonly marked: boolean } // marked for execution, as the vote ended or as History was told since
   | { readonly kind: 'note'; readonly text: string; readonly edit: EventId } // the Storyteller's own words, at the time they were written
-  | { readonly kind: 'shown'; readonly to: Player; readonly about?: Player; readonly named?: Player; readonly words: string; readonly characters: readonly CharacterId[]; readonly edit: EventId }
+  | { readonly kind: 'shown'; readonly to: Player; readonly names: readonly Player[]; readonly players: readonly Player[]; readonly words: string; readonly characters: readonly CharacterId[]; readonly edit: EventId }
 
 // A reminder or note put on a player during a phase and still there when the phase ended. One
 // taken off again in the same phase was a slip or a move, so it leaves no trace, and taking an
@@ -218,9 +218,8 @@ export const chronicleOf = (log: readonly Event[], script: Script): Chronicle =>
         break
       case 'showed': {
         const to = seatById(before, event.to)
-        const about = event.about === undefined ? undefined : seatById(before, event.about)
-        const named = event.named === undefined ? undefined : seatById(before, event.named)
-        if (to) record({ kind: 'shown', to: playerOf(to), ...(about ? { about: playerOf(about) } : {}), ...(named ? { named: playerOf(named) } : {}),
+        const seats = (ids: readonly SeatId[]) => ids.flatMap(id => { const seat = seatById(before, id); return seat ? [playerOf(seat)] : [] })
+        if (to) record({ kind: 'shown', to: playerOf(to), names: seats(shownNames(event)), players: seats(shownPlayers(event)),
           words: event.words, characters: event.characters, edit: event.id })
         break
       }

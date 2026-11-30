@@ -144,27 +144,24 @@ const EditLine = ({ editor, onSave }: { readonly editor: Editor; readonly onSave
     case 'shown': {
       if (!shown) return null
       const text = gameText(settings.locale)
-      const player = (id: SeatId | undefined) => {
-        const seat = id === undefined ? undefined : seats.find(each => each.id === id)
-        return seat ? { id: seat.id, name: seat.name } : undefined
-      }
-      const about = player(shown.about)
-      const named = player(shown.named)
-      // The card itself comes up to be changed, as it was shown, and comes back here on closing.
+      const players = (ids: readonly SeatId[]) => seats.filter(seat => ids.includes(seat.id)).map(seat => ({ id: seat.id, name: seat.name }))
+      const names = players(shown.names)
+      const about = players(shown.players)
+      // The card comes up in its editor to be changed, as it was shown, and comes back here on its tick.
       const open = () => interaction.showCard({
         words: shown.words, characters: shown.characters.map(id => ({ id, name: text.role(id).name })), to: shown.to,
-        ...(shown.alignment ? { tint: shown.alignment } : {}), ...(about ? { about } : {}), ...(named ? { named } : {}),
+        ...(shown.alignment ? { tint: shown.alignment } : {}), names, players: about, stage: 'editor',
         onClose: card => setShown({
           kind: 'shown', to: shown.to, words: card.words.trim(), characters: card.characters.map(c => asCharacterId(c.id)),
-          ...(card.tint ? { alignment: card.tint } : {}), ...(card.about ? { about: card.about.id as SeatId } : {}),
-          ...(card.named ? { named: card.named.id as SeatId } : {}),
+          ...(card.tint ? { alignment: card.tint } : {}),
+          names: (card.names ?? []).map(n => n.id as SeatId), players: (card.players ?? []).map(p => p.id as SeatId),
         }),
       })
       return <View style={styles.body}>
         <Text style={styles.prompt}>{t('history.shownTo')}</Text>
         <View style={styles.wrap}>{seats.map(seat => <Button key={seat.id} label={seat.name} surface="paper"
           variant={seat.id === shown.to ? 'primary' : 'secondary'} onPress={() => setShown({ ...shown, to: seat.id })} />)}</View>
-        <CardPreview label={t('history.editCard')} words={shown.words} characters={shown.characters} about={about?.name} named={named?.name} onPress={open} />
+        <CardPreview label={t('history.editCard')} words={shown.words} characters={shown.characters} about={about.map(p => p.name)} named={names.map(n => n.name)} onPress={open} />
         <Button label={t('common.save')} variant="primary" surface="paper" onPress={() => onSave(shown)} />
       </View>
     }
@@ -174,17 +171,17 @@ const EditLine = ({ editor, onSave }: { readonly editor: Editor; readonly onSave
 // The card as shown, small, on the felt it is shown on: a tap brings it up to be changed.
 const CardPreview = ({ label, words, characters, about, named, onPress }: {
   readonly label: string; readonly words: string; readonly characters: readonly string[]
-  readonly about?: string | undefined; readonly named?: string | undefined; readonly onPress: () => void
+  readonly about: readonly string[]; readonly named: readonly string[]; readonly onPress: () => void
 }) => {
   const focusVisible = useFocusVisible()
   return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
     style={state => [styles.card, focusStyle(palette, isFocused(state) && focusVisible)]}>
     {words ? <Text style={[type.display.title, styles.cardText]}>{words}</Text> : null}
-    {characters.length || named ? <View style={styles.cardTokens}>
-      {named ? <NameToken name={named} size={48} /> : null}
+    {characters.length || named.length ? <View style={styles.cardTokens}>
       {characters.map((id, k) => <CharacterIcon key={k} id={id} size={48} />)}
+      {named.map((name, k) => <NameToken key={k} name={name} size={48} />)}
     </View> : null}
-    {about ? <Text style={[type.display.title, styles.cardText]}>{about}</Text> : null}
+    {about.length ? <Text style={[type.display.title, styles.cardText]}>{about.join(', ')}</Text> : null}
     <Text style={[type.text.small, styles.cardText, { color: palette.muted }]}>{label}</Text>
   </Pressable>
 }

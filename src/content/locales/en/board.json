@@ -89,8 +89,6 @@
   "cardYes": "Yes",
   "cardNo": "No",
   "notePlaceholder": "Write your message",
-  "noteKeyboard": "Keyboard",
-  "noteLetters": "Letters",
   "noteTokens": "Tokens",
   "sheetFirstNight": "First night",
   "sheetOtherNights": "Other nights",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Disconnect screens",
   "cardPlayerName": "Player name",
   "choosePlayer": "Choose a player",
-  "changePlayer": "Change the player",
-  "notePlayers": "Players"
+  "notePlayers": "Players",
+  "noteText": "Text",
+  "showCard": "Show card",
+  "cardPlayerNames": "Player names",
+  "editText": "Edit the text",
+  "editTokens": "Change the tokens",
+  "addToken": "Add a token",
+  "editPlayers": "Change the players",
+  "addPlayer": "Add a player"
 }

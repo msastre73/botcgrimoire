@@ -25,12 +25,15 @@ export const BoardCard = ({ spec, bluffs, onBluffs }: {
   const offers = useCardOffers(bluffs, onBluffs, spec.to as SeatId | undefined)
   // A card shown to a player is recorded as it stood when it closed: what they last saw.
   const shown = useRef<WrittenCard>(spec)
+  const escapeRef = useRef<(() => void) | null>(null)
   if (!e.board) return null
   const t = e.t
   // An empty card showed nothing, so closing it records nothing and corrects nothing.
   const close = () => {
     const card = shown.current
-    if (card.words.trim() === '' && card.characters.length === 0 && !card.about && !card.named) {
+    const names = card.names ?? []
+    const players = card.players ?? []
+    if (card.words.trim() === '' && card.characters.length === 0 && names.length === 0 && players.length === 0) {
       closeCard()
       return
     }
@@ -43,23 +46,25 @@ export const BoardCard = ({ spec, bluffs, onBluffs }: {
     const characters = card.characters.map(c => asCharacterId(c.id))
     if (spec.to && !e.lookingBack) {
       e.append({ kind: 'showed', to: spec.to as SeatId, words, characters,
-        ...(card.about ? { about: card.about.id as SeatId } : {}), ...(card.named ? { named: card.named.id as SeatId } : {}),
+        ...(names.length ? { names: names.map(n => n.id as SeatId) } : {}), ...(players.length ? { players: players.map(p => p.id as SeatId) } : {}),
         ...(card.tint ? { alignment: card.tint } : {}) })
     }
     closeCard()
   }
   return (
     // A card's words and tokens change as they are typed, so the dialog is named for the action.
-    <Modal visible animationType="none" onRequestClose={close} aria-label={t('board.show')}>
+    // Escape does what the corner's first control does: back a step, or out of the menu.
+    <Modal visible animationType="none" onRequestClose={() => escapeRef.current?.()} aria-label={t('board.show')}>
       <Card spec={spec} keys={e.keyGroups(characterGroups(e.board.script))} answers={offers.answers} presets={offers.presets}
-        onDismiss={close} onCancel={closeCard}
+        onDismiss={close} onCancel={closeCard} escapeRef={escapeRef}
         seats={cardSeats(e.board, e.name, spec.to as SeatId | undefined)}
         onChange={card => { shown.current = card }}
         labels={{
-          close: t('common.close'), placeholder: t('board.notePlaceholder'), message: t('board.noteMessage'),
-          keyboard: t('board.noteKeyboard'), letters: t('board.noteLetters'), tokens: t('board.noteTokens'),
-          choosePlayer: t('board.choosePlayer'), changePlayer: t('board.changePlayer'), back: t('common.back'),
-          done: t('common.done'), players: t('board.notePlayers'),
+          close: t('common.close'), back: t('common.back'), done: t('common.done'), show: t('board.showCard'),
+          placeholder: t('board.notePlaceholder'), message: t('board.noteMessage'),
+          text: t('board.noteText'), tokens: t('board.noteTokens'), players: t('board.notePlayers'), playerNames: t('board.cardPlayerNames'),
+          editText: t('board.editText'), editTokens: t('board.editTokens'), addToken: t('board.addToken'),
+          editPlayers: t('board.editPlayers'), addPlayer: t('board.addPlayer'), choosePlayer: t('board.choosePlayer'),
         }} />
     </Modal>
   )

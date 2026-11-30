@@ -28,15 +28,15 @@ describe('a card from a seat', () => {
 
   test('THIS PLAYER IS names the player under the token and keeps it in its team colours, never the seat side', () => {
     const { g, id } = table().build()
-    expect(seatCard(g, 'thisPlayerIs', id('Ann'), 'This player is', name)).toEqual({ words: 'This player is', characters: printed('imp'), about: { id: id('Ann'), name: 'Ann' } })
+    expect(seatCard(g, 'thisPlayerIs', id('Ann'), 'This player is', name)).toEqual({ words: 'This player is', characters: printed('imp'), players: [{ id: id('Ann'), name: 'Ann' }] })
     // A Nightwatchman who has turned evil wakes their target: red would give the side away.
     const turned = game().seat('Nat', 'nightwatchman', { alignment: 'evil' }).build()
-    expect(seatCard(turned.g, 'thisPlayerIs', turned.id('Nat'), 'w', name)).toEqual({ words: 'w', characters: printed('nightwatchman'), about: { id: turned.id('Nat'), name: 'Nat' } })
+    expect(seatCard(turned.g, 'thisPlayerIs', turned.id('Nat'), 'w', name)).toEqual({ words: 'w', characters: printed('nightwatchman'), players: [{ id: turned.id('Nat'), name: 'Nat' }] })
   })
 
   test('THIS PLAYER IS comes up without a token on a disguised seat, for the Storyteller to type', () => {
     const { g, id } = table().build()
-    expect(seatCard(g, 'thisPlayerIs', id('Cat'), 'w', name)).toEqual({ words: 'w', characters: [], about: { id: id('Cat'), name: 'Cat' } })
+    expect(seatCard(g, 'thisPlayerIs', id('Cat'), 'w', name)).toEqual({ words: 'w', characters: [], players: [{ id: id('Cat'), name: 'Cat' }] })
   })
 
   test('YOU ARE starts from what the player believes, THIS PLAYER IS from the seat unless it is disguised', () => {

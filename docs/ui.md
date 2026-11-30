@@ -65,17 +65,12 @@ Editing windows float in the centre with a margin on every side, phones included
 to an edge. Their content scrolls and their actions stay inside the window. Close, Escape and a tap
 outside dismiss one. There are two exceptions, both where what is being filled must stay in view.
 
-The tokens on a card are typed from keys docked at the foot of an upright window, where a device's
-keyboard lives, or in a panel down the right of a wide one, which has no height to give. The card
-stays in view above or beside them as its own preview, so the Storyteller sees exactly what the
-player will, and its bar stays under the card either way. The card's words are typed on the card in
-the card's own type, so the field is the preview too. The token keys and the device's keyboard take
-the same place in turn, and the card follows the visible viewport so its bar stays above the
-keyboard. The swap never drops the card to the foot between the two: going to the letters, the
-keys stay under the rising keyboard and give up only the height it covers, then fold away what
-still shows once it settles; going to the keys, they lie at the foot of the page, uncovered as the
-keyboard goes down. The card's keys take up to half an upright window, sized from the page and not
-the view above the keyboard, and scroll past that.
+A card's editor keeps its preview and its keys side by side: the keys in a panel down the right of
+a wide window, which has no height to give, or docked at the foot of an upright one, where a
+device's keyboard lives, up to half its height and scrolling past that. The preview shows the
+card's three parts as the player will get them, and the part the keys are for is edged in brass,
+so the Storyteller always sees what a tap changes. The page follows the visible viewport, so with
+the device's keyboard up the text's field stays above it.
 
 Token keys are laid out for reading wherever they appear: as many across as keep each key large
 enough for the name on its arc, four or five on a phone and seven on a tablet, grown to fill the
@@ -315,20 +310,18 @@ lone token takes as much as fits with a margin either side; several stand in a r
 whichever draws them larger, and never run off the side: past the smallest size they wrap and scroll
 down. Three under long words stand two and one, where a column has no height and a row no width. A
 name too small to read on the arc moves to a caption under its token. The top corner stays clear
-for the cross, and a block that cannot fit scrolls. On a card about a player, the player's name
-under the token is set as large as the words: who it is about is half of what the card says. The
-count of a note's length shows only while the letters are up, never on the card a player reads.
+for the arrow and the tick, and a block that cannot fit scrolls. On a card about a player, the
+player's name under the token is set as large as the words: who it is about is half of what the
+card says.
 
-The card has no second state for showing: the Storyteller puts the keyboards away with a tap on
-the felt and turns the device round. Its only controls are then the arrow and the tick in the top
-corner, or the cross on the blank card, and the keyboard switch at the foot, and none says anything
-about the game. The tick closes on a tap, as Escape does. The keys are printed tokens grouped under their team's label, a chosen one
-ringed and checked.
+The viewer is the card turned to the player. Its only controls are the arrow and the tick in the
+top corner, and neither says anything about the game. The keys are printed tokens grouped under
+their team's label, a chosen one ringed and checked, and the players' names after them.
 
-A card about a player starts from that player's seat. The first row of the seat's menu turns in
-place to the two such cards, so showing one needs no pick mode on the ring, no banner and no dimmed
-control, and the ring does not shift. A nomination still picks its nominee on the ring and keeps
-its own marks; that pick ends on a tap off the seats or Escape, since a phone has no Escape key.
+A card about a player starts from that player's seat, whose menu opens the card for them, so
+showing one needs no pick mode on the ring, no banner and no dimmed control, and the ring does not
+shift. A nomination still picks its nominee on the ring and keeps its own marks; that pick ends on
+a tap off the seats or Escape, since a phone has no Escape key.
 
 During a vote the controls sit inside the ring, or dock at the foot when the gap is too small, so no
 voter is covered. They name the nomination as the day's list does, nominator then nominee, with a

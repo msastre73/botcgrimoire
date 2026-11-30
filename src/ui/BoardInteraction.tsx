@@ -21,29 +21,31 @@ export interface PrintedCharacter {
   readonly name: string
 }
 
-// A player on a card: who This player is names under the token, or a name token on its own.
+// A player on a card: one the card is about, named under its tokens, or a name on a token of its own.
 export interface PrintedPlayer {
   readonly id: string
   readonly name: string
 }
 
-// A card as written: the words in display.hero, the printed tokens under them, the tint the player
-// is meant to see (a disguised seat's believed side, never the truth), the player This player is
-// names under the tokens, and a player's name on a token of its own.
+// A card as written: the words, the printed tokens under them, the tint the player is meant to
+// see (a disguised seat's believed side, never the truth), players' names on tokens of their own,
+// and the players the card is about, named under its tokens.
 export interface WrittenCard {
   readonly words: string // empty for the tokens alone
-  readonly characters: readonly PrintedCharacter[] // drawn as printed tokens, left to right; none for words alone
+  readonly characters: readonly PrintedCharacter[] // drawn as printed tokens, left to right
   readonly tint?: 'good' | 'evil'
-  readonly about?: PrintedPlayer
-  readonly named?: PrintedPlayer
+  readonly names?: readonly PrintedPlayer[]
+  readonly players?: readonly PrintedPlayer[]
 }
 
-// What a card comes up with. The Storyteller can then rewrite all of it on the card itself.
+// What a card comes up with. The Storyteller then changes all of it in the card's editor.
 export interface CardSpec extends WrittenCard {
   // The player the card is shown to: it offers You are for them, and closing records what they saw.
   readonly to?: string
   // Takes the card back as it closed instead, for History, which corrects a card already shown.
   readonly onClose?: (card: WrittenCard) => void
+  // Where it opens: the card's menu when blank, else its editor, or the card as the player sees it.
+  readonly stage?: 'editor' | 'viewer'
 }
 
 // One seat to pick from those allowed; the first tap on one completes it. A pick that starts from

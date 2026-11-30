@@ -87,7 +87,6 @@
   "marked": "Markiert",
   "shown": "{name} wurde eine Karte gezeigt",
   "shownWords": "{name} wurde gezeigt: {words}",
-  "shownAbout": "{name} wurde gezeigt, dass {other} ist:",
   "shownTo": "Gezeigt an",
   "editCard": "Karte bearbeiten"
 }

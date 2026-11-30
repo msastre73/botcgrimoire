@@ -89,8 +89,6 @@
   "cardYes": "Ja",
   "cardNo": "Nein",
   "notePlaceholder": "Schreib deine Nachricht",
-  "noteKeyboard": "Tastatur",
-  "noteLetters": "Buchstaben",
   "noteTokens": "Plättchen",
   "sheetFirstNight": "Erste Nacht",
   "sheetOtherNights": "Weitere Nächte",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Bildschirme trennen",
   "cardPlayerName": "Spielername",
   "choosePlayer": "Wähle einen Spieler",
-  "changePlayer": "Spieler ändern",
-  "notePlayers": "Spieler"
+  "notePlayers": "Spieler",
+  "noteText": "Text",
+  "showCard": "Karte zeigen",
+  "cardPlayerNames": "Spielernamen",
+  "editText": "Text bearbeiten",
+  "editTokens": "Plättchen ändern",
+  "addToken": "Plättchen hinzufügen",
+  "editPlayers": "Spieler ändern",
+  "addPlayer": "Spieler hinzufügen"
 }

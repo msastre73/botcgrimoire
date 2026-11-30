@@ -89,8 +89,6 @@
   "cardYes": "Ja",
   "cardNo": "Nei",
   "notePlaceholder": "Skriv meldingen din",
-  "noteKeyboard": "Tastatur",
-  "noteLetters": "Bokstaver",
   "noteTokens": "Brikker",
   "sheetFirstNight": "Første natt",
   "sheetOtherNights": "Andre netter",
@@ -128,6 +126,13 @@
   "disconnectScreens": "Koble fra skjermer",
   "cardPlayerName": "Spillernavn",
   "choosePlayer": "Velg en spiller",
-  "changePlayer": "Bytt spiller",
-  "notePlayers": "Spillere"
+  "notePlayers": "Spillere",
+  "noteText": "Tekst",
+  "showCard": "Vis kortet",
+  "cardPlayerNames": "Spillernavn",
+  "editText": "Rediger teksten",
+  "editTokens": "Bytt brikkene",
+  "addToken": "Legg til en brikke",
+  "editPlayers": "Bytt spillerne",
+  "addPlayer": "Legg til en spiller"
 }

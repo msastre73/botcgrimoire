@@ -89,8 +89,6 @@
   "cardYes": "是",
   "cardNo": "否",
   "notePlaceholder": "写下你的信息",
-  "noteKeyboard": "键盘",
-  "noteLetters": "文字",
   "noteTokens": "标记",
   "sheetFirstNight": "首个夜晚",
   "sheetOtherNights": "其他夜晚",
@@ -127,6 +125,13 @@
   "disconnectScreens": "断开屏幕",
   "cardPlayerName": "玩家名字",
   "choosePlayer": "选择一名玩家",
-  "changePlayer": "更换玩家",
-  "notePlayers": "玩家"
+  "notePlayers": "玩家",
+  "noteText": "文字",
+  "showCard": "展示卡牌",
+  "cardPlayerNames": "玩家名字",
+  "editText": "编辑文字",
+  "editTokens": "更换标记",
+  "addToken": "添加标记",
+  "editPlayers": "更换玩家",
+  "addPlayer": "添加玩家"
 }

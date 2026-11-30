@@ -85,7 +85,6 @@
   "marked": "已标记",
   "shown": "向 {name} 展示了一张卡",
   "shownWords": "向 {name} 展示了：{words}",
-  "shownAbout": "向 {name} 展示了 {other} 是",
   "shownTo": "展示给",
   "editCard": "编辑卡牌"
 }
