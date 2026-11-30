@@ -162,14 +162,15 @@ other players, each behind the token on their seat, which only the Storyteller s
 writes the editor from the one chosen: their token and their name under it. The not-in-play
 phrase writes the saved bluffs. Nothing is kept from one card to the next.
 
-The editor shows the card's three parts, its text, its tokens and the players it names, beside the
-keys for the part being changed, which is edged in brass. An empty part is one large add. A part
-with something in it has a pencil, which changes it: a tap on a key takes the place of the one token
-or player there, or with several takes one off or puts it on. The tokens and the players also
-have a smaller add, which puts one more beside them. The token keys end with the players' names,
-each a brass token of its own, which belongs to no team. The players' keys list the players. The
-arrow goes back to the menu and wipes the card, so a card started wrong is started again without
-leaving it, and Show card opens the viewer.
+The editor draws the card as the viewer will, at the same sizes, beside the keys for the part being
+changed. Its three parts, the text, the tokens and the players it names, are each a group, and a
+tap anywhere on one brings up its keys and edges it in brass. An empty part is a dashed place with
+an add in it, the size of what it waits for: a token's disc, or an oval as wide as a name. The keys
+pick several: a tap puts a token or a player on the card after the others, in the order tapped, and
+a second tap takes it back off. The token keys end with the players' names, each a brass token of
+its own, which belongs to no team. The players' keys list the players. The arrow goes back to the
+menu and wipes the card, so a card started wrong is started again without leaving it, and Show
+card opens the viewer.
 
 The viewer draws the card as the player reads it: the words, the tokens under them, and the
 players under the tokens, set as large as the words. A card that names players but has no token

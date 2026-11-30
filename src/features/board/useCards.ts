@@ -58,12 +58,11 @@ export const useCardOffers = (savedBluffs: readonly CharacterId[], onBluffs: () 
   const presets = [
     ...(youAre ? [{ label: e.t(cardNameKey.youAre), official: true, note: youAre }] : []),
     { label: e.t(cardNameKey.thisPlayerIs), official: true, note: { words: words('thisPlayerIs'), characters: [] }, choose: true },
-    { label: e.t('board.cardPlayerName'), official: true, note: { words: '', characters: [] }, adds: true, names: true },
+    { label: e.t('board.cardPlayerName'), official: true, note: { words: '', characters: [] }, names: true },
     ...phrases.map((phrase): CardPreset => ({
       label: e.t(cardNameKey[phrase]),
       official: true,
       note: { words: words(phrase), characters: phrase === 'notInPlay' ? printed(savedBluffs) : [] },
-      ...(phrase === 'selectedYou' ? { adds: true } : {}),
       // One picker for one job: with no bluffs saved, the tray's drawer chooses them and saves
       // what it shows, so the grimoire never forgets what a Demon saw.
       ...(phrase === 'notInPlay' && savedBluffs.length === 0 ? { instead: () => { interaction.closeCard(); onBluffs() } } : {}),

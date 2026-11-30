@@ -128,10 +128,5 @@
   "notePlayers": "ผู้เล่น",
   "noteText": "ข้อความ",
   "showCard": "แสดงการ์ด",
-  "cardPlayerNames": "ชื่อผู้เล่น",
-  "editText": "แก้ไขข้อความ",
-  "editTokens": "เปลี่ยนโทเคน",
-  "addToken": "เพิ่มโทเคน",
-  "editPlayers": "เปลี่ยนผู้เล่น",
-  "addPlayer": "เพิ่มผู้เล่น"
+  "cardPlayerNames": "ชื่อผู้เล่น"
 }

@@ -129,10 +129,5 @@
   "notePlayers": "Jugadores",
   "noteText": "Texto",
   "showCard": "Mostrar carta",
-  "cardPlayerNames": "Nombres de jugadores",
-  "editText": "Editar el texto",
-  "editTokens": "Cambiar las fichas",
-  "addToken": "Agregar una ficha",
-  "editPlayers": "Cambiar los jugadores",
-  "addPlayer": "Agregar un jugador"
+  "cardPlayerNames": "Nombres de jugadores"
 }

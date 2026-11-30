@@ -129,10 +129,5 @@
   "notePlayers": "Játékosok",
   "noteText": "Szöveg",
   "showCard": "Kártya mutatása",
-  "cardPlayerNames": "Játékosnevek",
-  "editText": "Szöveg szerkesztése",
-  "editTokens": "Jelölők cseréje",
-  "addToken": "Jelölő hozzáadása",
-  "editPlayers": "Játékosok cseréje",
-  "addPlayer": "Játékos hozzáadása"
+  "cardPlayerNames": "Játékosnevek"
 }

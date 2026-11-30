@@ -129,10 +129,5 @@
   "notePlayers": "Spillere",
   "noteText": "Tekst",
   "showCard": "Vis kortet",
-  "cardPlayerNames": "Spillernavn",
-  "editText": "Rediger teksten",
-  "editTokens": "Bytt brikkene",
-  "addToken": "Legg til en brikke",
-  "editPlayers": "Bytt spillerne",
-  "addPlayer": "Legg til en spiller"
+  "cardPlayerNames": "Spillernavn"
 }

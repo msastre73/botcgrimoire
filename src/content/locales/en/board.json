@@ -129,10 +129,5 @@
   "notePlayers": "Players",
   "noteText": "Text",
   "showCard": "Show card",
-  "cardPlayerNames": "Player names",
-  "editText": "Edit the text",
-  "editTokens": "Change the tokens",
-  "addToken": "Add a token",
-  "editPlayers": "Change the players",
-  "addPlayer": "Add a player"
+  "cardPlayerNames": "Player names"
 }

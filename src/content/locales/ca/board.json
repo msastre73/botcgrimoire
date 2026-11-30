@@ -129,10 +129,5 @@
   "notePlayers": "Jugadors",
   "noteText": "Text",
   "showCard": "Mostra la carta",
-  "cardPlayerNames": "Noms dels jugadors",
-  "editText": "Edita el text",
-  "editTokens": "Canvia les fitxes",
-  "addToken": "Afegeix una fitxa",
-  "editPlayers": "Canvia els jugadors",
-  "addPlayer": "Afegeix un jugador"
+  "cardPlayerNames": "Noms dels jugadors"
 }

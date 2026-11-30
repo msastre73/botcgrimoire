@@ -129,10 +129,5 @@
   "notePlayers": "Spelare",
   "noteText": "Text",
   "showCard": "Visa kortet",
-  "cardPlayerNames": "Spelarnamn",
-  "editText": "Redigera texten",
-  "editTokens": "Byt brickor",
-  "addToken": "Lägg till en bricka",
-  "editPlayers": "Byt spelare",
-  "addPlayer": "Lägg till en spelare"
+  "cardPlayerNames": "Spelarnamn"
 }

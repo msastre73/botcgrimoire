@@ -131,10 +131,5 @@
   "notePlayers": "Игроки",
   "noteText": "Текст",
   "showCard": "Показать карту",
-  "cardPlayerNames": "Имена игроков",
-  "editText": "Изменить текст",
-  "editTokens": "Сменить жетоны",
-  "addToken": "Добавить жетон",
-  "editPlayers": "Сменить игроков",
-  "addPlayer": "Добавить игрока"
+  "cardPlayerNames": "Имена игроков"
 }

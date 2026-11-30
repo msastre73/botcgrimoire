@@ -128,10 +128,5 @@
   "notePlayers": "プレイヤー",
   "noteText": "テキスト",
   "showCard": "カードを見せる",
-  "cardPlayerNames": "プレイヤー名",
-  "editText": "テキストを編集",
-  "editTokens": "トークンを変更",
-  "addToken": "トークンを追加",
-  "editPlayers": "プレイヤーを変更",
-  "addPlayer": "プレイヤーを追加"
+  "cardPlayerNames": "プレイヤー名"
 }

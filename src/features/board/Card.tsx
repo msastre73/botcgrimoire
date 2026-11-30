@@ -18,6 +18,7 @@ import { NameToken } from '../../ui/NameToken'
 import { PaperTexture } from '../../ui/PaperTexture'
 import { border, card, font, gutter, hairline, motion, palette, radius, space, tabular, tokenSize, touch, type } from '../../ui/theme'
 import type { Size } from '../../ui/theme'
+import { Icon } from '../../ui/icons'
 import { Token } from '../../ui/Token'
 import type { TokenKey, TokenKeyGroup } from '../../ui/TokenKeys'
 import { TokenKeys } from '../../ui/TokenKeys'
@@ -39,11 +40,6 @@ export interface CardLabels {
   readonly tokens: string
   readonly players: string
   readonly playerNames: string // the players' names among the token keys
-  readonly editText: string
-  readonly editTokens: string
-  readonly addToken: string
-  readonly editPlayers: string
-  readonly addPlayer: string
   readonly choosePlayer: string // over the list This player is starts from
 }
 
@@ -63,7 +59,6 @@ export interface CardPreset {
   readonly note: WrittenCard
   readonly shown?: boolean // a short answer: straight to the viewer
   readonly part?: Part // the part of the editor it opens on; the tokens when omitted
-  readonly adds?: boolean // its part opens to add, as a phrase waiting for its token does
   readonly names?: boolean // the players' names lead the token keys
   readonly choose?: boolean // This player is: the players come first, to write it from one
   readonly instead?: () => void // done in place of writing, where the card is not the place to fill it
@@ -72,18 +67,25 @@ export interface CardPreset {
 type Part = 'text' | 'tokens' | 'players'
 type Stage = 'menu' | 'choose' | 'editor' | 'viewer'
 
+// A token on the card: a character, or a player's name on a token of its own, in the order chosen.
+interface Printed {
+  readonly kind: 'character' | 'name'
+  readonly id: string
+  readonly name: string
+}
 interface Written {
   readonly words: string
-  readonly characters: readonly PrintedCharacter[]
+  readonly tokens: readonly Printed[]
   readonly tint?: 'good' | 'evil'
-  readonly names: readonly PrintedPlayer[]
   readonly players: readonly PrintedPlayer[]
 }
 const written = (c: WrittenCard): Written => ({
-  words: c.words.slice(0, noteLength), characters: c.characters, ...(c.tint ? { tint: c.tint } : {}), names: c.names ?? [], players: c.players ?? [],
+  words: c.words.slice(0, noteLength), ...(c.tint ? { tint: c.tint } : {}), players: c.players ?? [],
+  tokens: [...c.characters.map((t) => ({ kind: 'character' as const, ...t })), ...(c.names ?? []).map((t) => ({ kind: 'name' as const, ...t }))],
 })
-const blank: Written = { words: '', characters: [], names: [], players: [] }
-const isBlank = (c: Written) => c.words.trim() === '' && c.characters.length === 0 && c.names.length === 0 && c.players.length === 0
+const of = (tokens: readonly Printed[], kind: Printed['kind']) => tokens.filter((t) => t.kind === kind).map(({ id, name }) => ({ id, name }))
+const blank: Written = { words: '', tokens: [], players: [] }
+const isBlank = (c: Written) => c.words.trim() === '' && c.tokens.length === 0 && c.players.length === 0
 
 export interface CardProps {
   readonly spec: CardSpec // what the card comes up with
@@ -110,20 +112,14 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel,
   const [note, setNote] = useState<Written>(() => written(spec))
   const [stage, setStage] = useState<Stage>(spec.stage ?? (isBlank(written(spec)) ? 'menu' : 'editor'))
   const [part, setPart] = useState<Part>('tokens')
-  // Editing changes what is there; adding puts one more beside it.
-  const [adding, setAdding] = useState(false)
   const [namesFirst, setNamesFirst] = useState(false)
   const [choosing, setChoosing] = useState<CardPreset>()
   const report = useRef(onChange)
   useEffect(() => { report.current = onChange })
   useEffect(() => {
-    report.current?.({ words: note.words, characters: note.characters, ...(note.tint ? { tint: note.tint } : {}), names: note.names, players: note.players })
+    report.current?.({ words: note.words, characters: of(note.tokens, 'character'), names: of(note.tokens, 'name'), ...(note.tint ? { tint: note.tint } : {}), players: note.players })
   }, [note])
 
-  const edit = (next: Part, add: boolean) => {
-    setPart(next)
-    setAdding(add)
-  }
   const pick = (preset: CardPreset) => {
     if (preset.instead) {
       preset.instead()
@@ -139,7 +135,7 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel,
       setStage('viewer')
       return
     }
-    edit(preset.part ?? 'tokens', !!preset.adds)
+    setPart(preset.part ?? 'tokens')
     setNamesFirst(!!preset.names)
     setStage('editor')
   }
@@ -147,29 +143,18 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel,
   // the Storyteller to choose one.
   const chosen = (seat: CardSeat) => {
     if (!choosing) return
-    setNote({ ...written(choosing.note), characters: seat.start, players: [{ id: seat.id, name: seat.name }] })
-    edit('tokens', seat.start.length === 0)
+    setNote({ ...written({ ...choosing.note, characters: seat.start }), players: [{ id: seat.id, name: seat.name }] })
+    setPart('tokens')
     setNamesFirst(false)
     setStage('editor')
   }
 
-  // A tap while editing changes the one token or player there; with more there, or while adding,
-  // it takes that one, or gives it back.
-  const toggle = <T extends { readonly id: string }>(list: readonly T[], item: T, single: boolean): readonly T[] => {
-    const has = list.some((x) => x.id === item.id)
-    if (single) return has ? [] : [item]
-    return has ? list.filter((x) => x.id !== item.id) : [...list, item]
-  }
-  const singleToken = !adding && note.characters.length + note.names.length <= 1
-  const tapCharacter = (key: TokenKey) => setNote((now) => ({
-    ...now, characters: toggle(now.characters, { id: key.id, name: key.name }, singleToken), names: singleToken ? [] : now.names,
-  }))
-  const tapName = (player: PrintedPlayer) => setNote((now) => ({
-    ...now, names: toggle(now.names, player, singleToken), characters: singleToken ? [] : now.characters,
-  }))
-  const tapPlayer = (player: PrintedPlayer) => setNote((now) => ({
-    ...now, players: toggle(now.players, player, !adding && now.players.length <= 1),
-  }))
+  // A key's tap puts its token or player on the card after the others, or takes it back off.
+  const toggle = <T extends { readonly kind?: string; readonly id: string }>(list: readonly T[], item: T): readonly T[] =>
+    list.some((x) => x.id === item.id && x.kind === item.kind) ? list.filter((x) => !(x.id === item.id && x.kind === item.kind)) : [...list, item]
+  const tapCharacter = (key: TokenKey) => setNote((now) => ({ ...now, tokens: toggle(now.tokens, { kind: 'character', id: key.id, name: key.name }) }))
+  const tapName = (player: PrintedPlayer) => setNote((now) => ({ ...now, tokens: toggle(now.tokens, { kind: 'name', ...player }) }))
+  const tapPlayer = (player: PrintedPlayer) => setNote((now) => ({ ...now, players: toggle(now.players, player) }))
 
   const back: () => void = stage === 'menu' ? onCancel
     : stage === 'choose' ? () => setStage('menu')
@@ -177,7 +162,7 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel,
         : () => setStage('editor')
   useLayoutEffect(() => { escapeRef.current = back })
 
-  const characterKeys = <div data-keys style={{ display: 'contents' }}><TokenKeys groups={keys} chosen={note.characters.map((c) => c.id)} onPress={tapCharacter} /></div>
+  const characterKeys = <div data-keys style={{ display: 'contents' }}><TokenKeys groups={keys} chosen={of(note.tokens, 'character').map((c) => c.id)} onPress={tapCharacter} /></div>
 
   // The page follows the visible viewport, so with the device's keyboard up the editor stays above it.
   const frame = viewport.width > 0
@@ -199,19 +184,19 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel,
           {stage === 'menu' ? (
             <ScrollView contentContainerStyle={styles.content}>
               <Menu placeholder={labels.placeholder} answers={answers} presets={presets} onPick={pick}
-                onWrite={() => { setNote(blank); edit('text', false); setNamesFirst(false); setStage('editor') }} />
+                onWrite={() => { setNote(blank); setPart('text'); setNamesFirst(false); setStage('editor') }} />
             </ScrollView>
           ) : stage === 'choose' ? (
             <ScrollView contentContainerStyle={styles.content}>
               <Players title={labels.choosePlayer} seats={seats} chosen={[]} surface="felt" onPick={chosen} />
             </ScrollView>
           ) : stage === 'viewer' ? (
-            <Viewer note={note} phone={phone} page={page} />
+            <Face note={note} phone={phone} page={page} />
           ) : (
             <View style={[styles.editor, { flexDirection: side ? 'row' : 'column' }]}>
-              <ScrollView style={styles.preview} contentContainerStyle={[styles.previewContent, { paddingHorizontal: phone ? gutter.phone : gutter.tablet }]}>
-                <Preview note={note} part={part} labels={labels} size={phone ? 56 : 80} onEdit={edit} />
-              </ScrollView>
+              <View style={styles.preview}>
+                <Face note={note} phone={phone} page={page} editing={{ part, labels, onPart: setPart }} />
+              </View>
               <View style={[styles.paper, side ? { width: Math.min(card.keys.sideMaximum, page.width * card.keys.sideShare), borderTopWidth: 0, borderRightWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 }
                 : { maxHeight: page.height * card.keys.heightShare }, { backgroundColor: palette.parchment, borderColor: palette.accent }]}>
                 <PaperTexture />
@@ -224,8 +209,8 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel,
                     <View style={styles.tokenKeys}>
                       {namesFirst ? null : characterKeys}
                       <TokenKeys groups={[{ key: 'players', label: labels.playerNames, color: palette.ink, keys: seats.map((s) => ({ id: s.id, name: s.name })) }]}
-                        chosen={note.names.map((n) => n.id)} onPress={tapName}
-                        render={(key, size, press) => <NameKey name={key.name} size={size} on={note.names.some((n) => n.id === key.id)} onPress={press} />} />
+                        chosen={of(note.tokens, 'name').map((n) => n.id)} onPress={tapName}
+                        render={(key, size, press) => <NameKey name={key.name} size={size} on={note.tokens.some((t) => t.kind === 'name' && t.id === key.id)} onPress={press} />} />
                       {namesFirst ? characterKeys : null}
                     </View>
                   )}
@@ -274,54 +259,6 @@ const Menu = ({ placeholder, answers, presets, onPick, onWrite }: {
     </View>
   )
 }
-
-// The card's three parts, each with what changes it. A part with nothing in it is one large add;
-// with something, a pencil changes it and the tokens and players have a smaller add beside it.
-// The part the keys are for is edged in brass.
-const Preview = ({ note, part, labels, size, onEdit }: {
-  readonly note: Written; readonly part: Part; readonly labels: CardLabels; readonly size: number
-  readonly onEdit: (part: Part, adding: boolean) => void
-}) => {
-  const tokens = note.characters.length + note.names.length
-  return (
-    <View style={styles.parts}>
-      <Section title={labels.text} active={part === 'text'} editLabel={labels.editText} onEdit={() => onEdit('text', false)}>
-        <Text style={[type.display.title, styles.centred, { color: note.words ? palette.text : palette.muted }]}>{note.words || labels.placeholder}</Text>
-      </Section>
-      <Section title={labels.tokens} active={part === 'tokens'} editLabel={labels.editTokens} addLabel={labels.addToken}
-        empty={tokens === 0} onEdit={() => onEdit('tokens', false)} onAdd={() => onEdit('tokens', true)}>
-        <View style={styles.row}>
-          {note.characters.map((c, i) => <Token key={`${c.id}-${i}`} character={c.id} name={c.name} size={size} markers={false} {...(note.tint ? { alignment: note.tint } : {})} />)}
-          {note.names.map((n) => <NameToken key={n.id} name={n.name} size={size} />)}
-        </View>
-      </Section>
-      <Section title={labels.players} active={part === 'players'} editLabel={labels.editPlayers} addLabel={labels.addPlayer}
-        empty={note.players.length === 0} onEdit={() => onEdit('players', false)} onAdd={() => onEdit('players', true)}>
-        <Text style={[type.display.title, styles.centred, { color: palette.text }]}>{note.players.map((p) => p.name).join(', ')}</Text>
-      </Section>
-    </View>
-  )
-}
-
-const Section = ({ title, active, empty = false, editLabel, addLabel, onEdit, onAdd, children }: {
-  readonly title: string; readonly active: boolean; readonly empty?: boolean; readonly editLabel: string; readonly addLabel?: string
-  readonly onEdit: () => void; readonly onAdd?: () => void; readonly children: ReactNode
-}) => (
-  <View role="group" aria-label={title} style={[styles.section, { borderColor: active ? palette.accent : palette.feltRaised }]}>
-    <Text style={[type.text.label, styles.sectionTitle, { color: palette.muted }]}>{title}</Text>
-    {empty && onAdd && addLabel ? (
-      <View style={styles.centre}><Token size={tokenSize.chip} add onPress={onAdd} accessibilityLabel={addLabel} /></View>
-    ) : (
-      <View style={styles.sectionBody}>
-        <View style={styles.sectionContent}>{children}</View>
-        <View style={styles.tools}>
-          <IconButton icon="edit" label={editLabel} onPress={onEdit} />
-          {onAdd && addLabel ? <IconButton icon="add" label={addLabel} onPress={onAdd} /> : null}
-        </View>
-      </View>
-    )}
-  </View>
-)
 
 // A player's name among the token keys, ringed once it is on the card.
 const NameKey = ({ name, size, on, onPress }: { readonly name: string; readonly size: number; readonly on: boolean; readonly onPress: () => void }) => {
@@ -373,74 +310,114 @@ const Preset = ({ label, short = false, selected, surface = 'felt', onPress, chi
 
 // The card as the player reads it: the words, then the tokens as one block sized to the window,
 // then the players it is about. With no token, its players are the tokens, each a name of its own.
-const Viewer = ({ note, phone, page }: { readonly note: Written; readonly phone: boolean; readonly page: Size }) => {
+// The editor draws the same card at the same sizes, each of its three parts a group a tap chooses
+// for the keys, and an empty part a dashed place with an add in it: a disc for the tokens, an oval
+// as wide as a name for the players.
+const Face = ({ note, phone, page, editing }: {
+  readonly note: Written; readonly phone: boolean; readonly page: Size
+  readonly editing?: { readonly part: Part; readonly labels: CardLabels; readonly onPart: (part: Part) => void }
+}) => {
   const reduced = useReducedMotion()
   const insets = useSafeAreaInsets()
-  const playersAsTokens = note.characters.length === 0 && note.names.length === 0
-  const names = playersAsTokens ? note.players : note.names
+  const playersAsTokens = !editing && note.tokens.length === 0
+  const tokens: readonly Printed[] = playersAsTokens ? note.players.map((p) => ({ kind: 'name', ...p })) : note.tokens
   const caption = playersAsTokens ? '' : note.players.map((p) => p.name).join(', ')
-  const slots = note.characters.length + names.length
+  const slots = editing ? Math.max(1, tokens.length) : tokens.length
   const words = note.words.trim()
+  const shownWords = words || (editing ? editing.labels.placeholder : '')
   const numberOnly = slots === 0 && !caption && /^\d+$/.test(words)
   const large = Math.min(page.width, page.height) >= card.largeWordsFrom
   const wordsStyle = numberOnly ? styles.number : words.length > 100 ? type.display.title : large ? type.display.heroLarge : type.display.hero
+  const captionType = large ? type.display.heroLarge : type.display.hero
+  const below = caption || editing ? captionType.lineHeight ?? 0 : 0
 
   // The words wrap differently in every locale, so the block is laid out from their measured height.
   const [box, setBox] = useState<Size>({ width: page.width, height: page.height - insets.top - insets.bottom })
-  const [wordsHeight, setWordsHeight] = useState(words ? wordsStyle.lineHeight ?? 0 : 0)
-  const [belowHeight, setBelowHeight] = useState(0)
+  const [wordsHeight, setWordsHeight] = useState(shownWords ? wordsStyle.lineHeight ?? 0 : 0)
+  const [belowHeight, setBelowHeight] = useState(below)
+  // The groups' frames and titles take room the player's card does not have.
+  const chrome = editing ? 3 * (2 * space.md + 20) : 0
   const { size, columns, gap, captioned } = cardTokens({
-    width: box.width, height: box.height, count: slots, roomy: !phone, words: words ? wordsHeight : 0, below: caption ? belowHeight : 0,
+    width: box.width - (editing ? 2 * space.md : 0), height: box.height - chrome, count: slots, roomy: !phone,
+    words: shownWords ? wordsHeight : 0, below: below ? belowHeight : 0,
   })
   const cell = captioned ? size + captionExtra : size
-  const captionStyle = captioned ? wholeWords(note.characters.map((c) => c.name), cell, font.display.semibold, type.display.title) : undefined
+  const captionStyle = captioned ? wholeWords(of(tokens, 'character').map((c) => c.name), cell, font.display.semibold, type.display.title) : undefined
 
   // The reveal, once as the card comes up: the tokens rise from scale 0.6 and no opacity.
-  const [rise] = useState(() => new Animated.Value(0))
+  const [rise] = useState(() => new Animated.Value(editing ? 1 : 0))
   useEffect(() => {
     const run = Animated.timing(rise, { toValue: 1, duration: durationFor(motion.duration.reveal, reduced, true), easing: motion.ease, useNativeDriver: false })
     run.start()
     return () => run.stop()
   }, [reduced, rise])
-  const scale = rise.interpolate({ inputRange: [0, 1], outputRange: reduced ? [1, 1] : [0.6, 1] })
+  const scale = rise.interpolate({ inputRange: [0, 1], outputRange: reduced || editing ? [1, 1] : [0.6, 1] })
   const horizontal = phone ? gutter.phone : gutter.tablet
+  const group = (which: Part, title: string, children: ReactNode) => editing
+    ? <Group title={title} active={editing.part === which} onPress={() => editing.onPart(which)}>{children}</Group>
+    : children
+
+  const text = shownWords ? group('text', editing?.labels.text ?? '', (
+    <View onLayout={(event) => setWordsHeight(event.nativeEvent.layout.height)} style={{ paddingHorizontal: editing ? 0 : horizontal }}>
+      <div data-card-words={words ? '' : undefined} style={{ display: 'contents' }}>
+        <Text style={[wordsStyle, styles.centred, { color: words ? palette.text : palette.muted }]}>{shownWords}</Text>
+      </div>
+    </View>
+  )) : null
+  const grid = slots > 0 ? group('tokens', editing?.labels.tokens ?? '', (
+    <div data-card-tokens style={{ display: 'contents' }}><View style={[styles.grid, { gap, width: columns * cell + (columns - 1) * gap, alignSelf: 'center' }]}>
+      {tokens.length === 0 ? <Dashed width={size} height={size} /> : tokens.map((t, i) => t.kind === 'character' ? (
+        <View key={`c-${t.id}-${i}`} style={[styles.cell, { width: cell }]}>
+          {/* The night and reminder leaves are the Storyteller's, as on the setup reveal. */}
+          <Token character={t.id} name={t.name} size={size} printName={!captioned} markers={false} {...(note.tint ? { alignment: note.tint } : {})} />
+          {captioned ? <Text style={[type.display.title, styles.centred, captionStyle, { color: palette.text }]} numberOfLines={card.captionLines}>{t.name}</Text> : null}
+        </View>
+      ) : <View key={`n-${t.id}-${i}`} style={[styles.cell, { width: cell }]}><NameToken name={t.name} size={size} /></View>)}
+    </View></div>
+  )) : null
+  // Who the card is about is half of what it says, so the names are set as large as the words.
+  const players = caption || editing ? group('players', editing?.labels.players ?? '', (
+    <View onLayout={(event) => setBelowHeight(event.nativeEvent.layout.height)} style={{ alignItems: 'center' }}>
+      {caption ? <Text style={[captionType, styles.centred, { color: palette.text, paddingHorizontal: editing ? 0 : horizontal }]}>{caption}</Text>
+        : <Dashed width={Math.min(box.width * 0.6, 360)} height={captionType.lineHeight ?? 44} />}
+    </View>
+  )) : null
   return (
     <ScrollView
       onLayout={(event) => {
         const { width, height } = event.nativeEvent.layout
         setBox((b) => (b.width === width && b.height === height ? b : { width, height }))
       }}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, editing ? { paddingHorizontal: horizontal, gap: space.md } : null]}
     >
-      {words ? <View onLayout={(event) => setWordsHeight(event.nativeEvent.layout.height)} style={{ paddingHorizontal: horizontal }}>
-        <div data-card-words style={{ display: 'contents' }}><Text style={[wordsStyle, styles.centred, { color: palette.text }]}>{note.words}</Text></div>
-      </View> : null}
-      {slots > 0 || caption ? <Animated.View style={[styles.stage, { opacity: rise, transform: [{ scale }] }, words ? { marginTop: card.wordsGap } : null]}>
-        {slots > 0 ? (
-          <div data-card-tokens style={{ display: 'contents' }}><View style={[styles.grid, { gap, width: columns * cell + (columns - 1) * gap }]}>
-            {note.characters.map((c, i) => (
-              <View key={`${c.id}-${i}`} style={[styles.cell, { width: cell }]}>
-                {/* The night and reminder leaves are the Storyteller's, as on the setup reveal. */}
-                <Token character={c.id} name={c.name} size={size} printName={!captioned} markers={false} {...(note.tint ? { alignment: note.tint } : {})} />
-                {captioned ? (
-                  <Text style={[type.display.title, styles.centred, captionStyle, { color: palette.text }]} numberOfLines={card.captionLines}>{c.name}</Text>
-                ) : null}
-              </View>
-            ))}
-            {names.map((n) => <View key={n.id} style={[styles.cell, { width: cell }]}><NameToken name={n.name} size={size} /></View>)}
-          </View></div>
-        ) : null}
-        {caption ? (
-          // Who the card is about is half of what it says, so the names are set as large as the words.
-          <Text onLayout={(event) => setBelowHeight(event.nativeEvent.layout.height)}
-            style={[large ? type.display.heroLarge : type.display.hero, styles.centred, { color: palette.text, paddingHorizontal: horizontal, marginTop: slots > 0 ? card.captionGap : 0 }]}>
-            {caption}
-          </Text>
-        ) : null}
+      {text}
+      {grid || players ? <Animated.View style={[editing ? styles.parts : styles.stage, { opacity: rise, transform: [{ scale }] }, text && !editing ? { marginTop: card.wordsGap } : null]}>
+        {grid}
+        {players ? <View style={!editing && grid ? { marginTop: card.captionGap } : null}>{players}</View> : null}
       </Animated.View> : null}
     </ScrollView>
   )
 }
+
+// One of the card's three parts in the editor: the whole of it is the tap that brings up its keys,
+// and the one the keys are for is edged in brass.
+const Group = ({ title, active, onPress, children }: { readonly title: string; readonly active: boolean; readonly onPress: () => void; readonly children: ReactNode }) => {
+  const focusVisible = useFocusVisible()
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={title} aria-pressed={active} onPress={onPress}
+      style={(state) => [styles.group, { borderColor: active ? palette.accent : palette.feltRaised }, focusStyle(palette, isFocused(state) && focusVisible)]}>
+      <Text style={[type.text.label, styles.groupTitle, { color: palette.muted }]}>{title}</Text>
+      {children}
+    </Pressable>
+  )
+}
+
+// An empty place on the card, dashed with an add in it, at the size of what it waits for.
+const Dashed = ({ width, height }: { readonly width: number; readonly height: number }) => (
+  <View style={[styles.dashed, { width, height, borderRadius: height / 2, borderColor: palette.muted }]}>
+    <Icon name="add" color={palette.muted} size={Math.max(24, Math.round(height * 0.25))} />
+  </View>
+)
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
@@ -455,16 +432,11 @@ const styles = StyleSheet.create({
   offers: { alignItems: 'center', gap: space.sm, paddingHorizontal: space.md, alignSelf: 'stretch' },
   write: { borderRadius: radius.control, paddingHorizontal: space.md, marginBottom: space.md },
   editor: { flex: 1, minHeight: 0 },
-  preview: { flex: 1 },
-  previewContent: { flexGrow: 1, justifyContent: 'center', paddingTop: card.margin, paddingBottom: space.lg },
-  parts: { gap: space.md, width: '100%', maxWidth: card.presetWidth, alignSelf: 'center' },
-  section: { borderWidth: border, borderRadius: radius.control, padding: space.md, gap: space.sm },
-  sectionTitle: { textTransform: 'uppercase' },
-  sectionBody: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  sectionContent: { flex: 1, minWidth: 0, alignItems: 'center' },
-  tools: { flexDirection: 'row', alignItems: 'center' },
-  centre: { alignItems: 'center' },
-  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.sm },
+  preview: { flex: 1, minHeight: 0 },
+  parts: { gap: space.md },
+  group: { borderWidth: border, borderRadius: radius.control, padding: space.md, gap: space.xs },
+  groupTitle: { textTransform: 'uppercase' },
+  dashed: { borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
   // The keys lie on the sheet's paper, its top corners and brass edge, where a keyboard lives.
   paper: { overflow: 'hidden', borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderWidth: hairline, borderBottomWidth: 0 },
   keys: { paddingHorizontal: space.lg },

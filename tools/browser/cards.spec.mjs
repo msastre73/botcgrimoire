@@ -27,7 +27,8 @@ const openBlank = async page => {
 
 // The editor's text field, its parts, and the viewer's words and printed tokens.
 const field = card => card.getByRole('textbox', { name: 'Message' })
-const part = (card, name) => card.getByRole('group', { name, exact: true })
+// Each of the editor's three parts is one tap that brings up its keys.
+const part = (card, name) => card.getByRole('button', { name, exact: true })
 const words = card => card.locator('[data-card-words]')
 const printed = card => card.locator('[data-card-tokens] text')
 
@@ -35,7 +36,7 @@ const printed = card => card.locator('[data-card-tokens] text')
 const openTokens = async page => {
   const card = await openBlank(page)
   await button(card, 'Write your message').click()
-  await button(card, 'Add a token').click()
+  await part(card, 'Tokens').click()
   return card
 }
 
@@ -117,11 +118,18 @@ test('This player is lists the players first, writes the editor from one, and Hi
   // History tells a night or a day, so the card is shown on the first night.
   await page.getByRole('button', { name: 'Setup', exact: true }).click()
   await page.getByRole('button', { name: 'Start the first night', exact: true }).click()
-  const labels = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => at.querySelector('[role="button"]').getAttribute('aria-label')))
-  const imp = labels.find(label => label.endsWith(', Imp')).split(', ')[0]
-  const to = labels.find(label => !label.endsWith(', Imp') && !label.endsWith(', Drunk')).split(', ')[0]
-  const other = labels.find(label => ![imp, to].includes(label.split(', ')[0])).split(', ')[0]
-  const seat = page.locator('[data-seat-context-target]').getByRole('button', { name: new RegExp(`^${to}, `) }).first()
+  // On a phone the night's panel can cover a seat, so the player shown the card sits in the clear.
+  const seats = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => {
+    const token = at.querySelector('[role="button"]')
+    const box = token.getBoundingClientRect()
+    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+    return { label: token.getAttribute('aria-label'), clear: !!hit && token.contains(hit) }
+  }))
+  const imp = seats.find(s => s.label.endsWith(', Imp')).label.split(', ')[0]
+  const toAt = seats.findIndex(s => s.clear && !s.label.endsWith(', Imp'))
+  const to = seats[toAt].label.split(', ')[0]
+  const other = seats.find(s => ![imp, to].includes(s.label.split(', ')[0])).label.split(', ')[0]
+  const seat = page.locator('[data-seat-context-target]').nth(toAt).getByRole('button').first()
   await seatCard(page, seat, 'This player is')
   const card = theCard(page)
   // The player it is shown to is not among those it can name.
@@ -130,8 +138,9 @@ test('This player is lists the players first, writes the editor from one, and Hi
   await button(players, imp).click()
   await expect(part(card, 'Text')).toContainText('THIS PLAYER IS')
   await expect(part(card, 'Players')).toContainText(imp)
-  // Changing the one player there takes another in its place.
-  await button(card, 'Change the players').click()
+  // The players' keys take one off and put another on.
+  await part(card, 'Players').click()
+  await button(card, imp).click()
   await button(card, other).click()
   await expect(part(card, 'Players')).toHaveText(new RegExp(`Players${other}`))
   await button(card, 'Show card').click()
@@ -160,7 +169,7 @@ test('a card with players and no token shows each player on a token of their own
   const card = await openBlank(page)
   await button(card, 'Write your message').click()
   await field(card).fill('One of these')
-  await button(card, 'Add a player').click()
+  await part(card, 'Players').click()
   await button(card, 'Seat 2').click()
   await button(card, 'Seat 5').click()
   await button(card, 'Show card').click()
@@ -169,19 +178,15 @@ test('a card with players and no token shows each player on a token of their own
   await expect(card.locator('[data-card-tokens]')).toContainText('SEAT 5')
 })
 
-test('a pencil changes the one token there, and the add puts another beside it', async ({ page }) => {
+test('the token keys put tokens and player names on the card in the order tapped, and a second tap takes one off', async ({ page }) => {
   await openBoard(page)
   const card = await openBlank(page)
   await button(card, 'This is the Demon').click()
-  await button(card, 'Add a token').click()
-  await button(card, 'Imp').click()
-  await button(card, 'Change the tokens').click()
-  await button(card, 'Chef').click()
-  await button(card, 'Add a token').click()
-  await button(card, 'Monk').click()
+  for (const name of ['Imp', 'Chef', 'Seat 2', 'Imp', 'Monk']) await button(card, name).click()
   await button(card, 'Show card').click()
   await expect(words(card)).toHaveText('THIS IS THE DEMON')
   await expect(printed(card)).toHaveText(['CHEF', 'MONK'])
+  await expect(card.locator('[data-card-tokens]')).toHaveText(/CHEF.*SEAT 2.*MONK/s)
 })
 
 test('This character selected you opens on its token keys, since it is about a character', async ({ page }) => {
@@ -229,7 +234,6 @@ test('a long name under a token keeps its word whole on the narrowest phone', as
   // Nine tokens under a phrase have no room for names on their arcs, so each has its name beneath.
   const card = await openBlank(page)
   await button(card, 'These are your Minions').click()
-  await button(card, 'Add a token').click()
   const long = ['Washerwoman', 'Undertaker', 'Ravenkeeper', 'Investigator', 'Librarian', 'Poisoner']
   for (const name of [...long, 'Chef', 'Empath', 'Butler']) await button(card, name).click()
   await button(card, 'Show card').click()

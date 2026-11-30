@@ -67,9 +67,9 @@ outside dismiss one. There are two exceptions, both where what is being filled m
 
 A card's editor keeps its preview and its keys side by side: the keys in a panel down the right of
 a wide window, which has no height to give, or docked at the foot of an upright one, where a
-device's keyboard lives, up to half its height and scrolling past that. The preview shows the
-card's three parts as the player will get them, and the part the keys are for is edged in brass,
-so the Storyteller always sees what a tap changes. The page follows the visible viewport, so with
+device's keyboard lives, up to half its height and scrolling past that. The preview is the card
+at the viewer's sizes, its three parts framed as groups, and the part the keys are for is edged in
+brass, so the Storyteller always sees what a tap changes. The page follows the visible viewport, so with
 the device's keyboard up the text's field stays above it.
 
 Token keys are laid out for reading wherever they appear: as many across as keep each key large

@@ -129,10 +129,5 @@
   "notePlayers": "Pelaajat",
   "noteText": "Teksti",
   "showCard": "Näytä kortti",
-  "cardPlayerNames": "Pelaajien nimet",
-  "editText": "Muokkaa tekstiä",
-  "editTokens": "Vaihda merkit",
-  "addToken": "Lisää merkki",
-  "editPlayers": "Vaihda pelaajat",
-  "addPlayer": "Lisää pelaaja"
+  "cardPlayerNames": "Pelaajien nimet"
 }

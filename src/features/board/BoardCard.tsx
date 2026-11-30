@@ -63,8 +63,7 @@ export const BoardCard = ({ spec, bluffs, onBluffs }: {
           close: t('common.close'), back: t('common.back'), done: t('common.done'), show: t('board.showCard'),
           placeholder: t('board.notePlaceholder'), message: t('board.noteMessage'),
           text: t('board.noteText'), tokens: t('board.noteTokens'), players: t('board.notePlayers'), playerNames: t('board.cardPlayerNames'),
-          editText: t('board.editText'), editTokens: t('board.editTokens'), addToken: t('board.addToken'),
-          editPlayers: t('board.editPlayers'), addPlayer: t('board.addPlayer'), choosePlayer: t('board.choosePlayer'),
+          choosePlayer: t('board.choosePlayer'),
         }} />
     </Modal>
   )

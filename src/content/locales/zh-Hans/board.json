@@ -128,10 +128,5 @@
   "notePlayers": "玩家",
   "noteText": "文字",
   "showCard": "展示卡牌",
-  "cardPlayerNames": "玩家名字",
-  "editText": "编辑文字",
-  "editTokens": "更换标记",
-  "addToken": "添加标记",
-  "editPlayers": "更换玩家",
-  "addPlayer": "添加玩家"
+  "cardPlayerNames": "玩家名字"
 }
