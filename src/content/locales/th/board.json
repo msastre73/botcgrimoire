@@ -108,5 +108,20 @@
   "nominatorToday": "เสนอชื่อแล้ววันนี้",
   "nomineeToday": "ถูกเสนอชื่อแล้ววันนี้",
   "referenceCharacters": "ตัวละคร",
-  "referenceResize": "ปรับขนาดแถบอ้างอิง"
+  "referenceResize": "ปรับขนาดแถบอ้างอิง",
+  "playersHere": "ในหน้าต่างใหม่",
+  "playersElsewhere": "บนหน้าจออื่น",
+  "pairTitle": "เชื่อมต่อหน้าจออื่น",
+  "pairScan": "สแกนโค้ดบนหน้าจออื่น",
+  "pairPaste": "หรือวางโค้ดของหน้าจอนั้น",
+  "pairUseCode": "เชื่อมต่อ",
+  "pairScanAgain": "สแกนอีกครั้ง",
+  "pairShowAnswer": "จากนั้นยกโค้ดนี้ให้กล้องของหน้าจออื่นสแกน",
+  "pairCodeLabel": "โค้ดเชื่อมต่อ",
+  "pairBadCode": "นี่ไม่ใช่โค้ดเชื่อมต่อของแอปนี้",
+  "pairFailed": "เชื่อมต่อไม่ได้ อุปกรณ์ทั้งสองต้องอยู่ในวายฟายเดียวกัน",
+  "screensConnected": {
+    "other": "เชื่อมต่อ {count} หน้าจอแล้ว"
+  },
+  "disconnectScreens": "ตัดการเชื่อมต่อหน้าจอ"
 }

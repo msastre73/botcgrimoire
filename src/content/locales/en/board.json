@@ -108,5 +108,21 @@
   "nominatorToday": "Has nominated today",
   "nomineeToday": "Has been nominated today",
   "referenceCharacters": "Characters",
-  "referenceResize": "Resize reference drawer"
+  "referenceResize": "Resize reference drawer",
+  "playersHere": "In a new window",
+  "playersElsewhere": "On another screen",
+  "pairTitle": "Connect another screen",
+  "pairScan": "Scan the code on the other screen",
+  "pairPaste": "Or paste its code",
+  "pairUseCode": "Connect",
+  "pairScanAgain": "Scan again",
+  "pairShowAnswer": "Now hold this code up to the other screen's camera.",
+  "pairCodeLabel": "Connection code",
+  "pairBadCode": "That is not a connection code from this app.",
+  "pairFailed": "Could not connect. Both devices must be on the same wifi.",
+  "screensConnected": {
+    "one": "{count} screen connected",
+    "other": "{count} screens connected"
+  },
+  "disconnectScreens": "Disconnect screens"
 }

@@ -108,5 +108,23 @@
   "nominatorToday": "Dziś już nominował(a)",
   "nomineeToday": "Dziś już nominowany(a)",
   "referenceCharacters": "Postacie",
-  "referenceResize": "Zmień rozmiar panelu postaci"
+  "referenceResize": "Zmień rozmiar panelu postaci",
+  "playersHere": "W nowym oknie",
+  "playersElsewhere": "Na innym ekranie",
+  "pairTitle": "Połącz inny ekran",
+  "pairScan": "Zeskanuj kod z drugiego ekranu",
+  "pairPaste": "Albo wklej jego kod",
+  "pairUseCode": "Połącz",
+  "pairScanAgain": "Skanuj ponownie",
+  "pairShowAnswer": "Teraz pokaż ten kod kamerze drugiego ekranu.",
+  "pairCodeLabel": "Kod połączenia",
+  "pairBadCode": "To nie jest kod połączenia z tej aplikacji.",
+  "pairFailed": "Nie udało się połączyć. Oba urządzenia muszą być w tej samej sieci wifi.",
+  "screensConnected": {
+    "one": "Połączono {count} ekran",
+    "few": "Połączono {count} ekrany",
+    "many": "Połączono {count} ekranów",
+    "other": "Połączono {count} ekranu"
+  },
+  "disconnectScreens": "Rozłącz ekrany"
 }

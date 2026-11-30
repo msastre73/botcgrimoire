@@ -108,5 +108,21 @@
   "nominatorToday": "Har nominerat i dag",
   "nomineeToday": "Har nominerats i dag",
   "referenceCharacters": "Roller",
-  "referenceResize": "Ändra storlek på referenspanelen"
+  "referenceResize": "Ändra storlek på referenspanelen",
+  "playersHere": "I ett nytt fönster",
+  "playersElsewhere": "På en annan skärm",
+  "pairTitle": "Anslut en annan skärm",
+  "pairScan": "Skanna koden på den andra skärmen",
+  "pairPaste": "Eller klistra in dess kod",
+  "pairUseCode": "Anslut",
+  "pairScanAgain": "Skanna igen",
+  "pairShowAnswer": "Håll nu upp den här koden mot den andra skärmens kamera.",
+  "pairCodeLabel": "Anslutningskod",
+  "pairBadCode": "Det är ingen anslutningskod från den här appen.",
+  "pairFailed": "Kunde inte ansluta. Båda enheterna måste vara på samma wifi.",
+  "screensConnected": {
+    "one": "{count} skärm ansluten",
+    "other": "{count} skärmar anslutna"
+  },
+  "disconnectScreens": "Koppla från skärmar"
 }

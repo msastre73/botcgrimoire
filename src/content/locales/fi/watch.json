@@ -1,0 +1,11 @@
+{
+  "hint": "Pöydän näytöllä",
+  "unsupported": "Tämä selain ei voi yhdistää toiseen laitteeseen.",
+  "waiting": "Yhdistetty. Odotetaan pelilautaa.",
+  "lost": "Yhteys katkesi.",
+  "again": "Yhdistä uudelleen",
+  "intro": "Napauta Tarinankertojan laitteella Pelaajien näkymä, sitten Toisella näytöllä, ja skannaa tämä koodi.",
+  "thenScan": "Näytä sitten tälle näytölle koodi, jonka Tarinankertojan laite antaa.",
+  "scan": "Skannaa Tarinankertojan koodi",
+  "scanHint": "Pidä Tarinankertojan näyttöä tämän kameran edessä"
+}

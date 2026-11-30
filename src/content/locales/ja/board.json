@@ -108,5 +108,20 @@
   "nominatorToday": "今日すでに告発した",
   "nomineeToday": "今日すでに告発された",
   "referenceCharacters": "キャラクター",
-  "referenceResize": "早見表のサイズを変更"
+  "referenceResize": "早見表のサイズを変更",
+  "playersHere": "新しいウィンドウで",
+  "playersElsewhere": "別の画面で",
+  "pairTitle": "別の画面をつなぐ",
+  "pairScan": "別の画面のコードを読み取る",
+  "pairPaste": "またはコードを貼り付け",
+  "pairUseCode": "接続",
+  "pairScanAgain": "もう一度読み取る",
+  "pairShowAnswer": "このコードを別の画面のカメラに見せてください。",
+  "pairCodeLabel": "接続コード",
+  "pairBadCode": "このアプリの接続コードではありません。",
+  "pairFailed": "接続できませんでした。両方の端末を同じWi-Fiにつないでください。",
+  "screensConnected": {
+    "other": "{count}台の画面に接続中"
+  },
+  "disconnectScreens": "画面の接続を切る"
 }

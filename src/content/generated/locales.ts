@@ -7,6 +7,7 @@ import ca_home from '../locales/ca/home.json'
 import ca_night from '../locales/ca/night.json'
 import ca_scripts from '../locales/ca/scripts.json'
 import ca_setup from '../locales/ca/setup.json'
+import ca_watch from '../locales/ca/watch.json'
 import de_board from '../locales/de/board.json'
 import de_common from '../locales/de/common.json'
 import de_day from '../locales/de/day.json'
@@ -15,6 +16,7 @@ import de_home from '../locales/de/home.json'
 import de_night from '../locales/de/night.json'
 import de_scripts from '../locales/de/scripts.json'
 import de_setup from '../locales/de/setup.json'
+import de_watch from '../locales/de/watch.json'
 import en_board from '../locales/en/board.json'
 import en_common from '../locales/en/common.json'
 import en_day from '../locales/en/day.json'
@@ -23,6 +25,7 @@ import en_home from '../locales/en/home.json'
 import en_night from '../locales/en/night.json'
 import en_scripts from '../locales/en/scripts.json'
 import en_setup from '../locales/en/setup.json'
+import en_watch from '../locales/en/watch.json'
 import es_board from '../locales/es/board.json'
 import es_common from '../locales/es/common.json'
 import es_day from '../locales/es/day.json'
@@ -31,6 +34,7 @@ import es_home from '../locales/es/home.json'
 import es_night from '../locales/es/night.json'
 import es_scripts from '../locales/es/scripts.json'
 import es_setup from '../locales/es/setup.json'
+import es_watch from '../locales/es/watch.json'
 import es_419_board from '../locales/es-419/board.json'
 import es_419_common from '../locales/es-419/common.json'
 import es_419_day from '../locales/es-419/day.json'
@@ -39,6 +43,7 @@ import es_419_home from '../locales/es-419/home.json'
 import es_419_night from '../locales/es-419/night.json'
 import es_419_scripts from '../locales/es-419/scripts.json'
 import es_419_setup from '../locales/es-419/setup.json'
+import es_419_watch from '../locales/es-419/watch.json'
 import fr_board from '../locales/fr/board.json'
 import fr_common from '../locales/fr/common.json'
 import fr_day from '../locales/fr/day.json'
@@ -47,6 +52,7 @@ import fr_home from '../locales/fr/home.json'
 import fr_night from '../locales/fr/night.json'
 import fr_scripts from '../locales/fr/scripts.json'
 import fr_setup from '../locales/fr/setup.json'
+import fr_watch from '../locales/fr/watch.json'
 import hu_board from '../locales/hu/board.json'
 import hu_common from '../locales/hu/common.json'
 import hu_day from '../locales/hu/day.json'
@@ -55,6 +61,7 @@ import hu_home from '../locales/hu/home.json'
 import hu_night from '../locales/hu/night.json'
 import hu_scripts from '../locales/hu/scripts.json'
 import hu_setup from '../locales/hu/setup.json'
+import hu_watch from '../locales/hu/watch.json'
 import nb_NO_board from '../locales/nb-NO/board.json'
 import nb_NO_common from '../locales/nb-NO/common.json'
 import nb_NO_day from '../locales/nb-NO/day.json'
@@ -63,6 +70,7 @@ import nb_NO_home from '../locales/nb-NO/home.json'
 import nb_NO_night from '../locales/nb-NO/night.json'
 import nb_NO_scripts from '../locales/nb-NO/scripts.json'
 import nb_NO_setup from '../locales/nb-NO/setup.json'
+import nb_NO_watch from '../locales/nb-NO/watch.json'
 import pl_board from '../locales/pl/board.json'
 import pl_common from '../locales/pl/common.json'
 import pl_day from '../locales/pl/day.json'
@@ -71,6 +79,7 @@ import pl_home from '../locales/pl/home.json'
 import pl_night from '../locales/pl/night.json'
 import pl_scripts from '../locales/pl/scripts.json'
 import pl_setup from '../locales/pl/setup.json'
+import pl_watch from '../locales/pl/watch.json'
 import fi_board from '../locales/fi/board.json'
 import fi_common from '../locales/fi/common.json'
 import fi_day from '../locales/fi/day.json'
@@ -79,6 +88,7 @@ import fi_home from '../locales/fi/home.json'
 import fi_night from '../locales/fi/night.json'
 import fi_scripts from '../locales/fi/scripts.json'
 import fi_setup from '../locales/fi/setup.json'
+import fi_watch from '../locales/fi/watch.json'
 import sv_board from '../locales/sv/board.json'
 import sv_common from '../locales/sv/common.json'
 import sv_day from '../locales/sv/day.json'
@@ -87,6 +97,7 @@ import sv_home from '../locales/sv/home.json'
 import sv_night from '../locales/sv/night.json'
 import sv_scripts from '../locales/sv/scripts.json'
 import sv_setup from '../locales/sv/setup.json'
+import sv_watch from '../locales/sv/watch.json'
 import ru_board from '../locales/ru/board.json'
 import ru_common from '../locales/ru/common.json'
 import ru_day from '../locales/ru/day.json'
@@ -95,6 +106,7 @@ import ru_home from '../locales/ru/home.json'
 import ru_night from '../locales/ru/night.json'
 import ru_scripts from '../locales/ru/scripts.json'
 import ru_setup from '../locales/ru/setup.json'
+import ru_watch from '../locales/ru/watch.json'
 import th_board from '../locales/th/board.json'
 import th_common from '../locales/th/common.json'
 import th_day from '../locales/th/day.json'
@@ -103,6 +115,7 @@ import th_home from '../locales/th/home.json'
 import th_night from '../locales/th/night.json'
 import th_scripts from '../locales/th/scripts.json'
 import th_setup from '../locales/th/setup.json'
+import th_watch from '../locales/th/watch.json'
 import ko_board from '../locales/ko/board.json'
 import ko_common from '../locales/ko/common.json'
 import ko_day from '../locales/ko/day.json'
@@ -111,6 +124,7 @@ import ko_home from '../locales/ko/home.json'
 import ko_night from '../locales/ko/night.json'
 import ko_scripts from '../locales/ko/scripts.json'
 import ko_setup from '../locales/ko/setup.json'
+import ko_watch from '../locales/ko/watch.json'
 import ja_board from '../locales/ja/board.json'
 import ja_common from '../locales/ja/common.json'
 import ja_day from '../locales/ja/day.json'
@@ -119,6 +133,7 @@ import ja_home from '../locales/ja/home.json'
 import ja_night from '../locales/ja/night.json'
 import ja_scripts from '../locales/ja/scripts.json'
 import ja_setup from '../locales/ja/setup.json'
+import ja_watch from '../locales/ja/watch.json'
 import zh_Hans_board from '../locales/zh-Hans/board.json'
 import zh_Hans_common from '../locales/zh-Hans/common.json'
 import zh_Hans_day from '../locales/zh-Hans/day.json'
@@ -127,6 +142,7 @@ import zh_Hans_home from '../locales/zh-Hans/home.json'
 import zh_Hans_night from '../locales/zh-Hans/night.json'
 import zh_Hans_scripts from '../locales/zh-Hans/scripts.json'
 import zh_Hans_setup from '../locales/zh-Hans/setup.json'
+import zh_Hans_watch from '../locales/zh-Hans/watch.json'
 import ca_game from '../../../assets/data/raw/translations/game/ca.json'
 import de_game from '../../../assets/data/raw/translations/game/de.json'
 import es_game from '../../../assets/data/raw/translations/game/es.json'
@@ -146,22 +162,22 @@ import zh_Hans_game from '../../../assets/data/raw/translations/game/zh_Hans.jso
 export const locales = ["ca","de","en","es","es-419","fr","hu","nb-NO","pl","fi","sv","ru","th","ko","ja","zh-Hans"] as const
 
 export const uiText = {
-  "ca": { board: ca_board, common: ca_common, day: ca_day, history: ca_history, home: ca_home, night: ca_night, scripts: ca_scripts, setup: ca_setup },
-  "de": { board: de_board, common: de_common, day: de_day, history: de_history, home: de_home, night: de_night, scripts: de_scripts, setup: de_setup },
-  "en": { board: en_board, common: en_common, day: en_day, history: en_history, home: en_home, night: en_night, scripts: en_scripts, setup: en_setup },
-  "es": { board: es_board, common: es_common, day: es_day, history: es_history, home: es_home, night: es_night, scripts: es_scripts, setup: es_setup },
-  "es-419": { board: es_419_board, common: es_419_common, day: es_419_day, history: es_419_history, home: es_419_home, night: es_419_night, scripts: es_419_scripts, setup: es_419_setup },
-  "fr": { board: fr_board, common: fr_common, day: fr_day, history: fr_history, home: fr_home, night: fr_night, scripts: fr_scripts, setup: fr_setup },
-  "hu": { board: hu_board, common: hu_common, day: hu_day, history: hu_history, home: hu_home, night: hu_night, scripts: hu_scripts, setup: hu_setup },
-  "nb-NO": { board: nb_NO_board, common: nb_NO_common, day: nb_NO_day, history: nb_NO_history, home: nb_NO_home, night: nb_NO_night, scripts: nb_NO_scripts, setup: nb_NO_setup },
-  "pl": { board: pl_board, common: pl_common, day: pl_day, history: pl_history, home: pl_home, night: pl_night, scripts: pl_scripts, setup: pl_setup },
-  "fi": { board: fi_board, common: fi_common, day: fi_day, history: fi_history, home: fi_home, night: fi_night, scripts: fi_scripts, setup: fi_setup },
-  "sv": { board: sv_board, common: sv_common, day: sv_day, history: sv_history, home: sv_home, night: sv_night, scripts: sv_scripts, setup: sv_setup },
-  "ru": { board: ru_board, common: ru_common, day: ru_day, history: ru_history, home: ru_home, night: ru_night, scripts: ru_scripts, setup: ru_setup },
-  "th": { board: th_board, common: th_common, day: th_day, history: th_history, home: th_home, night: th_night, scripts: th_scripts, setup: th_setup },
-  "ko": { board: ko_board, common: ko_common, day: ko_day, history: ko_history, home: ko_home, night: ko_night, scripts: ko_scripts, setup: ko_setup },
-  "ja": { board: ja_board, common: ja_common, day: ja_day, history: ja_history, home: ja_home, night: ja_night, scripts: ja_scripts, setup: ja_setup },
-  "zh-Hans": { board: zh_Hans_board, common: zh_Hans_common, day: zh_Hans_day, history: zh_Hans_history, home: zh_Hans_home, night: zh_Hans_night, scripts: zh_Hans_scripts, setup: zh_Hans_setup },
+  "ca": { board: ca_board, common: ca_common, day: ca_day, history: ca_history, home: ca_home, night: ca_night, scripts: ca_scripts, setup: ca_setup, watch: ca_watch },
+  "de": { board: de_board, common: de_common, day: de_day, history: de_history, home: de_home, night: de_night, scripts: de_scripts, setup: de_setup, watch: de_watch },
+  "en": { board: en_board, common: en_common, day: en_day, history: en_history, home: en_home, night: en_night, scripts: en_scripts, setup: en_setup, watch: en_watch },
+  "es": { board: es_board, common: es_common, day: es_day, history: es_history, home: es_home, night: es_night, scripts: es_scripts, setup: es_setup, watch: es_watch },
+  "es-419": { board: es_419_board, common: es_419_common, day: es_419_day, history: es_419_history, home: es_419_home, night: es_419_night, scripts: es_419_scripts, setup: es_419_setup, watch: es_419_watch },
+  "fr": { board: fr_board, common: fr_common, day: fr_day, history: fr_history, home: fr_home, night: fr_night, scripts: fr_scripts, setup: fr_setup, watch: fr_watch },
+  "hu": { board: hu_board, common: hu_common, day: hu_day, history: hu_history, home: hu_home, night: hu_night, scripts: hu_scripts, setup: hu_setup, watch: hu_watch },
+  "nb-NO": { board: nb_NO_board, common: nb_NO_common, day: nb_NO_day, history: nb_NO_history, home: nb_NO_home, night: nb_NO_night, scripts: nb_NO_scripts, setup: nb_NO_setup, watch: nb_NO_watch },
+  "pl": { board: pl_board, common: pl_common, day: pl_day, history: pl_history, home: pl_home, night: pl_night, scripts: pl_scripts, setup: pl_setup, watch: pl_watch },
+  "fi": { board: fi_board, common: fi_common, day: fi_day, history: fi_history, home: fi_home, night: fi_night, scripts: fi_scripts, setup: fi_setup, watch: fi_watch },
+  "sv": { board: sv_board, common: sv_common, day: sv_day, history: sv_history, home: sv_home, night: sv_night, scripts: sv_scripts, setup: sv_setup, watch: sv_watch },
+  "ru": { board: ru_board, common: ru_common, day: ru_day, history: ru_history, home: ru_home, night: ru_night, scripts: ru_scripts, setup: ru_setup, watch: ru_watch },
+  "th": { board: th_board, common: th_common, day: th_day, history: th_history, home: th_home, night: th_night, scripts: th_scripts, setup: th_setup, watch: th_watch },
+  "ko": { board: ko_board, common: ko_common, day: ko_day, history: ko_history, home: ko_home, night: ko_night, scripts: ko_scripts, setup: ko_setup, watch: ko_watch },
+  "ja": { board: ja_board, common: ja_common, day: ja_day, history: ja_history, home: ja_home, night: ja_night, scripts: ja_scripts, setup: ja_setup, watch: ja_watch },
+  "zh-Hans": { board: zh_Hans_board, common: zh_Hans_common, day: zh_Hans_day, history: zh_Hans_history, home: zh_Hans_home, night: zh_Hans_night, scripts: zh_Hans_scripts, setup: zh_Hans_setup, watch: zh_Hans_watch },
 } as const
 
 export const gameTranslations = {

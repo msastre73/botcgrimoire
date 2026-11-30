@@ -108,5 +108,21 @@
   "nominatorToday": "Har nominert i dag",
   "nomineeToday": "Er nominert i dag",
   "referenceCharacters": "Roller",
-  "referenceResize": "Endre størrelse på rolleoversikten"
+  "referenceResize": "Endre størrelse på rolleoversikten",
+  "playersHere": "I et nytt vindu",
+  "playersElsewhere": "På en annen skjerm",
+  "pairTitle": "Koble til en annen skjerm",
+  "pairScan": "Skann koden på den andre skjermen",
+  "pairPaste": "Eller lim inn koden",
+  "pairUseCode": "Koble til",
+  "pairScanAgain": "Skann på nytt",
+  "pairShowAnswer": "Hold nå denne koden opp mot kameraet på den andre skjermen.",
+  "pairCodeLabel": "Tilkoblingskode",
+  "pairBadCode": "Det er ikke en tilkoblingskode fra denne appen.",
+  "pairFailed": "Kunne ikke koble til. Begge enhetene må være på samme wifi.",
+  "screensConnected": {
+    "one": "{count} skjerm tilkoblet",
+    "other": "{count} skjermer tilkoblet"
+  },
+  "disconnectScreens": "Koble fra skjermer"
 }

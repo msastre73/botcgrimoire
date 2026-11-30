@@ -108,5 +108,21 @@
   "nominatorToday": "A nommé aujourd’hui",
   "nomineeToday": "A été nommé aujourd’hui",
   "referenceCharacters": "Rôles",
-  "referenceResize": "Redimensionner le tiroir de référence"
+  "referenceResize": "Redimensionner le tiroir de référence",
+  "playersHere": "Dans une nouvelle fenêtre",
+  "playersElsewhere": "Sur un autre écran",
+  "pairTitle": "Connecter un autre écran",
+  "pairScan": "Scannez le code de l'autre écran",
+  "pairPaste": "Ou collez son code",
+  "pairUseCode": "Connecter",
+  "pairScanAgain": "Scanner à nouveau",
+  "pairShowAnswer": "Présentez maintenant ce code à la caméra de l'autre écran.",
+  "pairCodeLabel": "Code de connexion",
+  "pairBadCode": "Ce n'est pas un code de connexion de cette app.",
+  "pairFailed": "Connexion impossible. Les deux appareils doivent être sur le même wifi.",
+  "screensConnected": {
+    "one": "{count} écran connecté",
+    "other": "{count} écrans connectés"
+  },
+  "disconnectScreens": "Déconnecter les écrans"
 }

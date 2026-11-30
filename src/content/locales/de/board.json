@@ -108,5 +108,21 @@
   "nominatorToday": "Hat heute nominiert",
   "nomineeToday": "Wurde heute nominiert",
   "referenceCharacters": "Charaktere",
-  "referenceResize": "Größe der Referenzleiste ändern"
+  "referenceResize": "Größe der Referenzleiste ändern",
+  "playersHere": "In einem neuen Fenster",
+  "playersElsewhere": "Auf einem anderen Bildschirm",
+  "pairTitle": "Anderen Bildschirm verbinden",
+  "pairScan": "Scanne den Code auf dem anderen Bildschirm",
+  "pairPaste": "Oder füge seinen Code ein",
+  "pairUseCode": "Verbinden",
+  "pairScanAgain": "Erneut scannen",
+  "pairShowAnswer": "Halte diesen Code jetzt vor die Kamera des anderen Bildschirms.",
+  "pairCodeLabel": "Verbindungscode",
+  "pairBadCode": "Das ist kein Verbindungscode dieser App.",
+  "pairFailed": "Keine Verbindung möglich. Beide Geräte müssen im selben WLAN sein.",
+  "screensConnected": {
+    "one": "{count} Bildschirm verbunden",
+    "other": "{count} Bildschirme verbunden"
+  },
+  "disconnectScreens": "Bildschirme trennen"
 }

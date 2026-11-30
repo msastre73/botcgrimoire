@@ -20,8 +20,9 @@ test('the players\' view follows the game, hides every character, and shows each
   await expect(page.locator('[data-seat-context-target]')).toHaveCount(7)
   const dealt = await seatLabels(page)
 
-  const opened = context.waitForEvent('page')
   await button(page, 'Players\' view').click()
+  const opened = context.waitForEvent('page')
+  await button(page, 'In a new window').click()
   const players = await opened
   // A window opened by the app, so it waits for the app the way `open` does.
   await expect(players.locator('#root')).toHaveAttribute('data-hydrated')

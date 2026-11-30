@@ -108,5 +108,21 @@
   "nominatorToday": "Ya nominó hoy",
   "nomineeToday": "Ya fue nominado hoy",
   "referenceCharacters": "Personajes",
-  "referenceResize": "Cambiar el tamaño del panel de referencia"
+  "referenceResize": "Cambiar el tamaño del panel de referencia",
+  "playersHere": "En una ventana nueva",
+  "playersElsewhere": "En otra pantalla",
+  "pairTitle": "Conectar otra pantalla",
+  "pairScan": "Escanea el código de la otra pantalla",
+  "pairPaste": "O pega su código",
+  "pairUseCode": "Conectar",
+  "pairScanAgain": "Volver a escanear",
+  "pairShowAnswer": "Ahora acerca este código a la cámara de la otra pantalla.",
+  "pairCodeLabel": "Código de conexión",
+  "pairBadCode": "Ese no es un código de conexión de esta app.",
+  "pairFailed": "No se pudo conectar. Los dos dispositivos deben estar en la misma wifi.",
+  "screensConnected": {
+    "one": "{count} pantalla conectada",
+    "other": "{count} pantallas conectadas"
+  },
+  "disconnectScreens": "Desconectar pantallas"
 }

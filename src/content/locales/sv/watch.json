@@ -1,0 +1,11 @@
+{
+  "hint": "På en skärm för bordet",
+  "unsupported": "Den här webbläsaren kan inte ansluta till en annan enhet.",
+  "waiting": "Ansluten. Väntar på brädet.",
+  "lost": "Anslutningen bröts.",
+  "again": "Anslut igen",
+  "intro": "Tryck på Spelarvy på berättarens enhet, sedan På en annan skärm, och skanna den här koden.",
+  "thenScan": "Visa sedan den här skärmen koden som berättarens enhet ger dig.",
+  "scan": "Skanna berättarens kod",
+  "scanHint": "Håll berättarens skärm mot den här kameran"
+}

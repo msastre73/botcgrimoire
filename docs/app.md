@@ -36,6 +36,7 @@ features.
 | `/history`, `/history/[id]` | `history` | Saved games, optionally one opened |
 | `/scripts` | `scripts` | Read, compose, import, share and print scripts; homebrew characters; `?import=1` opens the import window, a `#script=` link opens its script |
 | `/settings` | `settings` | Language, grimoire colour, feedback and About |
+| `/watch` | `board` | The players' view on another device, paired with a board over the local network |
 
 ## The Storyteller's path
 
@@ -254,9 +255,15 @@ New game alone still starts every seat at its number.
 
 ### The players' view
 
-Players' view, in the toolbar between Show a card and More, and in a finished game's corner, opens the game's players' view in a window
-of its own, named for the game, so a second tap brings the same window forward. The Storyteller
-drags it to a screen the table watches. It shows what [Model](model.md#the-players-view) allows:
+Players' view, in the toolbar between Show a card and More, and in a finished game's corner, offers
+the players' view in a new window or on another screen. A new window is named for the game, so a
+second tap brings the same window forward, and the Storyteller drags it to a screen the table
+watches. Another screen is a device on the same network: its Home offers Players' view, which shows
+a code, and On another screen on the board reads that code with the camera, or takes it pasted, and
+shows the board's answering code for the other device's camera. Once they connect, the window
+closes and the button turns brass while any screen is connected; it also disconnects them. A
+screen that loses the board, its tab closed, the tablet asleep or the network gone, says so and
+offers to pair again. It shows what [Model](model.md#the-players-view) allows:
 the seats as face-down tokens, deaths and ghost votes, Travellers in grey, the phase and the discussion
 timer once it is started, the day's nominations
 and the block, and the open count with its hands numbered as on the Storyteller's screen and the
@@ -268,7 +275,10 @@ Storyteller turns it up, and any reminder the Storyteller taps after it: Reveal 
 tokens alone, since most reminders were the Storyteller's working marks.
 
 The window follows the game as any other window of the app does, and edits nothing: it has no
-controls, records no play time and never writes, so it can never put an older copy back.
+controls, records no play time and never writes, so it can never put an older copy back. Another
+screen draws the same view from the snapshots the board sends on every change and every few
+seconds, which keep its countdown in step. Its countdown runs from each snapshot's arrival, since
+two devices' clocks need not agree.
 
 ## Saved games and replay
 

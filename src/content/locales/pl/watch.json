@@ -1,0 +1,11 @@
+{
+  "hint": "Na ekranie dla stołu",
+  "unsupported": "Ta przeglądarka nie może połączyć się z innym urządzeniem.",
+  "waiting": "Połączono. Czekam na planszę.",
+  "lost": "Połączenie zostało zerwane.",
+  "again": "Połącz ponownie",
+  "intro": "Na urządzeniu Bajarza dotknij Widok dla graczy, potem Na innym ekranie, i zeskanuj ten kod.",
+  "thenScan": "Następnie pokaż temu ekranowi kod, który poda urządzenie Bajarza.",
+  "scan": "Zeskanuj kod Bajarza",
+  "scanHint": "Zbliż ekran Bajarza do tej kamery"
+}

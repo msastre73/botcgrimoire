@@ -1,0 +1,11 @@
+{
+  "hint": "En una pantalla per a la taula",
+  "unsupported": "Aquest navegador no es pot connectar a un altre dispositiu.",
+  "waiting": "Connectat. Esperant el tauler.",
+  "lost": "S'ha perdut la connexió.",
+  "again": "Torna a connectar",
+  "intro": "Al dispositiu del Narrador, toca Vista dels jugadors, després En una altra pantalla, i escaneja aquest codi.",
+  "thenScan": "Després mostra a aquesta pantalla el codi que et doni el dispositiu del Narrador.",
+  "scan": "Escaneja el codi del Narrador",
+  "scanHint": "Apropa la pantalla del Narrador a aquesta càmera"
+}

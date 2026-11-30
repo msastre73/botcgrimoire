@@ -30,7 +30,7 @@ export default function GameRoute() {
     setDealing(!away && deal === '1')
   }
   // The players' view is a second window on the same game, for a screen the table watches.
-  if (players === '1') return <PlayersBoard key={id} id={id} timer={<DayTimerSummary />} />
+  if (players === '1') return <PlayersBoard key={id} id={id} />
   if (discovery) return <DiscoveryScreen key={id} id={id} cursor={discovery} />
   if (draw) return <DrawScreen key={id} id={id} cursor={draw} />
   return <BoardScreen key={id} id={id} replay={replay === '1'} openSetup={openSetup} deal={dealing} panels={panels} timer={<DayTimerSummary />} History={GameLog} />

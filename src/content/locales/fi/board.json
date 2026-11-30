@@ -108,5 +108,21 @@
   "nominatorToday": "Nimitti tänään",
   "nomineeToday": "Nimitetty tänään",
   "referenceCharacters": "Hahmot",
-  "referenceResize": "Muuta hahmolistan kokoa"
+  "referenceResize": "Muuta hahmolistan kokoa",
+  "playersHere": "Uudessa ikkunassa",
+  "playersElsewhere": "Toisella näytöllä",
+  "pairTitle": "Yhdistä toinen näyttö",
+  "pairScan": "Skannaa toisen näytön koodi",
+  "pairPaste": "Tai liitä sen koodi",
+  "pairUseCode": "Yhdistä",
+  "pairScanAgain": "Skannaa uudelleen",
+  "pairShowAnswer": "Näytä nyt tämä koodi toisen näytön kameralle.",
+  "pairCodeLabel": "Yhteyskoodi",
+  "pairBadCode": "Tämä ei ole tämän sovelluksen yhteyskoodi.",
+  "pairFailed": "Yhteys ei onnistunut. Molempien laitteiden on oltava samassa wifissä.",
+  "screensConnected": {
+    "one": "{count} näyttö yhdistetty",
+    "other": "{count} näyttöä yhdistetty"
+  },
+  "disconnectScreens": "Katkaise näytöt"
 }

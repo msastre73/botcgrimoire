@@ -6,9 +6,10 @@ import type { IconName } from '../../ui/icons'
 import { useReducedMotion } from '../../ui/motion'
 import { hairline, palette, radius, shadows, space } from '../../ui/theme'
 import { MenuItem, menuClass, menuStyles, menuSurface, togglePopover } from '../../ui/popover'
+import { PlayersButton } from './PlayersButton'
 
 export const BoardToolbar = memo(function BoardToolbar({ t, arranging, arrangeDisabled, onShow, onArrange,
-  onLoose, looseDisabled, onHistory, historyDisabled, onPlayers, onEnd, onHome }: {
+  onLoose, looseDisabled, onHistory, historyDisabled, onPlayers, onPlayersElsewhere, onEnd, onHome }: {
   readonly t: Translate
   readonly arranging: boolean
   readonly arrangeDisabled: boolean
@@ -19,6 +20,7 @@ export const BoardToolbar = memo(function BoardToolbar({ t, arranging, arrangeDi
   readonly onHistory: () => void
   readonly historyDisabled: boolean // nothing is recorded yet
   readonly onPlayers: () => void // opens the players' view in a window of its own
+  readonly onPlayersElsewhere: () => void // pairs a players' view on another device
   readonly onEnd: () => void
   readonly onHome: () => void
 }) {
@@ -38,7 +40,7 @@ export const BoardToolbar = memo(function BoardToolbar({ t, arranging, arrangeDi
     <View style={styles.edge}>
       <EdgeButton icon="show" label={t('board.show')} onPress={onShow} />
       {/* At the edge rather than in More, which a phone on its side has no room to lengthen. */}
-      <EdgeButton icon="players" label={t('board.playersView')} onPress={onPlayers} />
+      <PlayersButton t={t} onHere={onPlayers} onElsewhere={onPlayersElsewhere} />
       <div ref={trigger}>
         <EdgeButton icon="more" label={t('common.more')} onPress={() => togglePopover(menu.current, trigger.current, { reduced })} expanded={menuOpen} armed={arranging} />
       </div>

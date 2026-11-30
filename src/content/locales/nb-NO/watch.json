@@ -1,0 +1,11 @@
+{
+  "hint": "På en skjerm for bordet",
+  "unsupported": "Denne nettleseren kan ikke koble til en annen enhet.",
+  "waiting": "Tilkoblet. Venter på brettet.",
+  "lost": "Tilkoblingen ble brutt.",
+  "again": "Koble til på nytt",
+  "intro": "Trykk på Spillervisning på forteller-enheten, så På en annen skjerm, og skann denne koden.",
+  "thenScan": "Vis så denne skjermen koden som forteller-enheten gir deg.",
+  "scan": "Skann fortellerens kode",
+  "scanHint": "Hold fortellerens skjerm opp mot dette kameraet"
+}

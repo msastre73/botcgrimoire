@@ -168,6 +168,8 @@ Resume game under your finger. The actions stay on screen without scrolling, pho
 included, and the first-visit prompt covers no control. [App](app.md#search-and-sharing) owns when
 the prompt and the About card appear and what they say.
 
+Players' view, the last of Home's rows, is for the device the table watches, which holds no game.
+
 The badge's row shows only where it fits and always holds About. Once there are games Feedback
 joins it ([App](app.md#feedback)) and About keeps only its glyph, so both fit beside the badge on a
 phone.
@@ -365,7 +367,11 @@ The players' view is the board with nothing to tap: the velvet, the ring in the 
 layout and the plaque. A seat whose character is not shown is a face-down token, the bare disc, so
 a death still greys it as it does a dealt token. The count sits in the ring's middle, or where a
 laid-out room leaves space, with the nomination above a large total and the votes it needs below.
-Raised hands keep the brass ring and their numbers. The result shows as it does on the board. A
+Raised hands keep the brass ring and their numbers. The result shows as it does on the board.
+Pairing another screen shows each code as a QR code, black on white for the camera, with its text
+under it to paste where no camera reads it: a computer's webcam faces the user, so the other
+screen reads the board's code with its front camera, and the tablet reads the other screen's with
+its rear one. A
 token turned up flips where it lies, the back turning to its edge and the face turning in from it,
 rather than being dealt again from the centre.
 

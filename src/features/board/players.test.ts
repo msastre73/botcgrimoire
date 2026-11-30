@@ -2,7 +2,7 @@ import type { Payload } from '../../engine'
 import { asEventId } from '../../engine'
 import { addTraveller, exile, game, kill, nominate, token, vote } from '../../engine/testing/board'
 import { boardView } from './board'
-import { latestVote, playerSeats } from './players'
+import { latestVote, playerSeats, playersSnapshot, readSnapshot } from './players'
 
 const table = () =>
   game()
@@ -103,5 +103,21 @@ describe('the vote the players watch', () => {
     expect(latestVote(quiet.g, quiet.log)).toBeUndefined()
     const night = table().night(1).day([nominate('Ann', 'Cat')]).night(2).build()
     expect(latestVote(night.g, night.log)).toBeUndefined()
+  })
+})
+
+describe('a snapshot from another device', () => {
+  test('reads back what the board sent', () => {
+    const { g, log } = table().night(1, [kill('Eve')]).day([nominate('Ann', 'Cat'), vote('Bob')]).build()
+    const sent = playersSnapshot(g, log, { locale: 'en', colour: 'forest', now: 0 })
+    expect(readSnapshot(JSON.parse(JSON.stringify(sent)))).toEqual(sent)
+  })
+
+  test('draws what it cannot trust face down, and refuses what is no snapshot', () => {
+    const read = readSnapshot({ colour: 'neon', clock: { phase: 'day', night: 1 }, alive: 1, total: 1,
+      seats: [{ id: 's', name: 'Ann', character: 'not-a-character', characterName: 'Hacker', chips: [{ character: 'nope', label: 'x' }] }] })
+    expect(read?.colour).toBe('burgundy')
+    expect(read?.seats[0]).toMatchObject({ character: '', characterName: '', faceDown: true, chips: [] })
+    for (const value of [null, 'text', { seats: [] }, { seats: [], clock: { phase: 'lunch' } }]) expect(readSnapshot(value)).toBeUndefined()
   })
 })

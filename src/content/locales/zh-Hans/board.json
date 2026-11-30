@@ -108,5 +108,20 @@
   "nominatorToday": "今天已提名",
   "nomineeToday": "今天已被提名",
   "referenceCharacters": "角色",
-  "referenceResize": "调整参考面板大小"
+  "referenceResize": "调整参考面板大小",
+  "playersHere": "在新窗口中",
+  "playersElsewhere": "在另一块屏幕上",
+  "pairTitle": "连接另一块屏幕",
+  "pairScan": "扫描另一块屏幕上的二维码",
+  "pairPaste": "或粘贴它的代码",
+  "pairUseCode": "连接",
+  "pairScanAgain": "重新扫描",
+  "pairShowAnswer": "现在把这个二维码对准另一块屏幕的摄像头。",
+  "pairCodeLabel": "连接代码",
+  "pairBadCode": "这不是本应用的连接代码。",
+  "pairFailed": "无法连接。两台设备必须连接同一个 Wi-Fi。",
+  "screensConnected": {
+    "other": "已连接 {count} 块屏幕"
+  },
+  "disconnectScreens": "断开屏幕"
 }

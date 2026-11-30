@@ -108,5 +108,21 @@
   "nominatorToday": "Ma már gyanúsított",
   "nomineeToday": "Ma már gyanúsították",
   "referenceCharacters": "Karakterek",
-  "referenceResize": "Referenciapanel átméretezése"
+  "referenceResize": "Referenciapanel átméretezése",
+  "playersHere": "Új ablakban",
+  "playersElsewhere": "Másik képernyőn",
+  "pairTitle": "Másik képernyő csatlakoztatása",
+  "pairScan": "Olvasd be a másik képernyő kódját",
+  "pairPaste": "Vagy illeszd be a kódját",
+  "pairUseCode": "Csatlakozás",
+  "pairScanAgain": "Újabb beolvasás",
+  "pairShowAnswer": "Most tartsd ezt a kódot a másik képernyő kamerája elé.",
+  "pairCodeLabel": "Csatlakozási kód",
+  "pairBadCode": "Ez nem ennek az alkalmazásnak a csatlakozási kódja.",
+  "pairFailed": "Nem sikerült csatlakozni. A két eszköznek ugyanazon a wifin kell lennie.",
+  "screensConnected": {
+    "one": "{count} képernyő csatlakoztatva",
+    "other": "{count} képernyő csatlakoztatva"
+  },
+  "disconnectScreens": "Képernyők leválasztása"
 }

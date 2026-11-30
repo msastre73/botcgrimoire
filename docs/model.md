@@ -52,10 +52,10 @@ Storyteller is the only user: the event audience field is metadata, not access c
 
 ## The players' view
 
-The one shared view is a second window on the Storyteller's own device, put on a screen the table
-watches. It reaches no other device, so it needs no network, and the device stays the
-Storyteller's: the window is a screen, not access control. What protects the game is what the
-window draws, which is decided in one place from an allowlist of what the table already knows:
+The one shared view is the players' view, put on a screen the table watches. It is a second
+window on the Storyteller's own device, or another device on the same network, such as a computer
+on a TV. What protects the game is what the view is given, decided in one place from an allowlist
+of what the table already knows:
 
 - Each seat's name, where it sits, whether it is dead and whether it still holds its ghost vote.
   A death at night is news only once the Storyteller announces it, so by night each seat shows its
@@ -72,6 +72,18 @@ to show who was really the Drunk; a note never shows. The reveal draws every tok
 death or ghost vote, as the grimoire is laid out when a game is talked over. Showing a token is display, so it records no event
 and undo leaves it alone. A new fact for the table is added to the allowlist on purpose, never by
 drawing the Storyteller's board in a second place.
+
+A window on the Storyteller's device reads the game from the shared database, which a curious
+player at that device could read too: the window is a screen, not access control. Another device
+gets only the allowlist. The board works out a snapshot of the view and sends that alone, so the
+game never leaves the Storyteller's device and nothing on the other one can show more.
+
+The other device connects to the board directly, with no server and no host on the internet, so
+the game still needs no network beyond the room's. The two devices trade codes screen to camera,
+or by pasting, and each code carries its device's encryption fingerprint. The connection is
+encrypted to those keys, so only the device that showed a code can finish it: a third device on
+the network learns nothing by listening. A network that keeps its devices apart, as some guest
+networks do, cannot carry the view.
 
 ## Boundaries
 

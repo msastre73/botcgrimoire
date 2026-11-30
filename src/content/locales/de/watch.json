@@ -1,0 +1,11 @@
+{
+  "hint": "Auf einem Bildschirm für den Tisch",
+  "unsupported": "Dieser Browser kann sich nicht mit einem anderen Gerät verbinden.",
+  "waiting": "Verbunden. Warte auf das Spielbrett.",
+  "lost": "Die Verbindung wurde getrennt.",
+  "again": "Erneut verbinden",
+  "intro": "Tippe auf dem Gerät des Erzählers auf Ansicht für die Spieler, dann auf Auf einem anderen Bildschirm, und scanne diesen Code.",
+  "thenScan": "Zeige diesem Bildschirm dann den Code, den das Gerät des Erzählers dir gibt.",
+  "scan": "Code des Erzählers scannen",
+  "scanHint": "Halte den Bildschirm des Erzählers vor diese Kamera"
+}

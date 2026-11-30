@@ -1,0 +1,11 @@
+{
+  "hint": "Sur un écran pour la table",
+  "unsupported": "Ce navigateur ne peut pas se connecter à un autre appareil.",
+  "waiting": "Connecté. En attente du plateau.",
+  "lost": "La connexion a été perdue.",
+  "again": "Se reconnecter",
+  "intro": "Sur l'appareil du Conteur, touchez Vue des joueurs, puis Sur un autre écran, et scannez ce code.",
+  "thenScan": "Montrez ensuite à cet écran le code que l'appareil du Conteur vous donne.",
+  "scan": "Scanner le code du Conteur",
+  "scanHint": "Présentez l'écran du Conteur à cette caméra"
+}

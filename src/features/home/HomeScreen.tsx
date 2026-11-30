@@ -93,7 +93,9 @@ export const HomeScreen = () => {
           <View style={[styles.navigation, { backgroundColor: velvetPanel.backgroundColor, borderColor: velvetPanel.borderColor }]}>
             <NavItem icon="script" title={t('common.scripts')} hint={t('common.scriptsHint')} onPress={home.openScripts} compact={short || beside} dense={cramped} divided />
             <NavItem icon="history" title={t('common.history')} hint={t('common.historyHint')} onPress={home.openHistory} compact={short || beside} dense={cramped} divided />
-            <NavItem icon="settings" title={t('common.settings')} hint={t('common.settingsHint')} onPress={home.openSettings} compact={short || beside} dense={cramped} />
+            <NavItem icon="settings" title={t('common.settings')} hint={t('common.settingsHint')} onPress={home.openSettings} compact={short || beside} dense={cramped} divided />
+            {/* The device the table watches starts here, holding no game of its own. */}
+            <NavItem icon="players" title={t('board.playersView')} hint={t('watch.hint')} onPress={home.openWatch} compact={short || beside} dense={cramped} />
           </View>
           {/* A first visit can read what the app is from the badge's row, so Home grows no taller. */}
           {badge ? <View style={styles.badgeRow}>

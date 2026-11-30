@@ -1,0 +1,11 @@
+{
+  "hint": "Az asztal képernyőjén",
+  "unsupported": "Ez a böngésző nem tud másik eszközhöz csatlakozni.",
+  "waiting": "Csatlakozva. Várakozás a táblára.",
+  "lost": "Megszakadt a kapcsolat.",
+  "again": "Újracsatlakozás",
+  "intro": "A Mesélő eszközén koppints a Játékosnézet, majd a Másik képernyőn gombra, és olvasd be ezt a kódot.",
+  "thenScan": "Ezután mutasd meg ennek a képernyőnek a kódot, amelyet a Mesélő eszköze ad.",
+  "scan": "A Mesélő kódjának beolvasása",
+  "scanHint": "Tartsd a Mesélő képernyőjét a kamera elé"
+}

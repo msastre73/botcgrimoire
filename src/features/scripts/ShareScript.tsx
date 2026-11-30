@@ -13,7 +13,7 @@ import { Button } from '../../ui/Button'
 import { Sheet } from '../../ui/Sheet'
 import { palette, radius, space, type } from '../../ui/theme'
 import { fileName } from './compose'
-import { QrCode, qrModules } from './QrCode'
+import { QrCode, qrModules } from '../../ui/QrCode'
 
 export interface ShareScriptProps {
   readonly visible: boolean

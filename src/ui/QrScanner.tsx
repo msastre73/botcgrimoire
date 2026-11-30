@@ -1,28 +1,21 @@
-// The camera reading a share link's QR code (docs/app.md, Scripts). An iPhone's own camera
-// opens a scanned link in Safari, whose storage is not the installed app's, so the app reads the
-// code itself. Decoding runs on the device; no frame leaves it.
+// The camera reading a QR code: a script's share link (docs/app.md, Scripts), or the code that
+// pairs a players' view on another device. Decoding runs on the device; no frame leaves it.
 import type { QRCamera } from 'qr/dom.js'
-import { QRCanvas, frameLoop, rearCamera } from 'qr/dom.js'
+import { QRCanvas, frameLoop, rearCamera, selfieCamera } from 'qr/dom.js'
 import { useEffect, useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
-import { isWeb } from '../../store/browser'
-import { palette, radius, space, type } from '../../ui/theme'
-
-// Only the installed app on a touch screen offers it. In a browser tab the phone's own camera
-// opens the link in that same browser, and a computer's webcam has no business reading a phone.
-export const canScan = isWeb && typeof navigator.mediaDevices?.getUserMedia === 'function'
-  && typeof window.matchMedia === 'function'
-  && window.matchMedia('(display-mode: standalone) and (pointer: coarse)').matches
+import { palette, radius, space, type } from './theme'
 
 export interface QrScannerProps {
   readonly onRead: (text: string) => void
   readonly hint: string
   readonly failed: string // the camera would not start: refused, missing or busy
   readonly label: string
+  readonly camera?: 'rear' | 'selfie' // a tablet points its back at a code; a computer's webcam faces the user
 }
 
-export const QrScanner = ({ onRead, hint, failed, label }: QrScannerProps) => {
+export const QrScanner = ({ onRead, hint, failed, label, camera: facing = 'rear' }: QrScannerProps) => {
   const video = useRef<HTMLVideoElement>(null)
   const read = useRef(onRead)
   useEffect(() => {
@@ -41,7 +34,7 @@ export const QrScanner = ({ onRead, hint, failed, label }: QrScannerProps) => {
       cancel?.()
       camera?.stop()
     }
-    rearCamera(player).then((opened) => {
+    ;(facing === 'rear' ? rearCamera : selfieCamera)(player).then((opened) => {
       camera = opened
       if (done) {
         opened.stop()
@@ -67,7 +60,7 @@ export const QrScanner = ({ onRead, hint, failed, label }: QrScannerProps) => {
       if (!done) setBroken(true)
     })
     return stop
-  }, [])
+  }, [facing])
 
   return (
     <View style={styles.wrap}>

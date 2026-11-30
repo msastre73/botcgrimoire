@@ -1,0 +1,11 @@
+{
+  "hint": "En una pantalla para la mesa",
+  "unsupported": "Este navegador no puede conectarse a otro dispositivo.",
+  "waiting": "Conectado. Esperando el tablero.",
+  "lost": "Se perdió la conexión.",
+  "again": "Volver a conectar",
+  "intro": "En el dispositivo del Narrador, toca Vista de los jugadores, luego En otra pantalla, y escanea este código.",
+  "thenScan": "Después muestra a esta pantalla el código que te dé el dispositivo del Narrador.",
+  "scan": "Escanear el código del Narrador",
+  "scanHint": "Acerca la pantalla del Narrador a esta cámara"
+}

@@ -108,5 +108,23 @@
   "nominatorToday": "Сегодня уже номинировал",
   "nomineeToday": "Сегодня уже был номинирован",
   "referenceCharacters": "Роли",
-  "referenceResize": "Изменить размер панели ролей"
+  "referenceResize": "Изменить размер панели ролей",
+  "playersHere": "В новом окне",
+  "playersElsewhere": "На другом экране",
+  "pairTitle": "Подключить другой экран",
+  "pairScan": "Отсканируйте код на другом экране",
+  "pairPaste": "Или вставьте его код",
+  "pairUseCode": "Подключить",
+  "pairScanAgain": "Сканировать снова",
+  "pairShowAnswer": "Теперь покажите этот код камере другого экрана.",
+  "pairCodeLabel": "Код подключения",
+  "pairBadCode": "Это не код подключения из этого приложения.",
+  "pairFailed": "Не удалось подключиться. Оба устройства должны быть в одной сети wifi.",
+  "screensConnected": {
+    "one": "Подключён {count} экран",
+    "few": "Подключено {count} экрана",
+    "many": "Подключено {count} экранов",
+    "other": "Подключено {count} экрана"
+  },
+  "disconnectScreens": "Отключить экраны"
 }

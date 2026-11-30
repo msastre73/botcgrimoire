@@ -54,6 +54,10 @@ import { useBoard } from './useBoard'
 import { useEdits } from './useEdits'
 import { EndGame } from './EndGame'
 import { VictoryAnnouncement } from './VictoryAnnouncement'
+import { ConnectScreen } from './ConnectScreen'
+import { PlayersButton } from './PlayersButton'
+import { usePlayersSnapshot } from './usePlayersSnapshot'
+import { shareSnapshot } from './viewers'
 import { GameOverActions, actionsRoom } from './GameOverActions'
 import { fitsUnder } from './victory'
 
@@ -282,6 +286,11 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   // same window forward rather than opening a second one. The Storyteller drags it to the screen
   // the table watches.
   const openPlayers = useCallback(() => { globalThis.open?.(`/game/${encodeURIComponent(id)}?players=1`, `botc-players-${id}`) }, [id])
+  // A players' view on another device is paired here and fed every snapshot the board takes.
+  const [connectOpen, setConnectOpen] = useState(false)
+  const openConnect = useCallback(() => setConnectOpen(true), [])
+  const taken = usePlayersSnapshot(id)
+  useEffect(() => { if (taken) shareSnapshot(taken) }, [taken])
   // One mode places new seats, turns the ring and moves single seats to where the players sat
   // down, after the draw or later, so the table can be laid out in one pass.
   const toggleArrange = useCallback(() => {
@@ -379,7 +388,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
     arrangeDisabled={seatCount >= maxSeats && (seatCount < 2 || hasCenterPanel)}
     onShow={openShow}
     onLoose={openLoose} looseDisabled={looseChoices(board.script).length === 0}
-    onHistory={openHistory} historyDisabled={b.chapters.length === 0} onPlayers={openPlayers} onEnd={openEnd} onHome={askHome}
+    onHistory={openHistory} historyDisabled={b.chapters.length === 0} onPlayers={openPlayers} onPlayersElsewhere={openConnect} onEnd={openEnd} onHome={askHome}
     />
   // A finished game leaves nothing to resume, so its Home leaves without asking.
   const revealHint = veiled.length > 0 ? t('board.revealHint') : undefined
@@ -514,7 +523,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
           const { width, height } = event.nativeEvent.layout
           setToolbarSize(sameSize({ width, height }))
         }} style={[styles.floatingToolbar, styles.edge, { top: insets.top + space.md, right: insets.right + space.md }]}>
-          <EdgeButton icon="players" label={t('board.playersView')} onPress={openPlayers} />
+          <PlayersButton t={t} onHere={openPlayers} onElsewhere={openConnect} />
           <EdgeButton icon="show" label={t('board.revealAll')} onPress={() => b.reveal(veiled)} disabled={veiled.length === 0} />
         </View> : null}
         {/* Alone in its corner, away from Show a card and More: nothing puts an undone action
@@ -544,6 +553,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
         <ReminderPicker target={reminderTarget} onClose={() => setReminderTarget(undefined)}
           onWriteNote={seat => { setReminderTarget(undefined); setNoteTarget({ kind: 'new', seat }) }} />
         <NoteEditor target={noteTarget} onClose={() => setNoteTarget(undefined)} />
+        <ConnectScreen visible={connectOpen} t={t} onClose={() => setConnectOpen(false)} />
         <BluffPicker board={board} bluffs={view.bluffs} canEdit={live} showFirst={bluffsToShow} visible={bluffsOpen} onClose={() => setBluffsOpen(false)} />
         <LooseCharacters board={board} disabled={b.lookingBack} visible={looseOpen} onClose={() => setLooseOpen(false)} />
         <History visible={historyOpen && live} chapters={b.chapters} onClose={() => setHistoryOpen(false)} />

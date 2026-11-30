@@ -108,5 +108,21 @@
   "nominatorToday": "Ha nominat avui",
   "nomineeToday": "Ha rebut una nominació avui",
   "referenceCharacters": "Personatges",
-  "referenceResize": "Canvia la mida del panell de referència"
+  "referenceResize": "Canvia la mida del panell de referència",
+  "playersHere": "En una finestra nova",
+  "playersElsewhere": "En una altra pantalla",
+  "pairTitle": "Connecta una altra pantalla",
+  "pairScan": "Escaneja el codi de l'altra pantalla",
+  "pairPaste": "O enganxa'n el codi",
+  "pairUseCode": "Connecta",
+  "pairScanAgain": "Torna a escanejar",
+  "pairShowAnswer": "Ara mostra aquest codi a la càmera de l'altra pantalla.",
+  "pairCodeLabel": "Codi de connexió",
+  "pairBadCode": "Aquest no és un codi de connexió d'aquesta app.",
+  "pairFailed": "No s'ha pogut connectar. Els dos dispositius han d'estar a la mateixa wifi.",
+  "screensConnected": {
+    "one": "{count} pantalla connectada",
+    "other": "{count} pantalles connectades"
+  },
+  "disconnectScreens": "Desconnecta les pantalles"
 }

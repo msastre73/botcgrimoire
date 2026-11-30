@@ -1,0 +1,11 @@
+{
+  "hint": "On a screen for the table",
+  "unsupported": "This browser cannot connect to another device.",
+  "waiting": "Connected. Waiting for the board.",
+  "lost": "The connection was lost.",
+  "again": "Connect again",
+  "intro": "On the Storyteller's device, tap Players' view, then On another screen, and scan this code.",
+  "thenScan": "Then show this screen the code the Storyteller's device gives you.",
+  "scan": "Scan the Storyteller's code",
+  "scanHint": "Hold the Storyteller's screen up to this camera"
+}

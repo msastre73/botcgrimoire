@@ -9,7 +9,14 @@ import { Button } from '../../ui/Button'
 import { Field } from '../../ui/Field'
 import { Sheet } from '../../ui/Sheet'
 import { palette, radius, space, type } from '../../ui/theme'
-import { canScan, QrScanner } from './QrScanner'
+import { QrScanner } from '../../ui/QrScanner'
+import { isWeb } from '../../store/browser'
+
+// Only the installed app on a touch screen offers it. In a browser tab the phone's own camera
+// opens the link in that same browser, and a computer's webcam has no business reading a phone.
+const canScan = isWeb && typeof navigator.mediaDevices?.getUserMedia === 'function'
+  && typeof window.matchMedia === 'function'
+  && window.matchMedia('(display-mode: standalone) and (pointer: coarse)').matches
 
 export interface ImportScriptProps {
   readonly visible: boolean
