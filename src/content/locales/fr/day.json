@@ -30,6 +30,7 @@
   "timerSummary": "Discussion : {time}",
   "voteReset": "Repartir",
   "mark": "Marquer",
+  "markAnyway": "Forcer",
   "votesToExecute": {
     "one": "{count} vote pour exécuter",
     "other": "{count} votes pour exécuter"

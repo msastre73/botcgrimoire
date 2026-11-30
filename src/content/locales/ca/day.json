@@ -30,6 +30,7 @@
   "timerSummary": "Debat: {time}",
   "voteReset": "Restableix",
   "mark": "Marca",
+  "markAnyway": "Marca igual",
   "votesToExecute": {
     "one": "{count} vot per a executar",
     "other": "{count} vots per a executar"

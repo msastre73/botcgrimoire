@@ -70,5 +70,26 @@
     "few": "i jeszcze {count} zmiany",
     "many": "i jeszcze {count} zmian",
     "other": "i jeszcze {count} zmiany"
-  }
+  },
+  "order": "Kolejność",
+  "orderLatestDays": "Najpierw ostatni dzień",
+  "orderEarliestDays": "Najpierw pierwszy dzień",
+  "orderEarliestFacts": "W każdym dniu od najstarszych",
+  "orderLatestFacts": "W każdym dniu od najnowszych",
+  "editLine": "Edytuj",
+  "deleteLine": "Usuń",
+  "deleteTitle": "Cofnąć to?",
+  "deleteMessage": "Gra zmieni się tak, jakby tego nigdy nie zapisano: cofnięta śmierć zostawia gracza przy życiu, a głosowanie zabiera swoje ręce.",
+  "addNote": "Dodaj notatkę",
+  "noteLabel": "Notatka",
+  "lineText": "Tekst",
+  "whichPlayer": "Który gracz?",
+  "whichCharacter": "Która postać?",
+  "whoVoted": "Kto podniósł rękę?",
+  "markedOn": "Zaznaczony do egzekucji",
+  "markedOff": "Niezaznaczony",
+  "marked": "Zaznaczony",
+  "shown": "{name} zobaczył kartę",
+  "shownWords": "{name} zobaczył: {words}",
+  "shownAbout": "{name} zobaczył, że {other} to"
 }

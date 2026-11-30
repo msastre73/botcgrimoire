@@ -64,5 +64,26 @@
   "grantOut": "นักเล่าเรื่องเสียความสามารถของ {character}",
   "moreChanges": {
     "other": "และการเปลี่ยนแปลงอีก {count} รายการ"
-  }
+  },
+  "order": "ลำดับ",
+  "orderLatestDays": "วันล่าสุดก่อน",
+  "orderEarliestDays": "วันแรกก่อน",
+  "orderEarliestFacts": "ในแต่ละวัน เก่าสุดก่อน",
+  "orderLatestFacts": "ในแต่ละวัน ล่าสุดก่อน",
+  "editLine": "แก้ไข",
+  "deleteLine": "ลบ",
+  "deleteTitle": "ยกเลิกรายการนี้ไหม",
+  "deleteMessage": "เกมจะเปลี่ยนเหมือนไม่เคยบันทึกไว้ ความตายที่ลบจะทำให้ผู้เล่นยังมีชีวิต และการโหวตจะเอามือที่ยกไปด้วย",
+  "addNote": "เพิ่มบันทึก",
+  "noteLabel": "บันทึก",
+  "lineText": "ข้อความ",
+  "whichPlayer": "ผู้เล่นคนไหน",
+  "whichCharacter": "ตัวละครไหน",
+  "whoVoted": "ใครยกมือบ้าง",
+  "markedOn": "ทำเครื่องหมายเพื่อประหาร",
+  "markedOff": "ไม่ได้ทำเครื่องหมาย",
+  "marked": "ทำเครื่องหมายแล้ว",
+  "shown": "{name} ได้ดูการ์ด",
+  "shownWords": "{name} ได้ดู: {words}",
+  "shownAbout": "{name} ได้รู้ว่า {other} คือ"
 }

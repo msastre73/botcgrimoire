@@ -64,10 +64,11 @@ export interface CardProps {
   readonly answers: readonly (readonly CardPreset[])[] // short answers a tap writes, a row each
   readonly presets: readonly CardPreset[]
   readonly onDismiss: () => void
+  readonly onChange?: (words: string, characters: readonly PrintedCharacter[]) => void // what the card shows, as it changes
   readonly labels: CardLabels
 }
 
-export const Card = ({ spec, keys, answers, presets, onDismiss, labels }: CardProps) => {
+export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels }: CardProps) => {
   const p = palette
   const insets = useSafeAreaInsets()
   const phone = usePhone()
@@ -83,6 +84,9 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, labels }: CardPr
   // cross drops whatever was typed.
   const [printed, setPrinted] = useState<readonly PrintedCharacter[]>(spec.characters)
   const [written, setWritten] = useState(spec.words)
+  const report = useRef(onChange)
+  useEffect(() => { report.current = onChange })
+  useEffect(() => { report.current?.(written, printed) }, [written, printed])
   // The two keyboards share the foot: the device's for the words, the keys for the tokens. A card
   // that comes up with words still waiting for their token starts with the keys.
   const [up, setUp] = useState<Up>(spec.words !== '' && spec.characters.length === 0 ? 'tokens' : 'none')

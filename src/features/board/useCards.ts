@@ -5,7 +5,7 @@ import type { CharacterId } from '../../content'
 import type { SeatId } from '../../engine'
 import { useBoardInteraction } from '../../ui/BoardInteraction'
 import type { CardPreset } from './Card'
-import type { Phrase, SeatCard } from './show'
+import type { Phrase, SeatCard, SeatMenuCard } from './show'
 import { phrases, seatCard } from './show'
 import { useEdits } from './useEdits'
 
@@ -26,14 +26,32 @@ export const useCardWords = () => {
   return (card: SeatCard | Phrase) => e.t(cardNameKey[card]).toLocaleUpperCase(e.locale)
 }
 
-// Brings up one of the two cards about a player, from that player's seat.
+// Brings up a card for a seat's player, from that seat: You are, any card from blank, or, once
+// another seat is picked, who that player is. Each records what its player was shown on closing.
 export const useOpenSeatCard = () => {
   const e = useEdits()
   const interaction = useBoardInteraction()
   const words = useCardWords()
-  return (kind: SeatCard, seat: SeatId) => {
-    const card = e.board ? seatCard(e.board, kind, seat, words(kind), e.name) : undefined
-    if (card) interaction.showCard(card)
+  return (kind: SeatMenuCard, seat: SeatId) => {
+    const board = e.board
+    if (!board) return
+    if (kind === 'more') { interaction.showCard({ words: '', characters: [], record: { to: seat } }); return }
+    if (kind === 'youAre') {
+      const card = seatCard(board, 'youAre', seat, words('youAre'), e.name)
+      if (card) interaction.showCard({ ...card, record: { to: seat } })
+      return
+    }
+    const to = board.seats.find(each => each.id === seat)?.name ?? ''
+    interaction.requestSeats({
+      allowed: board.seats.filter(each => each.id !== seat).map(each => each.id),
+      chosen: seat,
+      prompt: e.t('board.pickToShow', { name: to }),
+      label: (_id, name) => e.t('board.showWhoIs', { name, to }),
+      onDone: about => {
+        const card = seatCard(board, 'thisPlayerIs', about as SeatId, words('thisPlayerIs'), e.name)
+        if (card) interaction.showCard({ ...card, record: { to: seat, about } })
+      },
+    })
   }
 }
 

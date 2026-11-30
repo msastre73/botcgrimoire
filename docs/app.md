@@ -154,7 +154,7 @@ tokens, so the tokens alone, which the night sheet asks for more often than any 
 card with no words. A tap on the felt, or on the keyboard that is up, puts the keyboards away
 before the device is turned to the player. The cross closes the card on a tap.
 
-Show a card opens the card blank, with neither keyboard up, so everything it offers is in view.
+Show a card, in More, opens the card blank, with neither keyboard up, so everything it offers is in view.
 While it is empty and at rest it offers first the answers a night asks for most after tokens, each
 one tap: Yes and No, then the counts 0 to 5. A larger number is typed. Under them it offers, one
 line each, the official phrases in the order a first night uses them, This is the Demon, These are
@@ -216,7 +216,8 @@ the day's best tally, with a tie once that tally reaches the minimum. It counts 
 and adjusts for no character.
 
 Mark and Done end the vote and spend the ghost vote of each dead voter who held one. Mark puts a
-skull on the nominee, never an execution. Cancelling a nomination gives back the ghost votes it
+skull on the nominee, never an execution. Mark is brass once the hands reach the count that
+executes; short of it the button is muted and reads Mark anyway, since a Storyteller may still mark. Cancelling a nomination gives back the ghost votes it
 spent. The browser tab remembers an open nomination, so a reload reopens it. Undoing Done or Mark
 reopens the vote on its nomination.
 
@@ -236,7 +237,7 @@ block. It ends with Done alone: the Storyteller records the death.
 End game asks who won, good or evil. The app never detects a win.
 
 A finished game offers three things under the result: Play again, Replay and Home. Show a card, in
-the toolbar and in a seat's menu, and More go, since nothing is left to show or arrange, and Undo
+More and in a seat's menu, and More go, since nothing is left to show or arrange, and Undo
 stays, the way back from a wrong winner. Home leaves without asking, as there is nothing to resume.
 
 While a players' view is open, in a window on this device or on another screen, Start revealing
@@ -258,7 +259,7 @@ New game alone still starts every seat at its number.
 
 ### The players' view
 
-Players' view, in the toolbar between Show a card and More, and in a finished game's corner, offers
+Players' view, in the toolbar between History and More, and in a finished game's corner, offers
 the players' view in a new window or on another screen. A new window is named for the game, so a
 second tap brings the same window forward, and the Storyteller drags it to a screen the table
 watches. Another screen is a device on the same network: its Home offers Players' view, which shows
@@ -300,7 +301,7 @@ taken off again in the same phase was a slip or a move, and taking an older one 
 so the list stays the answer to who was poisoned that night. A reminder
 placed before the first night is told with its player, as part of the deal. A game
 resumes or replays in one tap from the list and opens on a page of its own, the place to read or
-delete it, and game files import as JSON. During a game, History in More
+delete it, and game files import as JSON. During a game, History at the board's edge
 opens the same days and nights in a window over the board, the latest phase first, so who voted
 yesterday is two taps away without leaving the game or showing a past board to mistake for the
 live one. Until something is recorded there is nothing to open. Deleting a game asks first and is

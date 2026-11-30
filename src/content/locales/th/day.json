@@ -27,6 +27,7 @@
   "timerSummary": "พูดคุย: {time}",
   "voteReset": "รีเซต",
   "mark": "ทำเครื่องหมาย",
+  "markAnyway": "บังคับ",
   "votesToExecute": {
     "other": "{count} โหวต เพื่อประหารชีวิต"
   },

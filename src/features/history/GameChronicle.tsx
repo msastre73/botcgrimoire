@@ -1,33 +1,42 @@
 import { Fragment } from 'react'
+import type { ReactNode } from 'react'
 import { Image } from 'react-native'
 
 import type { CharacterId, Locale, Translate, Values } from '../../content'
 import { gameText, isEmptySeat, seatName } from '../../content'
 import { genericArt } from '../../content/generated/art'
+import type { EventId } from '../../engine'
 import { isNote } from '../../engine'
 import type { Chapter, Fact, Hand, Player, Reminded, Side } from '../../store/chronicle'
 import { CharacterIcon } from '../../ui/CharacterIcon'
 import { Icon } from '../../ui/icons'
+import type { IconName } from '../../ui/icons'
 import { palette } from '../../ui/theme'
 import { railMarker, voteToken } from './HistoryStyles'
 
 type Nomination = Extract<Fact, { kind: 'nomination' }>
 // What a line tells: a recorded fact, or an execution and the death recorded right after it,
 // which are one thing to a reader. An execution that kills nobody keeps its own line.
-type Told = Fact | { readonly kind: 'executedDies'; readonly player: Player }
+export type Told = Fact | { readonly kind: 'executedDies'; readonly player: Player; readonly edits: readonly EventId[] }
 
 const told = (facts: readonly Fact[]): readonly Told[] => facts.flatMap((fact, i): Told[] => {
   const before = facts[i - 1]
   const after = facts[i + 1]
   if (fact.kind === 'dies' && before?.kind === 'executed' && before.player.id === fact.player.id) return []
-  if (fact.kind === 'executed' && after?.kind === 'dies' && after.player.id === fact.player.id) return [{ kind: 'executedDies', player: fact.player }]
+  if (fact.kind === 'executed' && after?.kind === 'dies' && after.player.id === fact.player.id) {
+    return [{ kind: 'executedDies', player: fact.player, edits: [fact.edit, after.edit].filter((id): id is EventId => id !== undefined) }]
+  }
   return [fact]
 })
 
-interface Line {
+// What a line of History is about, for a window that offers to change or take it back.
+export type Line = { readonly kind: 'fact'; readonly fact: Told } | { readonly kind: 'reminder'; readonly reminded: Reminded }
+
+interface Sentence {
   readonly text: string
   readonly names: readonly string[] // set in bold
-  readonly icon: Player | 'skull'
+  readonly icon: Player | IconName
+  readonly tokens?: readonly CharacterId[] // a shown card's tokens, after its words
 }
 
 // The sentence split around the names it mentions, longest name first so "Ann" never cuts "Anna".
@@ -58,10 +67,10 @@ const runs = (text: string, strong: readonly string[]): readonly { readonly s: s
 }
 
 // One sentence per fact that is not a vote.
-const lineOf = (fact: Exclude<Told, Nomination>, locale: Locale, t: Translate): Line => {
+const lineOf = (fact: Exclude<Told, Nomination>, locale: Locale, t: Translate): Sentence => {
   const name = (player: Player) => seatName(locale, player.name)
   const role = (player: Player) => gameText(locale).role(player.character).name
-  const about = (key: string, player: Player, values: Values = {}): Line =>
+  const about = (key: string, player: Player, values: Values = {}): Sentence =>
     ({ text: t(key, { name: name(player), ...values }), names: [name(player)], icon: player })
   switch (fact.kind) {
     case 'dies':
@@ -84,6 +93,15 @@ const lineOf = (fact: Exclude<Told, Nomination>, locale: Locale, t: Translate): 
       return about('history.exile', fact.player)
     case 'onBlock':
       return { ...about('history.onBlock', fact.player), icon: 'skull' }
+    case 'note':
+      return { text: fact.text, names: [], icon: 'edit' }
+    case 'shown': {
+      const words = fact.words.trim()
+      if (fact.about) return { text: t('history.shownAbout', { name: name(fact.to), other: name(fact.about) }), names: [name(fact.to), name(fact.about)],
+        icon: 'show', tokens: fact.characters }
+      return { text: words ? t('history.shownWords', { name: name(fact.to), words }) : t('history.shown', { name: name(fact.to) }),
+        names: [name(fact.to)], icon: 'show', tokens: fact.characters }
+    }
   }
 }
 
@@ -118,6 +136,7 @@ const Vote = ({ fact, locale, t }: { readonly fact: Nomination; readonly locale:
         {fact.hands.map(hand => <HandToken key={hand.player.id} hand={hand} size={voteToken} />)}
       </span>
       <span className="history-vote-count"><strong>{count}</strong>{t('day.votesLabel', { count })}</span>
+      {fact.marked ? <span className="history-vote-marked" role="img" aria-label={t('history.marked')}><Icon name="skull" size={16} color={palette.inkMuted} /></span> : null}
     </>
   )
   if (fact.hands.length === 0) return <div className="history-vote history-vote-line" role="group" aria-label={said}>{line}</div>
@@ -157,18 +176,21 @@ const Hands = ({ hands, locale, t }: { readonly hands: readonly Hand[]; readonly
 
 // One wrapped row of pills a phase, however many reminders it saw, so they never crowd out the
 // votes and deaths: a look at who was poisoned that night finds it under the night's title.
-const Reminders = ({ reminders, locale, t }: { readonly reminders: readonly Reminded[]; readonly locale: Locale; readonly t: Translate }) => {
+const Reminders = ({ reminders, locale, t, actions }: { readonly reminders: readonly Reminded[]; readonly locale: Locale; readonly t: Translate
+  readonly actions?: ((line: Line) => ReactNode) | undefined }) => {
   const text = gameText(locale)
   if (reminders.length === 0) return null
   return (
     <ul className="history-reminders history-placed" aria-label={t('scripts.characterReminders')}>
-      {reminders.map(({ player, token: { def: [id, reminder], note, placedBy } }) => {
+      {reminders.map((reminded) => {
+        const { player, token: { def: [id, reminder], note, placedBy } } = reminded
         const name = seatName(locale, player.name)
         if (isNote([id, reminder], note)) {
           return (
             <li key={placedBy} className="history-reminder history-note">
               <Icon name="edit" size={14} color={palette.inkMuted} />
               <span>{t('history.reminderOn', { reminder: note ?? '', name })}</span>
+              {actions?.({ kind: 'reminder', reminded })}
             </li>
           )
         }
@@ -177,6 +199,7 @@ const Reminders = ({ reminders, locale, t }: { readonly reminders: readonly Remi
           <li key={placedBy} className="history-reminder" title={text.role(id as CharacterId).name}>
             <CharacterIcon id={id} size={20} lazy />
             <span>{t('history.reminderOn', { reminder: label, name })}</span>
+            {actions?.({ kind: 'reminder', reminded })}
           </li>
         )
       })}
@@ -192,6 +215,8 @@ interface Props {
   readonly ending?: { readonly label: string; readonly color?: string }
   readonly locale: Locale
   readonly t: Translate
+  readonly factsOrder?: 'earliest' | 'latest' // within each phase
+  readonly actions?: ((line: Line) => ReactNode) | undefined // the running game's History offers to change each line
 }
 
 export const GameChronicle = ({ chapters, ending, locale, t }: Props) => {
@@ -204,7 +229,7 @@ export const GameChronicle = ({ chapters, ending, locale, t }: Props) => {
   )
 }
 
-export const Chapters = ({ chapters, ending, locale, t }: Props) => (
+export const Chapters = ({ chapters, ending, locale, t, factsOrder = 'earliest', actions }: Props) => (
   <div className="history-chapters">
     {chapters.map((chapter, i) => (
       <section key={i} className="history-chapter">
@@ -212,10 +237,11 @@ export const Chapters = ({ chapters, ending, locale, t }: Props) => (
           {markerArt[chapter.phase] !== undefined ? <Image source={markerArt[chapter.phase]} style={{ width: railMarker, height: railMarker }} accessible={false} /> : null}
           {t(`board.${chapter.phase}`, { n: chapter.night })}
         </h3>
-        <Reminders reminders={chapter.reminders} locale={locale} t={t} />
+        <Reminders reminders={chapter.reminders} locale={locale} t={t} actions={actions} />
         <ul className="history-facts">
-          {told(chapter.facts).map((fact, j) => {
-            if (fact.kind === 'nomination') return <li key={j} className="history-fact" data-vote><Vote fact={fact} locale={locale} t={t} /></li>
+          {/* An execution and its death are joined before the order turns, so they stay one line. */}
+          {(factsOrder === 'latest' ? [...told(chapter.facts)].reverse() : told(chapter.facts)).map((fact, j) => {
+            if (fact.kind === 'nomination') return <li key={j} className="history-fact" data-vote><Vote fact={fact} locale={locale} t={t} />{actions?.({ kind: 'fact', fact })}</li>
             const line = lineOf(fact, locale, t)
             return (
               <li key={j} className="history-fact">
@@ -224,7 +250,11 @@ export const Chapters = ({ chapters, ending, locale, t }: Props) => (
                     : isEmptySeat(line.icon.character) ? <Icon name="player" size={20} color={palette.inkMuted} />
                       : <CharacterIcon id={line.icon.character} size={22} tint={line.icon.alignment} lazy />}
                 </span>
-                <span className="history-fact-text"><Bold text={line.text} names={line.names} /></span>
+                <span className="history-fact-text"><Bold text={line.text} names={line.names} />
+                  {line.tokens?.length ? <span className="history-shown-tokens">{line.tokens.map((id, k) =>
+                    <span key={k} title={gameText(locale).role(id as CharacterId).name}><CharacterIcon id={id} size={20} lazy /></span>)}</span> : null}
+                </span>
+                {actions?.({ kind: 'fact', fact })}
               </li>
             )
           })}

@@ -30,6 +30,7 @@
   "timerSummary": "Diskusjon: {time}",
   "voteReset": "Nullstill",
   "mark": "Merk",
+  "markAnyway": "Merk likevel",
   "votesToExecute": {
     "one": "{count} stemme for å henrette",
     "other": "{count} stemmer for å henrette"

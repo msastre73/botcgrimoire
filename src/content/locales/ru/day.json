@@ -36,6 +36,7 @@
   "timerSummary": "Обсуждение: {time}",
   "voteReset": "Сбросить",
   "mark": "Отметить",
+  "markAnyway": "Всё равно",
   "votesToExecute": {
     "one": "{count} голос, чтобы казнить",
     "few": "{count} голоса, чтобы казнить",

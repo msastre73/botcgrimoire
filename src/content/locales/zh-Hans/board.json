@@ -124,5 +124,9 @@
   "screensConnected": {
     "other": "已连接 {count} 块屏幕"
   },
-  "disconnectScreens": "断开屏幕"
+  "disconnectScreens": "断开屏幕",
+  "cardAnotherPlayer": "另一位玩家",
+  "cardMore": "更多",
+  "pickToShow": "选择要展示给 {name} 的玩家",
+  "showWhoIs": "向 {to} 展示 {name} 是谁"
 }

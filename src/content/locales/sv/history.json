@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "och {count} ändring till",
     "other": "och {count} ändringar till"
-  }
+  },
+  "order": "Ordning",
+  "orderLatestDays": "Senaste dagen först",
+  "orderEarliestDays": "Första dagen först",
+  "orderEarliestFacts": "Inom varje dag, äldst först",
+  "orderLatestFacts": "Inom varje dag, senast först",
+  "editLine": "Redigera",
+  "deleteLine": "Ta bort",
+  "deleteTitle": "Ta tillbaka detta?",
+  "deleteMessage": "Spelet ändras som om det aldrig noterats: en tillbakatagen död lämnar spelaren vid liv, och en omröstning tar sina händer med sig.",
+  "addNote": "Lägg till en anteckning",
+  "noteLabel": "Anteckning",
+  "lineText": "Text",
+  "whichPlayer": "Vilken spelare?",
+  "whichCharacter": "Vilken karaktär?",
+  "whoVoted": "Vem räckte upp handen?",
+  "markedOn": "Markerad för avrättning",
+  "markedOff": "Inte markerad",
+  "marked": "Markerad",
+  "shown": "{name} visades ett kort",
+  "shownWords": "{name} visades: {words}",
+  "shownAbout": "{name} visades att {other} är"
 }

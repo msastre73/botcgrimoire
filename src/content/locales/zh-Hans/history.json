@@ -64,5 +64,26 @@
   "grantOut": "说书人失去 {character} 的能力",
   "moreChanges": {
     "other": "另有 {count} 处变化"
-  }
+  },
+  "order": "顺序",
+  "orderLatestDays": "最近的一天在前",
+  "orderEarliestDays": "第一天在前",
+  "orderEarliestFacts": "每天内最早的在前",
+  "orderLatestFacts": "每天内最新的在前",
+  "editLine": "编辑",
+  "deleteLine": "删除",
+  "deleteTitle": "撤销这一条吗？",
+  "deleteMessage": "游戏会像从未记录过一样改变：撤销的死亡会让该玩家复活，撤销的投票会连同举手一起消失。",
+  "addNote": "添加笔记",
+  "noteLabel": "笔记",
+  "lineText": "文字",
+  "whichPlayer": "哪位玩家？",
+  "whichCharacter": "哪个角色？",
+  "whoVoted": "谁举了手？",
+  "markedOn": "已标记处决",
+  "markedOff": "未标记",
+  "marked": "已标记",
+  "shown": "向 {name} 展示了一张卡",
+  "shownWords": "向 {name} 展示了：{words}",
+  "shownAbout": "向 {name} 展示了 {other} 是"
 }

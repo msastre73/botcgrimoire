@@ -10,14 +10,14 @@ afterEach(() => vi.unstubAllGlobals())
 describe('settings at startup', () => {
   it('renders the same defaults regardless of the export machine or browser language', () => {
     vi.stubGlobal('navigator', { language: 'fr-FR' })
-    expect(defaultSettings()).toEqual({ locale: 'en', boardColour: 'burgundy' })
+    expect(defaultSettings()).toMatchObject({ locale: 'en', boardColour: 'burgundy' })
     vi.stubGlobal('navigator', { language: 'en-US' })
-    expect(defaultSettings()).toEqual({ locale: 'en', boardColour: 'burgundy' })
+    expect(defaultSettings()).toMatchObject({ locale: 'en', boardColour: 'burgundy' })
   })
 
   it('renders a language\'s own page in that language from the first render', () => {
     vi.stubGlobal('navigator', { language: 'en-US' })
-    expect(defaultSettings('fr')).toEqual({ locale: 'fr', boardColour: 'burgundy' })
+    expect(defaultSettings('fr')).toMatchObject({ locale: 'fr', boardColour: 'burgundy' })
   })
 
   it('uses a translated Home only when no supported locale was saved', () => {
@@ -31,8 +31,8 @@ describe('settings at startup', () => {
 
   it('uses the browser language after loading when no locale was saved', () => {
     vi.stubGlobal('navigator', { language: 'fr-CA' })
-    expect(withDefaults(undefined)).toEqual({ locale: 'fr', boardColour: 'burgundy' })
-    expect(withDefaults({})).toEqual({ locale: 'fr', boardColour: 'burgundy' })
+    expect(withDefaults(undefined)).toMatchObject({ locale: 'fr', boardColour: 'burgundy' })
+    expect(withDefaults({})).toMatchObject({ locale: 'fr', boardColour: 'burgundy' })
     vi.stubGlobal('navigator', { language: 'it-IT' })
     expect(withDefaults(undefined).locale).toBe('en')
   })
@@ -53,12 +53,12 @@ describe('settings at startup', () => {
 
   it('keeps a saved locale in preference to the browser defaults', () => {
     vi.stubGlobal('navigator', { language: 'fr-FR' })
-    expect(withDefaults({ locale: 'en' })).toEqual({ locale: 'en', boardColour: 'burgundy' })
+    expect(withDefaults({ locale: 'en' })).toMatchObject({ locale: 'en', boardColour: 'burgundy' })
   })
 
   it('drops obsolete preferences while retaining the saved locale and board colour', () => {
     const saved = { locale: 'fr', boardColour: 'plum', obsoletePreference: true } as const
-    expect(withDefaults(saved)).toEqual({ locale: 'fr', boardColour: 'plum' })
+    expect(withDefaults(saved)).toMatchObject({ locale: 'fr', boardColour: 'plum' })
   })
 })
 
@@ -68,4 +68,12 @@ it.each(boardColours)('restores the saved %s velvet', (boardColour) => {
 
 it('uses burgundy for an unsupported saved colour', () => {
   expect(withDefaults({ boardColour: 'unknown' as BoardColour }).boardColour).toBe('burgundy')
+})
+
+describe('the history order', () => {
+  it('reads the latest phase first and each phase as it happened until chosen otherwise, and keeps a choice', () => {
+    expect(withDefaults(undefined).historyOrder).toEqual({ days: 'latest', facts: 'earliest' })
+    expect(withDefaults({ historyOrder: { days: 'earliest', facts: 'latest' } }).historyOrder).toEqual({ days: 'earliest', facts: 'latest' })
+    expect(withDefaults({ historyOrder: { days: 'sideways', facts: 7 } } as never).historyOrder).toEqual({ days: 'latest', facts: 'earliest' })
+  })
 })

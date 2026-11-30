@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "et {count} autre changement",
     "other": "et {count} autres changements"
-  }
+  },
+  "order": "Ordre",
+  "orderLatestDays": "Dernier jour d'abord",
+  "orderEarliestDays": "Premier jour d'abord",
+  "orderEarliestFacts": "Dans chaque jour, le plus ancien d'abord",
+  "orderLatestFacts": "Dans chaque jour, le plus récent d'abord",
+  "editLine": "Modifier",
+  "deleteLine": "Supprimer",
+  "deleteTitle": "Annuler ceci ?",
+  "deleteMessage": "La partie change comme si cela n'avait jamais été noté : une mort supprimée laisse le joueur en vie, et un vote emporte ses mains.",
+  "addNote": "Ajouter une note",
+  "noteLabel": "Note",
+  "lineText": "Texte",
+  "whichPlayer": "Quel joueur ?",
+  "whichCharacter": "Quel personnage ?",
+  "whoVoted": "Qui a levé la main ?",
+  "markedOn": "Marqué pour exécution",
+  "markedOff": "Non marqué",
+  "marked": "Marqué",
+  "shown": "On a montré une carte à {name}",
+  "shownWords": "On a montré à {name} : {words}",
+  "shownAbout": "On a montré à {name} que {other} est"
 }

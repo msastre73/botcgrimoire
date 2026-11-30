@@ -30,6 +30,7 @@
   "timerSummary": "Keskustelu: {time}",
   "voteReset": "Nollaa",
   "mark": "Merkitse",
+  "markAnyway": "Pakota",
   "votesToExecute": {
     "one": "{count} ääni teloitukseen",
     "other": "{count} ääntä teloitukseen"

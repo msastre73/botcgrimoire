@@ -73,7 +73,7 @@ test('the players\' view follows the game, hides every character, and shows each
   await expect(players.locator('[data-seat-context-target]').nth(4).locator('[aria-label]').first()).toHaveAttribute('aria-label', /Vote 1$/)
   await seat(page, 6).click()
   await expect(count).toContainText('2votes')
-  await button(page, 'Mark').click()
+  await button(page, 'Mark anyway').click()
   await expect(players.locator('[data-seat-context-target]').nth(2).locator('[aria-label]').first()).toHaveAttribute('aria-label', /On the block/)
   // Ending the count on the Storyteller's screen takes it off the players' one.
   await expect(count).toHaveCount(0)

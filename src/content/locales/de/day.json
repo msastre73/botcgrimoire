@@ -30,6 +30,7 @@
   "timerSummary": "Diskussion: {time}",
   "voteReset": "Zurücksetzen",
   "mark": "Markieren",
+  "markAnyway": "Erzwingen",
   "votesToExecute": {
     "one": "{count} Stimme zur Hinrichtung",
     "other": "{count} Stimmen zur Hinrichtung"

@@ -9,6 +9,8 @@ import type { DayTimer, DayTimerAction } from './dayTimer'
 import type { Draw } from './draw'
 import type { SavedGame } from './saved'
 import { bluffsOf, sameBluffs } from './bluffs'
+import type { LogChange } from './rewrite'
+import { rewriteLog } from './rewrite'
 
 export interface Session {
   readonly game: SavedGame
@@ -147,6 +149,18 @@ export const redo = (s: Session, now: number): Session => {
   // Redoing the deal empties the bag again.
   const bag = draw && s.dealt?.at !== s.game.log.length ? { draw } : {}
   return { ...s, game: { ...game, ...bag }, redo: s.redo.slice(0, from) }
+}
+
+// A correction from History rewrites the log in place. It is no action of the board, so it
+// clears what redo held, and a deal's bag is no longer owed. Revealed reminders follow their
+// edits to their new places.
+export const rewrite = (s: Session, change: LogChange, now: number): Session => {
+  if (isLookingBack(s)) return s
+  const done = rewriteLog(s.game.script, s.game.log, change)
+  if (!done) return s
+  const { revealedReminders, ...game } = s.game
+  const kept = revealedReminders?.flatMap(id => { const at = done.moved.get(id); return at === undefined ? [] : [at] })
+  return { game: { ...game, log: done.log, updatedAt: now, ...(kept ? { revealedReminders: kept } : {}) }, redo: [] }
 }
 
 export const lookAt = (s: Session, n: number): Session => ({

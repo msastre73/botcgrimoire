@@ -70,5 +70,26 @@
     "few": "и ещё {count} изменения",
     "many": "и ещё {count} изменений",
     "other": "и ещё {count} изменения"
-  }
+  },
+  "order": "Порядок",
+  "orderLatestDays": "Сначала последний день",
+  "orderEarliestDays": "Сначала первый день",
+  "orderEarliestFacts": "Внутри дня сначала ранние",
+  "orderLatestFacts": "Внутри дня сначала поздние",
+  "editLine": "Изменить",
+  "deleteLine": "Удалить",
+  "deleteTitle": "Отменить это?",
+  "deleteMessage": "Игра изменится, как будто этого не записывали: отменённая смерть оставит игрока в живых, а голосование заберёт свои руки.",
+  "addNote": "Добавить заметку",
+  "noteLabel": "Заметка",
+  "lineText": "Текст",
+  "whichPlayer": "Какой игрок?",
+  "whichCharacter": "Какой персонаж?",
+  "whoVoted": "Кто поднял руку?",
+  "markedOn": "Отмечен к казни",
+  "markedOff": "Не отмечен",
+  "marked": "Отмечен",
+  "shown": "Игроку {name} показали карту",
+  "shownWords": "Игроку {name} показали: {words}",
+  "shownAbout": "Игроку {name} показали, кто такой {other}:"
 }

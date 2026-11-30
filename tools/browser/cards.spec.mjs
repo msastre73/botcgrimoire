@@ -17,8 +17,9 @@ const openBoard = async page => {
 // There is one card, and it is always its own editor: the dialog is named for the action.
 const theCard = page => page.getByRole('dialog', { name: 'Show a card' })
 
-// The eye opens the card blank, with neither keyboard up.
+// Show a card in More opens the card blank, with neither keyboard up.
 const openBlank = async page => {
+  await page.getByRole('button', { name: 'More', exact: true }).click()
   await page.getByRole('button', { name: 'Show a card', exact: true }).click()
   return theCard(page)
 }
@@ -51,18 +52,31 @@ const seatCard = async (page, seat, words) => {
   return player
 }
 
-test('This player is comes up from the seat\'s menu with its words, the character and the player\'s name', async ({ page }) => {
+test('Another player asks for a seat, shows who that player is, and History records who saw it', async ({ page }) => {
   await openBoard(page)
-  const seat = impSeat(page)
-  const player = await seatCard(page, seat, 'This player is')
+  // History tells a night or a day, so the card is shown on the first night.
+  await page.getByRole('button', { name: 'Setup', exact: true }).click()
+  await page.getByRole('button', { name: 'Start the first night', exact: true }).click()
+  // A pick adds what each tap does to the seats' names, so the Imp's seat is held by its place.
+  const labels = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => at.querySelector('[role="button"]').getAttribute('aria-label')))
+  const impAt = labels.findIndex(label => label.endsWith(', Imp'))
+  const imp = page.locator('[data-seat-context-target]').nth(impAt).getByRole('button').first()
+  const [about] = labels[impAt].split(', ')
+  const seat = page.locator('[data-seat-context-target]').nth(impAt === 0 ? 1 : 0).getByRole('button').first()
+  const [to] = labels[impAt === 0 ? 1 : 0].split(', ')
+  await seatCard(page, seat, 'Another player')
+  await expect(page.getByRole('status').filter({ hasText: `Select the player to show to ${to}` })).toBeVisible()
+  await imp.click()
   const card = theCard(page)
   await expect(field(card)).toHaveValue('THIS PLAYER IS')
   await expect(printed(card)).toHaveText(['IMP'])
-  await expect(card.getByText(player, { exact: true })).toBeVisible()
+  await expect(card.getByText(about, { exact: true })).toBeVisible()
   // Its content is known, so neither keyboard is up and the card is ready to turn round.
   for (const radio of [lettersSwitch(card), tokensSwitch(card)]) await expect(radio).not.toBeChecked()
   await card.getByRole('button', { name: 'Close', exact: true }).click()
   await expect(card).toBeHidden()
+  await page.getByRole('button', { name: 'History', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'History', exact: true })).toContainText(`${to} was shown that ${about} is`)
 })
 
 test('the eye opens the blank card at rest, with the phrases about no seat and neither keyboard up', async ({ page }) => {
@@ -72,7 +86,7 @@ test('the eye opens the blank card at rest, with the phrases about no seat and n
     await expect(card.getByRole('button', { name, exact: true })).toBeVisible()
   }
   // The two cards about a player start from that player's seat.
-  for (const name of ['You are', 'This player is']) await expect(card.getByRole('button', { name, exact: true })).toHaveCount(0)
+  for (const name of ['You are', 'This player is', 'Another player']) await expect(card.getByRole('button', { name, exact: true })).toHaveCount(0)
   await expect(field(card)).not.toBeFocused()
   for (const radio of [lettersSwitch(card), tokensSwitch(card)]) await expect(radio).not.toBeChecked()
   await expect(card.getByRole('button', { name: 'Chef', exact: true })).toHaveCount(0)
@@ -224,7 +238,7 @@ test('several characters on a card stand in a column on an upright phone, as lar
 
 test('a keyboard closes the card with its Close button or Escape, and the focus goes back to what opened it', async ({ page }) => {
   await openBoard(page)
-  const opener = page.getByRole('button', { name: 'Show a card', exact: true })
+  const opener = page.getByRole('button', { name: 'More', exact: true })
   const card = await openBlank(page)
   // The focus waits on Close as the card comes up, never in the words, which would raise the
   // device's keyboard unasked.

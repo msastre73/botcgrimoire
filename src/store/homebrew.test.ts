@@ -8,6 +8,7 @@ import { closeDb, deleteCharacter, getSettings, listCharacters, listScripts, put
 import { mintCharacterId, registryOf, withHomebrew } from './homebrew'
 import type { SavedGame } from './saved'
 import { newGame } from './saved'
+import { defaultSettings } from './settings'
 
 const baker: Homebrew = { id: 'bakerab12', name: 'Baker', team: 'outsider', ability: 'You bake.' }
 const script = (name: string, ...items: CustomScript['items']): CustomScript => ({ kind: 'custom', name, items: [{ id: '_meta', name }, ...items] })
@@ -77,7 +78,7 @@ describe('registryOf', () => {
 
 describe('characters in the database', () => {
   test('come back newest edit first, replace by id, delete by id, beside the settings and scripts', async () => {
-    const settings = { locale: 'fr', boardColour: 'burgundy' } as const
+    const settings = { ...defaultSettings('fr'), locale: 'fr', boardColour: 'burgundy' } as const
     await putSettings(settings)
     const saved: SavedScript = { id: 's1' as SavedScriptId, script: script('Home', 'imp'), updatedAt: 1 }
     await putScript(saved)

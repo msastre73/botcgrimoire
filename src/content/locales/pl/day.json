@@ -36,6 +36,7 @@
   "timerSummary": "Dyskusja: {time}",
   "voteReset": "Resetuj",
   "mark": "Oznacz",
+  "markAnyway": "Wymuś",
   "votesToExecute": {
     "one": "{count} głos do egzekucji",
     "few": "{count} głosy do egzekucji",

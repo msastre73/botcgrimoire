@@ -71,7 +71,11 @@ export const NominationControls = ({ title, by, of, exile, count, thresholds, ca
         </Text>
       </View>
       <VoteButton label={t('day.voteReset')} icon="reset" oneRow={oneRow} disabled={!canReset} onPress={onReset} />
-      {exile ? null : <VoteButton label={t('day.mark')} icon="skull" colour={palette.accent} ink={palette.onAccent} oneRow={oneRow} disabled={!canMark} onPress={onMark} />}
+      {/* Brass once the hands reach the count that executes; short of it the Storyteller may
+          still mark, with a muted button that says so. */}
+      {exile ? null : reached
+        ? <VoteButton label={t('day.mark')} icon="skull" colour={palette.accent} ink={palette.onAccent} oneRow={oneRow} disabled={!canMark} onPress={onMark} />
+        : <VoteButton label={t('day.markAnyway')} icon="skull" oneRow={oneRow} disabled={!canMark} onPress={onMark} />}
       <VoteButton label={t('common.done')} icon="check" oneRow={oneRow} onPress={onDone} />
     </View>
   </Animated.View>

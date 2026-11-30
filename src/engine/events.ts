@@ -126,13 +126,19 @@ export type Payload =
   | { readonly kind: 'grant'; readonly seat: SeatId | 'storyteller'; readonly of: CharacterId; readonly source: SeatId | 'self' | 'storyteller' }
   | { readonly kind: 'revoke'; readonly grantedBy: EventId }
   | { readonly kind: 'override'; readonly note: string }
+  // What a player was shown on a card, recorded when the card closed: its words and tokens, and
+  // the player it was about when it said who another player is.
+  | { readonly kind: 'showed'; readonly to: SeatId; readonly words: string; readonly characters: readonly CharacterId[]; readonly about?: SeatId }
+  // History's own mark on a vote, which changes no board field: the vote marked or not as the
+  // Storyteller tells it, whoever stands on the block.
+  | { readonly kind: 'markNomination'; readonly nomination: EventId; readonly marked: boolean }
 
 export type EventKind = Payload['kind']
 export type Event = Envelope & Payload
 
 // These explicit edits may be appended to any game, including older saved games.
 export const isBoardEdit = (payload: { readonly kind: string }): boolean =>
-  ['addSeat', 'removeSeat', 'renameSeat', 'placeSeat', 'setCharacter', 'setAlignment', 'kill', 'revive', 'placeToken', 'removeToken', 'setNote', 'setBluffs', 'setGhostVote', 'moveSeat', 'endGame', 'nightChecklist', 'phase', 'nightProgress', 'wake', 'nominate', 'cancelNomination', 'vote', 'unvote', 'setVoteTotal', 'markForExecution', 'execute', 'exile', 'setShown', 'addLoose', 'removeLoose', 'grant', 'revoke', 'override', 'info'].includes(payload.kind)
+  ['addSeat', 'removeSeat', 'renameSeat', 'placeSeat', 'setCharacter', 'setAlignment', 'kill', 'revive', 'placeToken', 'removeToken', 'setNote', 'setBluffs', 'setGhostVote', 'moveSeat', 'endGame', 'nightChecklist', 'phase', 'nightProgress', 'wake', 'nominate', 'cancelNomination', 'vote', 'unvote', 'setVoteTotal', 'markForExecution', 'execute', 'exile', 'setShown', 'addLoose', 'removeLoose', 'grant', 'revoke', 'override', 'info', 'showed', 'markNomination'].includes(payload.kind)
 
 // The exhaustiveness check every fold over a closed set ends with.
 export const unreachable = (x: never): never => {

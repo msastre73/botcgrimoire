@@ -10,6 +10,8 @@ import type { CardSpec } from '../../ui/BoardInteraction'
 
 // The two cards about one player, which start from that player's seat.
 export type SeatCard = 'youAre' | 'thisPlayerIs'
+// What a seat's menu shows its player: You are, who another player is, or any card at all.
+export type SeatMenuCard = 'youAre' | 'another' | 'more'
 
 // The info tokens the night sheet names that are about no seat, offered as phrases on the blank
 // card in the order a first night uses them.

@@ -124,5 +124,9 @@
   "screensConnected": {
     "other": "화면 {count}개 연결됨"
   },
-  "disconnectScreens": "화면 연결 끊기"
+  "disconnectScreens": "화면 연결 끊기",
+  "cardAnotherPlayer": "다른 플레이어",
+  "cardMore": "더 보기",
+  "pickToShow": "{name}에게 보여 줄 플레이어를 고르세요",
+  "showWhoIs": "{to}에게 {name}의 정체 보여 주기"
 }

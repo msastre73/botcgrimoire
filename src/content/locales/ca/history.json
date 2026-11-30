@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "i {count} canvi més",
     "other": "i {count} canvis més"
-  }
+  },
+  "order": "Ordre",
+  "orderLatestDays": "Primer el darrer dia",
+  "orderEarliestDays": "Primer el primer dia",
+  "orderEarliestFacts": "Dins de cada dia, el més antic primer",
+  "orderLatestFacts": "Dins de cada dia, el més recent primer",
+  "editLine": "Edita",
+  "deleteLine": "Esborra",
+  "deleteTitle": "Vols desfer això?",
+  "deleteMessage": "La partida canvia com si no s'hagués registrat mai: una mort esborrada torna el jugador a la vida, i una votació s'emporta les seves mans.",
+  "addNote": "Afegeix una nota",
+  "noteLabel": "Nota",
+  "lineText": "Text",
+  "whichPlayer": "Quin jugador?",
+  "whichCharacter": "Quin personatge?",
+  "whoVoted": "Qui ha aixecat la mà?",
+  "markedOn": "Marcat per a execució",
+  "markedOff": "Sense marcar",
+  "marked": "Marcat",
+  "shown": "A {name} se li ha mostrat una carta",
+  "shownWords": "A {name} se li ha mostrat: {words}",
+  "shownAbout": "A {name} se li ha mostrat que {other} és"
 }

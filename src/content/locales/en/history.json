@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "and {count} more change",
     "other": "and {count} more changes"
-  }
+  },
+  "order": "Order",
+  "orderLatestDays": "Latest day first",
+  "orderEarliestDays": "First day first",
+  "orderEarliestFacts": "In each day, earliest first",
+  "orderLatestFacts": "In each day, latest first",
+  "editLine": "Edit",
+  "deleteLine": "Delete",
+  "deleteTitle": "Take this back?",
+  "deleteMessage": "The game changes as if it had never been recorded: a death taken back leaves the player alive, and a vote takes its hands with it.",
+  "addNote": "Add a note",
+  "noteLabel": "Note",
+  "lineText": "Text",
+  "whichPlayer": "Which player?",
+  "whichCharacter": "Which character?",
+  "whoVoted": "Who raised a hand?",
+  "markedOn": "Marked for execution",
+  "markedOff": "Not marked",
+  "marked": "Marked",
+  "shown": "{name} was shown a card",
+  "shownWords": "{name} was shown: {words}",
+  "shownAbout": "{name} was shown that {other} is"
 }

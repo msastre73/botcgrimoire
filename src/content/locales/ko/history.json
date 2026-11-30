@@ -64,5 +64,26 @@
   "grantOut": "이야기꾼, {character} 능력 잃음",
   "moreChanges": {
     "other": "외 {count}개 변경"
-  }
+  },
+  "order": "순서",
+  "orderLatestDays": "최근 날 먼저",
+  "orderEarliestDays": "첫날 먼저",
+  "orderEarliestFacts": "하루 안에서 오래된 순",
+  "orderLatestFacts": "하루 안에서 최근 순",
+  "editLine": "편집",
+  "deleteLine": "삭제",
+  "deleteTitle": "이것을 취소할까요?",
+  "deleteMessage": "기록된 적이 없는 것처럼 게임이 바뀝니다. 취소한 사망은 플레이어를 살려 두고, 투표는 손든 기록과 함께 사라집니다.",
+  "addNote": "메모 추가",
+  "noteLabel": "메모",
+  "lineText": "텍스트",
+  "whichPlayer": "어느 플레이어?",
+  "whichCharacter": "어느 캐릭터?",
+  "whoVoted": "누가 손을 들었나요?",
+  "markedOn": "처형 표시됨",
+  "markedOff": "표시 안 됨",
+  "marked": "표시됨",
+  "shown": "{name}에게 카드를 보여 줌",
+  "shownWords": "{name}에게 보여 줌: {words}",
+  "shownAbout": "{name}에게 {other}의 정체를 보여 줌:"
 }

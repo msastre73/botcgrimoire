@@ -17,7 +17,7 @@ const labelsIn = locale => {
     night: board.night.replace('{n}', '1'), day: night.startDay, dayWindow: board.day.replace('{n}', '1'),
     nominate: board.nominate,
     nomination: (by, of) => day.nominationArrow.replace('{by}', setup.defaultSeat.replace('{n}', by)).replace('{of}', setup.defaultSeat.replace('{n}', of)),
-    dock: [day.voteReset, day.mark, common.done] }
+    dock: [day.voteReset, day.markAnyway, common.done] }
 }
 
 const openDay = async (page, players, text = english) => {

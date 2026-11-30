@@ -155,6 +155,8 @@ const applyManual = (g: Grimoire, e: Event): Grimoire => {
     case 'exile':
     case 'resolveDecision':
     case 'override':
+    case 'showed':
+    case 'markNomination':
       // Readable history with no board field. An exiled traveller leaves with a removeSeat the
       // Storyteller records.
       return g

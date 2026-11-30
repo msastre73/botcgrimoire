@@ -18,6 +18,7 @@ import { asCharacterId } from '../content'
 import { InvalidSavedGame, newGame, serialize } from './saved'
 import type { SavedGame } from './saved'
 import { append, openSession } from './session'
+import { defaultSettings } from './settings'
 
 beforeEach(async () => {
   await closeDb()
@@ -146,7 +147,7 @@ describe('import', () => {
 })
 
 test('the velvet preference survives closing and reopening the database', async () => {
-  const settings = { locale: 'fr', boardColour: 'plum' } as const
+  const settings = { ...defaultSettings('fr'), locale: 'fr', boardColour: 'plum' } as const
   await putSettings(settings)
   await closeDb()
   expect(await getSettings()).toEqual(settings)

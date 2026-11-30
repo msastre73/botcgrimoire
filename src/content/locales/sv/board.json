@@ -125,5 +125,9 @@
     "one": "{count} skärm ansluten",
     "other": "{count} skärmar anslutna"
   },
-  "disconnectScreens": "Koppla från skärmar"
+  "disconnectScreens": "Koppla från skärmar",
+  "cardAnotherPlayer": "En annan spelare",
+  "cardMore": "Mer",
+  "pickToShow": "Välj spelaren du vill visa för {name}",
+  "showWhoIs": "Visa {to} vem {name} är"
 }

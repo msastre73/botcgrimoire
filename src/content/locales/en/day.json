@@ -30,6 +30,7 @@
   "timerSummary": "Discussion: {time}",
   "voteReset": "Reset",
   "mark": "Mark",
+  "markAnyway": "Mark anyway",
   "votesToExecute": {
     "one": "{count} vote to execute",
     "other": "{count} votes to execute"

@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "ja {count} muu muutos",
     "other": "ja {count} muuta muutosta"
-  }
+  },
+  "order": "Järjestys",
+  "orderLatestDays": "Viimeisin päivä ensin",
+  "orderEarliestDays": "Ensimmäinen päivä ensin",
+  "orderEarliestFacts": "Päivän sisällä vanhin ensin",
+  "orderLatestFacts": "Päivän sisällä uusin ensin",
+  "editLine": "Muokkaa",
+  "deleteLine": "Poista",
+  "deleteTitle": "Perutaanko tämä?",
+  "deleteMessage": "Peli muuttuu kuin tätä ei olisi koskaan kirjattu: peruttu kuolema jättää pelaajan eloon, ja äänestys vie kätensä mukanaan.",
+  "addNote": "Lisää muistiinpano",
+  "noteLabel": "Muistiinpano",
+  "lineText": "Teksti",
+  "whichPlayer": "Kuka pelaaja?",
+  "whichCharacter": "Mikä hahmo?",
+  "whoVoted": "Kuka nosti kätensä?",
+  "markedOn": "Merkitty teloitettavaksi",
+  "markedOff": "Ei merkitty",
+  "marked": "Merkitty",
+  "shown": "Pelaajalle {name} näytettiin kortti",
+  "shownWords": "Pelaajalle {name} näytettiin: {words}",
+  "shownAbout": "Pelaajalle {name} näytettiin, että {other} on"
 }

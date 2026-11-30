@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "és még {count} változás",
     "other": "és még {count} változás"
-  }
+  },
+  "order": "Sorrend",
+  "orderLatestDays": "Legutóbbi nap elöl",
+  "orderEarliestDays": "Első nap elöl",
+  "orderEarliestFacts": "Egy napon belül a legkorábbi elöl",
+  "orderLatestFacts": "Egy napon belül a legutóbbi elöl",
+  "editLine": "Szerkesztés",
+  "deleteLine": "Törlés",
+  "deleteTitle": "Visszavonod?",
+  "deleteMessage": "A játék úgy változik, mintha sosem rögzítették volna: egy visszavont halál után a játékos él, és egy szavazás viszi a kezeit.",
+  "addNote": "Jegyzet hozzáadása",
+  "noteLabel": "Jegyzet",
+  "lineText": "Szöveg",
+  "whichPlayer": "Melyik játékos?",
+  "whichCharacter": "Melyik karakter?",
+  "whoVoted": "Ki tette fel a kezét?",
+  "markedOn": "Kivégzésre jelölve",
+  "markedOff": "Nincs jelölve",
+  "marked": "Jelölve",
+  "shown": "{name} kapott egy kártyát",
+  "shownWords": "{name} ezt látta: {words}",
+  "shownAbout": "{name} azt látta, hogy {other}:"
 }

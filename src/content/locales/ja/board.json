@@ -124,5 +124,9 @@
   "screensConnected": {
     "other": "{count}台の画面に接続中"
   },
-  "disconnectScreens": "画面の接続を切る"
+  "disconnectScreens": "画面の接続を切る",
+  "cardAnotherPlayer": "別のプレイヤー",
+  "cardMore": "その他",
+  "pickToShow": "{name}に見せるプレイヤーを選んでください",
+  "showWhoIs": "{name}が誰かを{to}に見せる"
 }

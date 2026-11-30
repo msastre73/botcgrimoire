@@ -457,6 +457,11 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
                 ...(seatCount > 1 ? { onTurn: turnSeats, onMoveSeat: moveSeat, onPlaceSeat: placeSeat,
                 onChooseSeat: setChosenSeat, ...(chosenSeat !== undefined ? { chosenSeat } : {}) } : {}) } : {})} />
           </View>
+          {/* A pick that asks for a seat says so in the ring's middle, where no seat is. */}
+          {interaction.pick?.prompt ? <View pointerEvents="none" style={[styles.prompt, { left: (columnWidth - geometry.band.width) / 2,
+            top: geometry.fitted ? 0 : utilitiesHeight, width: ring.band.width, height: ring.band.height }]}>
+            <Text role="status" style={[type.text.strong, styles.promptText]}>{interaction.pick.prompt}</Text>
+          </View> : null}
           {winner && !revealing ? <VictoryAnnouncement winner={winner} label={t(winner === 'good' ? 'board.goodWins' : 'board.evilWins')}
             boxes={resultBoxes} band={ring.band} left={(columnWidth - geometry.band.width) / 2}
             {...(actionsCentred ? { actions: { node: actions, room: actionsRoom(offerReveal) } } : {})}
@@ -680,6 +685,9 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   // Above the reference, so the first tap on a toolbar control acts while the paper is out.
   floatingToolbar: { position: 'absolute', zIndex: 6 },
+  prompt: { position: 'absolute', alignItems: 'center', justifyContent: 'center', zIndex: 2 },
+  promptText: { maxWidth: 260, textAlign: 'center', color: palette.text, padding: space.md, borderRadius: radius.control,
+    backgroundColor: palette.ink, borderWidth: hairline, borderColor: palette.accent },
   // The toolbar's frame, around the finished game's two controls.
   edge: { flexDirection: 'row', alignItems: 'center', padding: space.xxs, borderRadius: radius.control,
     backgroundColor: palette.ink, borderWidth: hairline, borderColor: palette.inkMuted, boxShadow: shadows.lifted },

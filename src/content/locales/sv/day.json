@@ -30,6 +30,7 @@
   "timerSummary": "Diskussion: {time}",
   "voteReset": "Återställ",
   "mark": "Döm",
+  "markAnyway": "Döm ändå",
   "votesToExecute": {
     "one": "{count} röst för att avrätta",
     "other": "{count} röster för att avrätta"

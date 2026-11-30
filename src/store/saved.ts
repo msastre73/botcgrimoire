@@ -13,7 +13,7 @@ export type GameId = string & { readonly __brand: 'GameId' }
 
 // Increments whenever the shape of SavedGame or of any event changes in a way an older app
 // would misread. Each step from n to n+1 is one function in `migrations`.
-export const SAVED_VERSION = 17
+export const SAVED_VERSION = 18
 
 export type GameMode = 'storyteller' | 'free'
 
@@ -142,7 +142,10 @@ const migrate14to15: Migration = (raw) => ({ ...raw, version: 15 })
 const migrate15to16: Migration = (raw) => ({ ...raw, version: 16 })
 // Older logs need no changes; version 17 adds placeSeat, a token laid off the circle.
 const migrate16to17: Migration = (raw) => ({ ...raw, version: 17 })
-const migrations: Readonly<Record<number, Migration>> = { 1: migrate1to2, 2: migrate2to3, 3: migrate3to4, 4: migrate4to5, 5: migrate5to6, 6: migrate6to7, 7: migrate7to8, 8: migrate8to9, 9: migrate9to10, 10: migrate10to11, 11: migrate11to12, 12: migrate12to13, 13: migrate13to14, 14: migrate14to15, 15: migrate15to16, 16: migrate16to17 }
+// Older logs need no changes; version 18 adds showed, a card recorded with its player, and
+// markNomination, history's own mark on a vote.
+const migrate17to18: Migration = (raw) => ({ ...raw, version: 18 })
+const migrations: Readonly<Record<number, Migration>> = { 1: migrate1to2, 2: migrate2to3, 3: migrate3to4, 4: migrate4to5, 5: migrate5to6, 6: migrate6to7, 7: migrate7to8, 8: migrate8to9, 9: migrate9to10, 10: migrate10to11, 11: migrate11to12, 12: migrate12to13, 13: migrate13to14, 14: migrate14to15, 15: migrate15to16, 16: migrate16to17, 17: migrate17to18 }
 
 export class InvalidSavedGame extends Error {}
 
@@ -206,6 +209,9 @@ const validate = (raw: Record<string, unknown>): SavedGame => {
     if (e.kind === 'setNote' && (!Number.isInteger(e.placedBy) || Number(e.placedBy) < 0 || Number(e.placedBy) >= i ||
       typeof e.note !== 'string' || e.note.trim() === '')) fail(`event ${i} note`)
     if (e.kind === 'placeToken' && (typeof e.seat !== 'string' || e.seat === '' || e.seat === 'storyteller')) fail(`event ${i} reminder seat`)
+    if (e.kind === 'showed' && (typeof e.to !== 'string' || e.to === '' || typeof e.words !== 'string' || !Array.isArray(e.characters) ||
+      !e.characters.every((id: unknown) => typeof id === 'string' && id !== '') || (e.about !== undefined && (typeof e.about !== 'string' || e.about === '')))) fail(`event ${i} shown card`)
+    if (e.kind === 'markNomination' && (!Number.isInteger(e.nomination) || Number(e.nomination) < 0 || Number(e.nomination) >= i || typeof e.marked !== 'boolean')) fail(`event ${i} history mark`)
     if (e.recordedAt !== undefined &&
       (typeof e.recordedAt !== 'number' || !Number.isFinite(e.recordedAt) || e.recordedAt < 0)) fail(`event ${i} timestamp`)
   })

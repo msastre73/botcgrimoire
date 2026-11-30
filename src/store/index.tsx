@@ -14,6 +14,7 @@ import type { SavedCharacter } from './homebrew'
 import { registryOf } from './homebrew'
 import type { DayTimerAction } from './dayTimer'
 import type { Draw } from './draw'
+import type { LogChange } from './rewrite'
 import { gameClock, recordPlayTime } from './gameTiming'
 import type { ContentMismatch, GameId, SavedGame } from './saved'
 import { contentMismatch, newGame } from './saved'
@@ -64,6 +65,7 @@ export interface Store {
   readonly setDraw: (draw: Draw | undefined) => void // the bag set aside for the players to draw
   readonly reveal: (seats: readonly SeatId[], reminders?: readonly EventId[]) => void // turn tokens and reminders face up after the ending
   readonly startReveal: () => void // the ending's reveal begins: the middle clears and tokens go grey
+  readonly rewrite: (change: LogChange) => void // History's correction of an edit already made
   readonly t: Translate
 }
 
@@ -418,6 +420,7 @@ export const StoreProvider = ({ children, page }: { readonly children: ReactNode
     change((s) => cursor.reveal(s, seats, reminders))
   }, [change])
   const startReveal = useCallback(() => change((s) => cursor.startReveal(s)), [change])
+  const rewrite = useCallback((edit: LogChange) => { const now = Date.now(); change((s) => cursor.rewrite(s, edit, now)) }, [change])
   const returnToPresent = useCallback(() => {
     if (live.current) replace(cursor.returnToPresent(live.current))
   }, [replace])
@@ -464,6 +467,7 @@ export const StoreProvider = ({ children, page }: { readonly children: ReactNode
       setDraw,
       reveal,
       startReveal,
+      rewrite,
       t,
     }),
     [
@@ -498,6 +502,7 @@ export const StoreProvider = ({ children, page }: { readonly children: ReactNode
       setDraw,
       reveal,
       startReveal,
+      rewrite,
       t,
     ],
   )

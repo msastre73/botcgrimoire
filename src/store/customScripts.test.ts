@@ -4,8 +4,9 @@ import { IDBFactory } from 'fake-indexeddb'
 import type { SavedScript, SavedScriptId } from './customScripts'
 import { closeDb, deleteScript, getSettings, listScripts, putScript, putSettings } from './db'
 import type { Settings } from './settings'
+import { defaultSettings } from './settings'
 
-const settings: Settings = { locale: 'fr', boardColour: 'burgundy' }
+const settings: Settings = { ...defaultSettings('fr'), locale: 'fr', boardColour: 'burgundy' }
 
 const saved = (id: string, updatedAt: number): SavedScript => ({
   id: id as SavedScriptId,

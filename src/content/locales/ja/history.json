@@ -64,5 +64,26 @@
   "grantOut": "ストーリーテラーが{character}の能力を失う",
   "moreChanges": {
     "other": "ほか{count}件の変更"
-  }
+  },
+  "order": "並び順",
+  "orderLatestDays": "最新の日を先に",
+  "orderEarliestDays": "最初の日を先に",
+  "orderEarliestFacts": "各日の中で古い順",
+  "orderLatestFacts": "各日の中で新しい順",
+  "editLine": "編集",
+  "deleteLine": "削除",
+  "deleteTitle": "これを取り消しますか？",
+  "deleteMessage": "記録されなかったものとしてゲームが変わります。取り消した死亡のプレイヤーは生き返り、投票は挙手ごと消えます。",
+  "addNote": "メモを追加",
+  "noteLabel": "メモ",
+  "lineText": "テキスト",
+  "whichPlayer": "どのプレイヤー？",
+  "whichCharacter": "どのキャラクター？",
+  "whoVoted": "誰が手を挙げた？",
+  "markedOn": "処刑にマーク",
+  "markedOff": "マークなし",
+  "marked": "マーク済み",
+  "shown": "{name}にカードを見せた",
+  "shownWords": "{name}に見せた：{words}",
+  "shownAbout": "{name}に{other}は次だと見せた："
 }

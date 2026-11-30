@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "og {count} endring til",
     "other": "og {count} endringer til"
-  }
+  },
+  "order": "Rekkefølge",
+  "orderLatestDays": "Siste dag først",
+  "orderEarliestDays": "Første dag først",
+  "orderEarliestFacts": "Innen hver dag, eldste først",
+  "orderLatestFacts": "Innen hver dag, nyeste først",
+  "editLine": "Rediger",
+  "deleteLine": "Slett",
+  "deleteTitle": "Ta dette tilbake?",
+  "deleteMessage": "Spillet endres som om det aldri ble ført: et tilbaketatt dødsfall lar spilleren leve, og en avstemning tar hendene sine med seg.",
+  "addNote": "Legg til et notat",
+  "noteLabel": "Notat",
+  "lineText": "Tekst",
+  "whichPlayer": "Hvilken spiller?",
+  "whichCharacter": "Hvilken karakter?",
+  "whoVoted": "Hvem rakte opp hånden?",
+  "markedOn": "Merket for henrettelse",
+  "markedOff": "Ikke merket",
+  "marked": "Merket",
+  "shown": "{name} ble vist et kort",
+  "shownWords": "{name} ble vist: {words}",
+  "shownAbout": "{name} ble vist at {other} er"
 }

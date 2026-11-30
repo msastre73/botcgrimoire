@@ -29,6 +29,8 @@ export interface CardSpec {
   readonly characters: readonly PrintedCharacter[] // drawn as printed tokens, left to right; none for words alone
   readonly tint?: 'good' | 'evil'
   readonly caption?: string // a seat's name under the token, for THIS PLAYER IS
+  // The player the card is shown to, and the one it is about, so closing it records what they saw.
+  readonly record?: { readonly to: string; readonly about?: string }
 }
 
 // One seat to pick from those allowed; the first tap on one completes it. A pick that starts from
@@ -39,6 +41,7 @@ export interface SeatRequest {
   readonly onDone: (seat: string) => void
   readonly chosen?: string
   readonly label?: (seat: string, name: string) => string
+  readonly prompt?: string // said in the ring's middle while the pick waits
 }
 
 export interface SeatAction {

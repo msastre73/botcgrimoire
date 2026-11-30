@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "y {count} cambio más",
     "other": "y {count} cambios más"
-  }
+  },
+  "order": "Orden",
+  "orderLatestDays": "Último día primero",
+  "orderEarliestDays": "Primer día primero",
+  "orderEarliestFacts": "En cada día, lo más antiguo primero",
+  "orderLatestFacts": "En cada día, lo más reciente primero",
+  "editLine": "Editar",
+  "deleteLine": "Borrar",
+  "deleteTitle": "¿Deshacer esto?",
+  "deleteMessage": "La partida cambia como si nunca se hubiera registrado: una muerte borrada deja al jugador vivo, y una votación se lleva sus manos.",
+  "addNote": "Agregar una nota",
+  "noteLabel": "Nota",
+  "lineText": "Texto",
+  "whichPlayer": "¿Qué jugador?",
+  "whichCharacter": "¿Qué personaje?",
+  "whoVoted": "¿Quién levantó la mano?",
+  "markedOn": "Marcado para ejecución",
+  "markedOff": "Sin marcar",
+  "marked": "Marcado",
+  "shown": "A {name} se le mostró una carta",
+  "shownWords": "A {name} se le mostró: {words}",
+  "shownAbout": "A {name} se le mostró que {other} es"
 }

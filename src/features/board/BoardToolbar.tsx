@@ -38,8 +38,8 @@ export const BoardToolbar = memo(function BoardToolbar({ t, arranging, arrangeDi
     <MenuItem icon={icon} label={label} onPress={() => choose(action)} disabled={disabled} armed={armed} />
   return <>
     <View style={styles.edge}>
-      <EdgeButton icon="show" label={t('board.show')} onPress={onShow} />
-      {/* At the edge rather than in More, which a phone on its side has no room to lengthen. */}
+      {/* History and the players' view at the edge: a card is mostly shown from a player's own seat. */}
+      <EdgeButton icon="history" label={t('common.history')} onPress={onHistory} disabled={historyDisabled} />
       <PlayersButton t={t} onHere={onPlayers} onElsewhere={onPlayersElsewhere} />
       <div ref={trigger}>
         <EdgeButton icon="more" label={t('common.more')} onPress={() => togglePopover(menu.current, trigger.current, { reduced })} expanded={menuOpen} armed={arranging} />
@@ -47,9 +47,9 @@ export const BoardToolbar = memo(function BoardToolbar({ t, arranging, arrangeDi
     </View>
     <div ref={menu} popover="auto" aria-label={t('common.more')}
       onToggle={(event) => setMenuOpen(event.newState === 'open')} className={menuClass} style={menuSurface(176)}>
+      {item({ icon: 'show', label: t('board.show'), action: onShow })}
       {item({ icon: 'addSeat', label: t('board.arrangeSeats'), action: onArrange, disabled: arrangeDisabled, armed: arranging })}
       {item({ icon: 'add', label: t('board.looseTitle'), action: onLoose, disabled: looseDisabled })}
-      {item({ icon: 'history', label: t('common.history'), action: onHistory, disabled: historyDisabled })}
       {/* Leaving the game sits apart from the tools for the board. */}
       <View style={menuStyles.rule} />
       {/* The pennant that marks a game's end on the replay's timeline. */}

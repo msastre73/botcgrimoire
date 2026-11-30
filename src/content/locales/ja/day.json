@@ -27,6 +27,7 @@
   "timerSummary": "議論：{time}",
   "voteReset": "リセット",
   "mark": "マーク",
+  "markAnyway": "それでもマーク",
   "votesToExecute": {
     "other": "{count}票で処刑"
   },

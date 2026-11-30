@@ -159,6 +159,13 @@ export const HistoryStyles = () => <style href="grimoire-history" precedence="de
   .history-fact[data-vote]::before { top: ${touch / 2 - railDot / 2}px; }
   .history-fact-icon { display: flex; justify-content: center; flex-shrink: 0; width: 22px; }
   .history-fact-text { min-width: 0; overflow-wrap: anywhere; }
+  .history-fact-text { flex: 1; }
+  .history-fact[data-vote] > .history-vote { flex: 1; min-width: 0; }
+  /* The running game's corrections stand at each line's end, quiet until wanted. */
+  .history-actions { display: flex; flex-shrink: 0; margin-left: auto; }
+  .history-reminder .history-actions { margin-left: 0; }
+  .history-shown-tokens { display: inline-flex; gap: 2px; margin-left: ${space.xs}px; vertical-align: middle; }
+  .history-vote-marked { display: flex; flex-shrink: 0; }
   .history-fact strong { font-family: ${font.body.bold}; font-weight: normal; }
   .history-vote { flex: 1; min-width: 0; }
   .history-vote-line { display: flex; align-items: center; gap: ${space.sm}px; min-height: ${touch}px; }

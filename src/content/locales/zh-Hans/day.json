@@ -27,6 +27,7 @@
   "timerSummary": "讨论：{time}",
   "voteReset": "重置",
   "mark": "标记",
+  "markAnyway": "仍然标记",
   "votesToExecute": {
     "other": "{count} 票即可处决"
   },

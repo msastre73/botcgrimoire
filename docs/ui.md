@@ -266,12 +266,12 @@ plaque, which neither needs. Back to the circle sits in the capsule apart from D
 behind a rule, since it moves every laid-out token at once, and the tokens glide home.
 
 The status plaque is also the phase control, in thumb reach at the lower right. A phone has no
-hover to show it is a button, so a brass border and a chevron mark it. The floating controls, Show
-a card, Players' view, then More, keep that order in every phase and width until the game ends,
+hover to show it is a button, so a brass border and a chevron mark it. The floating controls, History,
+Players' view, then More, keep that order in every phase and width until the game ends,
 when the result's own actions take the middle and the corner holds the players' view and Reveal
 all instead. Their first tap always acts.
 Undo is a small arrow alone in the top left corner, the one corner with no other control, so a
-tap aimed at Show a card or More never lands on it. The ring keeps clear of it as it does of the
+tap aimed at History or More never lands on it. The ring keeps clear of it as it does of the
 toolbar.
 
 References are drawers you drag between closed, compact and full, and a drawer opens at the width

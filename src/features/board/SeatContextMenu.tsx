@@ -12,7 +12,7 @@ import type { Size } from '../../ui/theme'
 import { useViewport } from '../../ui/Viewport'
 import { MenuItem, menuClass, menuFrame, menuStyles } from '../../ui/popover'
 import type { Point, SeatMenuPlace, SeatMenuRoom } from './seatMenu'
-import type { SeatCard } from './show'
+import type { SeatMenuCard } from './show'
 
 export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anchor, place, width, t, onClose, onShowCard, onReminder, onCharacter, onAlignment, onNominate, onCallExile, onRemove, onRename, onLife, onGhostVote }: {
   readonly seatId: string // the seat whose token takes focus back when the menu closes
@@ -25,7 +25,7 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
   readonly width: number
   readonly t: Translate
   readonly onClose: () => void
-  readonly onShowCard?: (kind: SeatCard) => void // set on a seat with a token, which a card about its player starts from
+  readonly onShowCard?: (kind: SeatMenuCard) => void // set on a seat with a token, which a card about its player starts from
   readonly onReminder?: () => void
   readonly onCharacter: () => void
   readonly onAlignment: () => void
@@ -137,7 +137,8 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
     {cards && onShowCard ? <>
       {row({ label: t('common.back'), icon: 'back', run: () => setCards(false) })}
       {row({ label: t('board.youAre'), icon: 'show', run: () => onShowCard('youAre') })}
-      {row({ label: t('board.cardThisPlayerIs'), icon: 'show', run: () => onShowCard('thisPlayerIs') })}
+      {row({ label: t('board.cardAnotherPlayer'), icon: 'player', run: () => onShowCard('another') })}
+      {row({ label: t('board.cardMore'), icon: 'more', run: () => onShowCard('more') })}
     </> : <>
       {renaming ? <TextInput autoFocus selectTextOnFocus value={draft} onChangeText={setDraft}
         maxLength={80} accessibilityLabel={t('board.playerName')} returnKeyType="done"

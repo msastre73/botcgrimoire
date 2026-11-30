@@ -87,12 +87,11 @@ test('French history fits a phone, keeps every player and respects reduced motio
   } finally { await context.close() }
 })
 
-test('History in More lists the running game over its board, latest phase first', async ({ page }) => {
+test('History at the edge lists the running game over its board, latest phase first', async ({ page }) => {
   await open(page, '/history')
   await importGame(page, savedGame('tb', 7))
   await page.getByRole('button', { name: 'Resume Trouble Brewing', exact: true }).click()
   await expect(page.locator('[data-seat-context-target]')).toHaveCount(7)
-  await page.getByRole('button', { name: 'More', exact: true }).click()
   await page.getByRole('button', { name: 'History', exact: true }).click()
   const log = page.getByRole('dialog', { name: 'History', exact: true })
   await expect(log.getByRole('heading', { level: 3 })).toHaveText(['Day 1', 'Night 1'])

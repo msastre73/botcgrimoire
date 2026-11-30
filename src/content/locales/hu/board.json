@@ -125,5 +125,9 @@
     "one": "{count} képernyő csatlakoztatva",
     "other": "{count} képernyő csatlakoztatva"
   },
-  "disconnectScreens": "Képernyők leválasztása"
+  "disconnectScreens": "Képernyők leválasztása",
+  "cardAnotherPlayer": "Másik játékos",
+  "cardMore": "Továbbiak",
+  "pickToShow": "Válaszd ki, melyik játékost mutatod meg neki: {name}",
+  "showWhoIs": "Megmutatni {to} számára, ki {name}"
 }

@@ -66,5 +66,26 @@
   "moreChanges": {
     "one": "und {count} weitere Änderung",
     "other": "und {count} weitere Änderungen"
-  }
+  },
+  "order": "Reihenfolge",
+  "orderLatestDays": "Neuester Tag zuerst",
+  "orderEarliestDays": "Erster Tag zuerst",
+  "orderEarliestFacts": "In jedem Tag, Ältestes zuerst",
+  "orderLatestFacts": "In jedem Tag, Neuestes zuerst",
+  "editLine": "Bearbeiten",
+  "deleteLine": "Löschen",
+  "deleteTitle": "Das zurücknehmen?",
+  "deleteMessage": "Das Spiel ändert sich, als wäre es nie erfasst worden: ein zurückgenommener Tod lässt den Spieler leben, und eine Abstimmung nimmt ihre Hände mit.",
+  "addNote": "Notiz hinzufügen",
+  "noteLabel": "Notiz",
+  "lineText": "Text",
+  "whichPlayer": "Welcher Spieler?",
+  "whichCharacter": "Welcher Charakter?",
+  "whoVoted": "Wer hat die Hand gehoben?",
+  "markedOn": "Zur Hinrichtung markiert",
+  "markedOff": "Nicht markiert",
+  "marked": "Markiert",
+  "shown": "{name} wurde eine Karte gezeigt",
+  "shownWords": "{name} wurde gezeigt: {words}",
+  "shownAbout": "{name} wurde gezeigt, dass {other} ist:"
 }

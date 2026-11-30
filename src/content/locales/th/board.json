@@ -124,5 +124,9 @@
   "screensConnected": {
     "other": "เชื่อมต่อ {count} หน้าจอแล้ว"
   },
-  "disconnectScreens": "ตัดการเชื่อมต่อหน้าจอ"
+  "disconnectScreens": "ตัดการเชื่อมต่อหน้าจอ",
+  "cardAnotherPlayer": "ผู้เล่นคนอื่น",
+  "cardMore": "เพิ่มเติม",
+  "pickToShow": "เลือกผู้เล่นที่จะให้ {name} ดู",
+  "showWhoIs": "ให้ {to} รู้ว่า {name} เป็นใคร"
 }

@@ -125,5 +125,9 @@
     "one": "{count} écran connecté",
     "other": "{count} écrans connectés"
   },
-  "disconnectScreens": "Déconnecter les écrans"
+  "disconnectScreens": "Déconnecter les écrans",
+  "cardAnotherPlayer": "Autre joueur",
+  "cardMore": "Plus",
+  "pickToShow": "Choisissez le joueur à montrer à {name}",
+  "showWhoIs": "Montrer à {to} qui est {name}"
 }

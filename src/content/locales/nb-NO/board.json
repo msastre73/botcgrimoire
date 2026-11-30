@@ -125,5 +125,9 @@
     "one": "{count} skjerm tilkoblet",
     "other": "{count} skjermer tilkoblet"
   },
-  "disconnectScreens": "Koble fra skjermer"
+  "disconnectScreens": "Koble fra skjermer",
+  "cardAnotherPlayer": "En annen spiller",
+  "cardMore": "Mer",
+  "pickToShow": "Velg spilleren du vil vise {name}",
+  "showWhoIs": "Vis {to} hvem {name} er"
 }

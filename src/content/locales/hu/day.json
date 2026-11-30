@@ -30,6 +30,7 @@
   "timerSummary": "Vita: {time}",
   "voteReset": "Újra",
   "mark": "Megjelölés",
+  "markAnyway": "Mégis jelöl",
   "votesToExecute": {
     "one": "Kivégzéshez {count} szavazat kell",
     "other": "Kivégzéshez {count} szavazat kell"
