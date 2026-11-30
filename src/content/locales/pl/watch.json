@@ -7,5 +7,8 @@
   "intro": "Na urządzeniu Bajarza dotknij Widok dla graczy, potem Na innym ekranie, i zeskanuj ten kod.",
   "thenScan": "Następnie pokaż temu ekranowi kod, który poda urządzenie Bajarza.",
   "scan": "Zeskanuj kod Bajarza",
-  "scanHint": "Zbliż ekran Bajarza do tej kamery"
+  "scanHint": "Zbliż ekran Bajarza do tej kamery",
+  "connecting": "Łączenie…",
+  "unreachable": "Urządzenia nie mogły się połączyć. Sprawdź, czy są w tej samej sieci wifi i czy nie jest to sieć dla gości.",
+  "refused": "Przeglądarka odrzuciła ten kod: {reason}"
 }

@@ -7,5 +7,8 @@
   "intro": "Tryck på Spelarvy på berättarens enhet, sedan På en annan skärm, och skanna den här koden.",
   "thenScan": "Visa sedan den här skärmen koden som berättarens enhet ger dig.",
   "scan": "Skanna berättarens kod",
-  "scanHint": "Håll berättarens skärm mot den här kameran"
+  "scanHint": "Håll berättarens skärm mot den här kameran",
+  "connecting": "Ansluter…",
+  "unreachable": "Enheterna nådde inte varandra. Kontrollera att de är på samma wifi och att det inte är ett gästnätverk.",
+  "refused": "Webbläsaren avvisade den här koden: {reason}"
 }

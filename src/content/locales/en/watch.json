@@ -7,5 +7,8 @@
   "intro": "On the Storyteller's device, tap Players' view, then On another screen, and scan this code.",
   "thenScan": "Then show this screen the code the Storyteller's device gives you.",
   "scan": "Scan the Storyteller's code",
-  "scanHint": "Hold the Storyteller's screen up to this camera"
+  "scanHint": "Hold the Storyteller's screen up to this camera",
+  "connecting": "Connecting…",
+  "unreachable": "The devices could not reach each other. Check they are on the same wifi, and that it is not a guest network.",
+  "refused": "The browser refused this code: {reason}"
 }

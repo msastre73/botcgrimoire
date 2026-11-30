@@ -16,6 +16,7 @@ import { palette, radius, space, type } from '../../ui/theme'
 import { homePath } from '../../ui/homePath'
 import { useRouter } from 'expo-router'
 import { canConnect, startWatching } from './peer'
+import { readCode } from './pairing'
 import type { PlayersSnapshot } from './players'
 import { readSnapshot } from './players'
 import { PlayersStage } from './PlayersStage'
@@ -23,12 +24,16 @@ import { PlayersStage } from './PlayersStage'
 type Watching = Awaited<ReturnType<typeof startWatching>>
 // Three of the board's resends missed.
 const silent = 15_000
+// Devices on one network reach each other in a second or two; this long means they cannot.
+const connecting = 20_000
 type State =
   | { readonly kind: 'starting' }
   | { readonly kind: 'pairing'; readonly link: Watching }
   | { readonly kind: 'waiting' } // connected, before the first snapshot
   | { readonly kind: 'live'; readonly snapshot: PlayersSnapshot; readonly at: number }
+  | { readonly kind: 'connecting'; readonly link: Watching } // the board's code is read
   | { readonly kind: 'lost' }
+  | { readonly kind: 'unreachable' } // answered, but the devices never reached each other
 
 export const WatchScreen = () => {
   const { t, settings } = useStore()
@@ -40,7 +45,8 @@ export const WatchScreen = () => {
   const [error, setError] = useState<string>()
   useKeepAwake(undefined, { suppressDeactivateWarnings: true })
 
-  // Each attempt is one connection: shown as a code, answered, then live until it drops.
+  // Each attempt is one connection: shown as a code, answered, then live until it drops. One that
+  // never opens, as when a network keeps its devices apart, ends in time rather than waiting on.
   useEffect(() => {
     if (!canConnect) return
     let alive = true
@@ -49,15 +55,17 @@ export const WatchScreen = () => {
       link = started
       if (!alive) { started.close(); return }
       setState({ kind: 'pairing', link: started })
+      let open = false
+      started.closed.then(() => { if (alive) setState(open ? { kind: 'lost' } : { kind: 'unreachable' }) })
       started.channel.then(channel => {
         if (!alive) return
+        open = true
         setState({ kind: 'waiting' })
         // The board sends at least every few seconds, so a long silence is a board that has gone
         // without a word: a tab killed, a device asleep or off the network.
         let heard = Date.now()
         const silence = setInterval(() => { if (Date.now() - heard > silent) started.close() }, 3000)
-        const lost = () => { clearInterval(silence); if (alive) setState({ kind: 'lost' }) }
-        started.closed.then(lost, lost)
+        started.closed.then(() => clearInterval(silence))
         channel.addEventListener('message', event => {
           heard = Date.now()
           let parsed: unknown
@@ -65,9 +73,9 @@ export const WatchScreen = () => {
           const snapshot = readSnapshot(parsed)
           if (snapshot && alive) setState({ kind: 'live', snapshot, at: Date.now() })
         })
-        channel.addEventListener('close', lost)
-      }, () => { if (alive) setState({ kind: 'lost' }) })
-    }, () => { if (alive) setState({ kind: 'lost' }) })
+        channel.addEventListener('close', () => started.close())
+      }, () => started.close())
+    }, () => { if (alive) setState({ kind: 'unreachable' }) })
     return () => { alive = false; link?.close() }
   }, [attempt])
 
@@ -76,7 +84,12 @@ export const WatchScreen = () => {
   const read = (text: string) => {
     if (state.kind !== 'pairing') return
     setError(undefined)
-    state.link.answer(text).catch(() => setError(t('board.pairBadCode')))
+    const link = state.link
+    if (readCode(text)?.kind !== 'answer') { setError(t('board.pairBadCode')); return }
+    link.answer(text).then(() => {
+      setState(now => now.kind === 'pairing' ? { kind: 'connecting', link } : now)
+      setTimeout(() => setState(now => { if (now.kind === 'connecting') link.close(); return now }), connecting)
+    }, (e: unknown) => setError(t('watch.refused', { reason: e instanceof Error ? e.message : String(e) })))
   }
   const modules = state.kind === 'pairing' ? qrModules(state.link.code) : undefined
   const again = () => { setState({ kind: 'starting' }); setScanning(false); setPasted(''); setError(undefined); setAttempt(n => n + 1) }
@@ -87,6 +100,11 @@ export const WatchScreen = () => {
         {!canConnect ? <Text style={styles.text}>{t('watch.unsupported')}</Text>
           : state.kind === 'starting' ? <Text style={styles.text}>{t('common.loading')}</Text>
           : state.kind === 'waiting' ? <Text accessibilityRole="alert" style={styles.text}>{t('watch.waiting')}</Text>
+          : state.kind === 'connecting' ? <Text accessibilityRole="alert" style={styles.text}>{t('watch.connecting')}</Text>
+          : state.kind === 'unreachable' ? <>
+            <Text accessibilityRole="alert" style={styles.text}>{t('watch.unreachable')}</Text>
+            <Button label={t('watch.again')} variant="primary" onPress={again} />
+          </>
           : state.kind === 'lost' ? <>
             <Text accessibilityRole="alert" style={styles.text}>{t('watch.lost')}</Text>
             <Button label={t('watch.again')} variant="primary" onPress={again} />

@@ -7,5 +7,8 @@
   "intro": "A Mesélő eszközén koppints a Játékosnézet, majd a Másik képernyőn gombra, és olvasd be ezt a kódot.",
   "thenScan": "Ezután mutasd meg ennek a képernyőnek a kódot, amelyet a Mesélő eszköze ad.",
   "scan": "A Mesélő kódjának beolvasása",
-  "scanHint": "Tartsd a Mesélő képernyőjét a kamera elé"
+  "scanHint": "Tartsd a Mesélő képernyőjét a kamera elé",
+  "connecting": "Csatlakozás…",
+  "unreachable": "Az eszközök nem érték el egymást. Ellenőrizd, hogy ugyanazon a wifin vannak, és hogy az nem vendéghálózat.",
+  "refused": "A böngésző elutasította ezt a kódot: {reason}"
 }

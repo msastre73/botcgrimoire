@@ -7,5 +7,8 @@
   "intro": "En el dispositivo del Narrador, toca Vista de los jugadores, luego En otra pantalla, y escanea este código.",
   "thenScan": "Después muestra a esta pantalla el código que te dé el dispositivo del Narrador.",
   "scan": "Escanear el código del Narrador",
-  "scanHint": "Acerca la pantalla del Narrador a esta cámara"
+  "scanHint": "Acerca la pantalla del Narrador a esta cámara",
+  "connecting": "Conectando…",
+  "unreachable": "Los dispositivos no lograron comunicarse. Revisa que estén en la misma wifi y que no sea una red de invitados.",
+  "refused": "El navegador rechazó este código: {reason}"
 }

@@ -42,11 +42,15 @@ export const ConnectScreen = ({ visible, t, onClose }: { readonly visible: boole
     void answerWatcher(text).then(link => {
       pending.current = link
       setStep({ kind: 'answer', link })
+      // An answer the other screen never reaches ends in time, as on that screen.
+      const wait = setTimeout(() => link.close(), 25_000)
+      link.closed.then(() => { clearTimeout(wait); setStep(now => now.kind === 'answer' && now.link === link ? { kind: 'failed' } : now) })
       link.channel.then(channel => {
+        clearTimeout(wait)
         pending.current = undefined
         addViewer(channel, link.close)
         onClose()
-      }, () => setStep({ kind: 'failed' }))
+      }, () => link.close())
     }, () => { setError(t('board.pairBadCode')); setScanning(false) })
   }
   const modules = step.kind === 'answer' ? qrModules(step.link.code) : undefined

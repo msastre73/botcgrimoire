@@ -7,5 +7,8 @@
   "intro": "Napauta Tarinankertojan laitteella Pelaajien näkymä, sitten Toisella näytöllä, ja skannaa tämä koodi.",
   "thenScan": "Näytä sitten tälle näytölle koodi, jonka Tarinankertojan laite antaa.",
   "scan": "Skannaa Tarinankertojan koodi",
-  "scanHint": "Pidä Tarinankertojan näyttöä tämän kameran edessä"
+  "scanHint": "Pidä Tarinankertojan näyttöä tämän kameran edessä",
+  "connecting": "Yhdistetään…",
+  "unreachable": "Laitteet eivät saaneet yhteyttä toisiinsa. Tarkista, että ne ovat samassa wifissä eikä se ole vierasverkko.",
+  "refused": "Selain hylkäsi tämän koodin: {reason}"
 }

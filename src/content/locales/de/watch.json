@@ -7,5 +7,8 @@
   "intro": "Tippe auf dem Gerät des Erzählers auf Ansicht für die Spieler, dann auf Auf einem anderen Bildschirm, und scanne diesen Code.",
   "thenScan": "Zeige diesem Bildschirm dann den Code, den das Gerät des Erzählers dir gibt.",
   "scan": "Code des Erzählers scannen",
-  "scanHint": "Halte den Bildschirm des Erzählers vor diese Kamera"
+  "scanHint": "Halte den Bildschirm des Erzählers vor diese Kamera",
+  "connecting": "Verbinde…",
+  "unreachable": "Die Geräte konnten sich nicht erreichen. Prüfe, ob sie im selben WLAN sind und es kein Gastnetz ist.",
+  "refused": "Der Browser hat diesen Code abgelehnt: {reason}"
 }

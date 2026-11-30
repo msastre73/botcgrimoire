@@ -7,5 +7,8 @@
   "intro": "Sur l'appareil du Conteur, touchez Vue des joueurs, puis Sur un autre écran, et scannez ce code.",
   "thenScan": "Montrez ensuite à cet écran le code que l'appareil du Conteur vous donne.",
   "scan": "Scanner le code du Conteur",
-  "scanHint": "Présentez l'écran du Conteur à cette caméra"
+  "scanHint": "Présentez l'écran du Conteur à cette caméra",
+  "connecting": "Connexion…",
+  "unreachable": "Les appareils n'ont pas pu se joindre. Vérifiez qu'ils sont sur le même wifi et que ce n'est pas un réseau invité.",
+  "refused": "Le navigateur a refusé ce code : {reason}"
 }

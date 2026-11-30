@@ -7,5 +7,8 @@
   "intro": "Al dispositiu del Narrador, toca Vista dels jugadors, després En una altra pantalla, i escaneja aquest codi.",
   "thenScan": "Després mostra a aquesta pantalla el codi que et doni el dispositiu del Narrador.",
   "scan": "Escaneja el codi del Narrador",
-  "scanHint": "Apropa la pantalla del Narrador a aquesta càmera"
+  "scanHint": "Apropa la pantalla del Narrador a aquesta càmera",
+  "connecting": "Connectant…",
+  "unreachable": "Els dispositius no s'han pogut comunicar. Comprova que són a la mateixa wifi i que no és una xarxa de convidats.",
+  "refused": "El navegador ha rebutjat aquest codi: {reason}"
 }
