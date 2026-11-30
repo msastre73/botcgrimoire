@@ -64,5 +64,12 @@
   "feedbackInstalled": "installerad app",
   "version": "Version {version}",
   "settingsHint": "Språk, grimoarstil, feedback och om appen",
-  "historyHint": "Tidigare spel, repriser och importer"
+  "historyHint": "Tidigare spel, repriser och importer",
+  "styleDay": "På dagen",
+  "styleNight": "På natten",
+  "styleImage": "Din bild",
+  "styleUpload": "Ladda upp en bild",
+  "styleRemove": "Ta bort bilden",
+  "styleHint": "En egen bild blir bäst liggande, på 2560 × 1600 pixlar eller mer. Den fyller brädet och beskärs för att passa.",
+  "styleFailed": "Filen kunde inte läsas som en bild."
 }

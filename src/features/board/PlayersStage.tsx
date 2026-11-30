@@ -13,7 +13,8 @@ import { formatElapsed } from '../../ui/elapsed'
 import { Icon } from '../../ui/icons'
 import { PageEnter } from '../../ui/Screen'
 import { boardBlock, palette, radius, seatMetrics, space, tabular, type, voteDock } from '../../ui/theme'
-import { Velvet } from '../../ui/Velvet'
+import type { BoardLook } from '../../ui/Velvet'
+import { PhaseVelvet } from '../../ui/Velvet'
 import { useLayoutViewport } from '../../ui/Viewport'
 import { boardGeometry, centrePanelWidth } from './boardGeometry'
 import { Clock } from './Clock'
@@ -35,13 +36,15 @@ export const PlayersStage = (props: {
   readonly at: number // when the snapshot was taken or arrived, which the countdown runs from
   readonly t: Translate
   readonly corner?: ReactNode // a status in the top left: the other device's connection
+  readonly looks?: { readonly day: BoardLook; readonly night: BoardLook } | undefined // this device's own cloth, where it has the settings
 }) => (
   <BoardInteractionProvider>
     <Stage {...props} />
   </BoardInteractionProvider>
 )
 
-const Stage = ({ snapshot, at, t, corner }: { readonly snapshot: PlayersSnapshot; readonly at: number; readonly t: Translate; readonly corner?: ReactNode }) => {
+const Stage = ({ snapshot, at, t, corner, looks }: { readonly snapshot: PlayersSnapshot; readonly at: number; readonly t: Translate; readonly corner?: ReactNode
+  readonly looks?: { readonly day: BoardLook; readonly night: BoardLook } | undefined }) => {
   const insets = useSafeAreaInsets()
   const window = useLayoutViewport()
   const [clockHeight, setClockHeight] = useState(68)
@@ -70,7 +73,9 @@ const Stage = ({ snapshot, at, t, corner }: { readonly snapshot: PlayersSnapshot
   return (
     <PageEnter>
       <View style={[styles.root, { backgroundColor: palette.felt }]}>
-        <Velvet colour={snapshot.colour} ornaments={noOrnaments} />
+        {/* A window on the Storyteller's device draws their own images; another device has the colours. */}
+        <PhaseVelvet day={looks?.day ?? { colour: snapshot.colour }} night={looks?.night ?? { colour: snapshot.nightColour ?? snapshot.colour }}
+          isNight={clock.phase === 'night'} ornaments={noOrnaments} />
         <View style={[styles.root, { paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right, paddingBottom: insets.bottom }]}>
           <View style={{ width: geometry.columnWidth, height }}>
             <View style={{ height: top }} />

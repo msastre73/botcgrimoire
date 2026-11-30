@@ -10,7 +10,14 @@ export interface HistoryOrder {
 
 export interface Settings {
   readonly locale: Locale
-  readonly boardColour: BoardColour
+  readonly boardColour: BoardColour // the board by day, and every other page
+  readonly nightColour: BoardColour // the board by night
+  // The Storyteller's own images for the board by day and by night, kept as data URLs so they
+  // work offline, and whether each phase uses its image or its colour.
+  readonly dayImage?: string | undefined
+  readonly nightImage?: string | undefined
+  readonly imageByDay: boolean
+  readonly imageByNight: boolean
   readonly historyOrder: HistoryOrder
 }
 
@@ -34,13 +41,23 @@ const browserLocale = (): Locale => matchLocale(typeof navigator !== 'undefined'
 
 // The export and the first browser render must match: English, or the language of a page that
 // has one. The device's locale is applied after mount.
-export const defaultSettings = (page?: Locale): Settings => ({ locale: page ?? 'en', boardColour: 'burgundy', historyOrder: defaultHistoryOrder })
+export const defaultSettings = (page?: Locale): Settings => ({ locale: page ?? 'en', boardColour: 'burgundy', nightColour: 'midnight',
+  imageByDay: false, imageByNight: false, historyOrder: defaultHistoryOrder })
+
+// An uploaded image is a data URL of a raster image, or nothing.
+const imageOf = (value: unknown): string | undefined =>
+  typeof value === 'string' && /^data:image\/(webp|jpeg|png);base64,/.test(value) ? value : undefined
 
 export const withDefaults = (partial: Partial<Settings> | undefined, page?: Locale): Settings => ({
   // A translated entry page seeds a first visit; the root follows the browser. Saved choices win.
   locale: locales.find((l) => l === partial?.locale) ?? (page === 'en' ? undefined : page) ?? browserLocale(),
   // Older settings have no colour; unknown values must never become missing image sources.
   boardColour: boardColours.find((colour) => colour === partial?.boardColour) ?? 'burgundy',
+  nightColour: boardColours.find((colour) => colour === partial?.nightColour) ?? 'midnight',
+  ...(imageOf(partial?.dayImage) ? { dayImage: imageOf(partial?.dayImage)! } : {}),
+  ...(imageOf(partial?.nightImage) ? { nightImage: imageOf(partial?.nightImage)! } : {}),
+  imageByDay: partial?.imageByDay === true && !!imageOf(partial.dayImage),
+  imageByNight: partial?.imageByNight === true && !!imageOf(partial.nightImage),
   historyOrder: {
     days: partial?.historyOrder?.days === 'earliest' ? 'earliest' : 'latest',
     facts: partial?.historyOrder?.facts === 'latest' ? 'latest' : 'earliest',

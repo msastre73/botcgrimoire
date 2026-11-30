@@ -64,5 +64,12 @@
   "feedbackInstalled": "installed app",
   "version": "Version {version}",
   "settingsHint": "Language, grimoire style, feedback and about",
-  "historyHint": "Past games, replays and imports"
+  "historyHint": "Past games, replays and imports",
+  "styleDay": "By day",
+  "styleNight": "By night",
+  "styleImage": "Your image",
+  "styleUpload": "Upload an image",
+  "styleRemove": "Remove image",
+  "styleHint": "Your own image works best landscape, at 2560 × 1600 pixels or larger. It fills the board, cropped to fit.",
+  "styleFailed": "That file could not be read as an image."
 }

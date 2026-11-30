@@ -110,7 +110,8 @@ export const latestVote = (g: Grimoire, log: readonly Event[]): PublicVote | und
 // Everything the players' view draws, worked out where the game is and nothing more, so the same
 // screen can be drawn in a window beside the board or on another device that only receives this.
 export interface PlayersSnapshot {
-  readonly colour: BoardColour
+  readonly colour: BoardColour // the board's velvet by day
+  readonly nightColour?: BoardColour // and by night, where it differs
   readonly seats: readonly SeatView[]
   readonly clock: Clock
   readonly alive: number // at the count the table knows: by night, as at dusk
@@ -130,9 +131,10 @@ export interface PlayersSnapshot {
   readonly timer?: { readonly remainingMs: number; readonly running: boolean }
 }
 
-export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, colour, revealed, reminders = [], dayTimer, now }: {
+export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, colour, nightColour, revealed, reminders = [], dayTimer, now }: {
   readonly locale: Locale
   readonly colour: BoardColour
+  readonly nightColour?: BoardColour | undefined
   readonly revealed?: readonly SeatId[] | undefined
   readonly reminders?: readonly EventId[] | undefined
   readonly dayTimer?: DayTimer | undefined
@@ -147,6 +149,7 @@ export const playersSnapshot = (g: Grimoire, log: readonly Event[], { locale, co
   const remainingMs = g.clock.phase === 'day' && dayTimer ? remainingDayTime(dayTimer, now) : undefined
   return {
     colour,
+    ...(nightColour && nightColour !== colour ? { nightColour } : {}),
     seats,
     clock: g.clock,
     alive: g.clock.phase === 'over' ? g.seats.filter(seat => seat.alive).length : seats.filter(seat => !seat.dead).length,
@@ -199,6 +202,7 @@ export const readSnapshot = (value: unknown): PlayersSnapshot | undefined => {
   const timer = isRecord(value.timer) ? value.timer : undefined
   return {
     colour: boardColours.find(each => each === value.colour) ?? 'burgundy',
+    ...(boardColours.find(each => each === value.nightColour) ? { nightColour: boardColours.find(each => each === value.nightColour)! } : {}),
     seats,
     clock: { phase, night: count(clock.night) },
     alive: count(value.alive),

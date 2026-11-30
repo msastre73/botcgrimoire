@@ -20,7 +20,21 @@ export interface SettingsView {
   readonly setLocale: (locale: Locale) => void
   readonly colourOptions: readonly { readonly key: BoardColour; readonly name: string; readonly selected: boolean }[]
   readonly setBoardColour: (boardColour: BoardColour) => void
+  readonly looks: Readonly<Record<Phase, PhaseLook>>
   readonly back: () => void
+}
+
+export type Phase = 'day' | 'night'
+
+// One phase's choice of cloth: a velvet colour, or the image the Storyteller uploaded for it.
+export interface PhaseLook {
+  readonly colours: readonly { readonly key: BoardColour; readonly name: string; readonly selected: boolean }[]
+  readonly image?: string | undefined // uploaded, whether chosen or not
+  readonly imageChosen: boolean
+  readonly chooseColour: (colour: BoardColour) => void
+  readonly chooseImage: () => void
+  readonly upload: (image: string) => void
+  readonly remove: () => void
 }
 
 export const useSettings = (): SettingsView => {
@@ -46,6 +60,26 @@ export const useSettings = (): SettingsView => {
     setLocale,
     colourOptions: boardColours.map((key) => ({ key, name: t(`common.velvet_${key}`), selected: settings.boardColour === key })),
     setBoardColour,
+    looks: {
+      day: {
+        colours: boardColours.map((key) => ({ key, name: t(`common.velvet_${key}`), selected: !settings.imageByDay && settings.boardColour === key })),
+        image: settings.dayImage,
+        imageChosen: settings.imageByDay,
+        chooseColour: (boardColour) => store.setSettings({ boardColour, imageByDay: false }),
+        chooseImage: () => store.setSettings({ imageByDay: true }),
+        upload: (dayImage) => store.setSettings({ dayImage, imageByDay: true }),
+        remove: () => store.setSettings({ dayImage: undefined, imageByDay: false }),
+      },
+      night: {
+        colours: boardColours.map((key) => ({ key, name: t(`common.velvet_${key}`), selected: !settings.imageByNight && settings.nightColour === key })),
+        image: settings.nightImage,
+        imageChosen: settings.imageByNight,
+        chooseColour: (nightColour) => store.setSettings({ nightColour, imageByNight: false }),
+        chooseImage: () => store.setSettings({ imageByNight: true }),
+        upload: (nightImage) => store.setSettings({ nightImage, imageByNight: true }),
+        remove: () => store.setSettings({ nightImage: undefined, imageByNight: false }),
+      },
+    },
     back,
   }
 }

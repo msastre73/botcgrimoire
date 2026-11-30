@@ -60,5 +60,12 @@
   "feedbackInstalled": "설치된 앱",
   "version": "버전 {version}",
   "settingsHint": "언어, 마도서 스타일, 피드백, 정보",
-  "historyHint": "지난 게임, 다시 보기, 가져오기"
+  "historyHint": "지난 게임, 다시 보기, 가져오기",
+  "styleDay": "낮",
+  "styleNight": "밤",
+  "styleImage": "내 이미지",
+  "styleUpload": "이미지 업로드",
+  "styleRemove": "이미지 삭제",
+  "styleHint": "내 이미지는 가로 방향, 2560 × 1600 픽셀 이상이 가장 좋습니다. 보드를 채우도록 잘립니다.",
+  "styleFailed": "이 파일을 이미지로 읽을 수 없습니다."
 }

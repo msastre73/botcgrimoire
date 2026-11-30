@@ -95,6 +95,8 @@ you look back, and every screen reads that one board from the React context in `
 - `undo` takes off the last batch and `redo` puts it back. Undo never removes the batch that set
   up the table, a table of one seat included. No control calls `redo`
   ([App](app.md#saved-games-and-replay) says why); the operation and its tests stay.
+- `rewrite` corrects the log in place, for History ([History corrections](#history-corrections)).
+  It clears the redo stack, since what was undone may name edits that moved.
 - `lookAt` and `returnToPresent` move the cursor and append nothing. Looking back pauses the
   discussion timer, and while you look back nothing can be appended, undone or redone.
 
@@ -102,6 +104,17 @@ The discussion timer is not an action. Every day has one with nothing to add: un
 started or adjusted it is not saved, and reads 30 seconds for each living player. It is set by
 the half minute, and by 15 seconds while under a minute is left, for a last call, from 15 seconds
 to an hour. A phase change removes a saved one, and undoing that change does not bring it back. [App](app.md#saved-games-and-replay) owns where the controls are.
+
+## History corrections
+
+A History correction changes the game, so it rewrites the log rather than appending to it:
+`rewrite.ts` removes, replaces or inserts edits where they happened and the board is reduced again.
+An id is a place in the log, so every id and every reference to one, hands to their nomination,
+notes and removals to their reminder, revokes to their grant, batches to their first edit, is
+renumbered. Removing an edit removes every edit that names it, and those that name them in turn.
+A rewrite that would not reduce is refused and the log stays as it was. Times are kept, and an
+inserted edit takes the time of the one it follows. A vote's mark is not a rewrite: History
+appends `markNomination`, and `markForExecution` when it marks today's block too.
 
 ## Recorded time
 
@@ -116,7 +129,10 @@ the app was closed. Play time counts from creation, setup included, to the endin
 
 ## Custom scripts and settings
 
-Settings hold the language and the board colour, apart from any game. The first render uses
+Settings hold the language, the board's day and night styles and History's order, apart from any
+game. A style is a velvet or an image the Storyteller uploaded, kept as a data URL of at most
+2560 pixels a side so it works offline; a value that does not read as one falls back to the
+default, so a broken setting never blanks the board. The first render uses
 English, or the language of a language's own Home ([App](app.md#search-and-sharing)), so it matches
 the static export. After that the store applies the language [App](app.md#language) picks and
 saves it; a route change never rewrites it.

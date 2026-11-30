@@ -17,7 +17,10 @@ the feel.
 Show character icons rather than written lists of names. Keep the names for screen readers and
 hover, and write them out only where text is needed to tell characters apart.
 
-Every page sits on the selected velvet. The brass border and gold corners belong to the game board
+Every page sits on the day's style. The board wears the day's style by day and the night's by
+night, a velvet or the Storyteller's own image cropped to fill, and the night's fades in over the
+day's as night falls and out again at dawn, so the change of phase reads across the room. The
+players' view follows the same styles. The brass border and gold corners belong to the game board
 only. Things you read sit on the bundled vellum at one fixed scale, so its grain matches across
 screens, with ink washes rather than opaque fills inside it.
 

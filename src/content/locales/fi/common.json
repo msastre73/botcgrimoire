@@ -64,5 +64,12 @@
   "feedbackInstalled": "asennettu sovellus",
   "version": "Versio {version}",
   "settingsHint": "Kieli, Loitsukirjan tyyli, palaute ja tietoja",
-  "historyHint": "Menneet pelit, toistot ja tuonnit"
+  "historyHint": "Menneet pelit, toistot ja tuonnit",
+  "styleDay": "Päivällä",
+  "styleNight": "Yöllä",
+  "styleImage": "Oma kuva",
+  "styleUpload": "Lataa kuva",
+  "styleRemove": "Poista kuva",
+  "styleHint": "Oma kuva toimii parhaiten vaakasuuntaisena, vähintään 2560 × 1600 pikseliä. Se täyttää pelilaudan rajattuna.",
+  "styleFailed": "Tiedostoa ei voitu lukea kuvana."
 }

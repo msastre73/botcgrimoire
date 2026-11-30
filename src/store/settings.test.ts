@@ -77,3 +77,17 @@ describe('the history order', () => {
     expect(withDefaults({ historyOrder: { days: 'sideways', facts: 7 } } as never).historyOrder).toEqual({ days: 'latest', facts: 'earliest' })
   })
 })
+
+describe('the board by day and by night', () => {
+  const image = 'data:image/webp;base64,AAAA'
+  it('starts burgundy by day and midnight by night, with no image', () => {
+    expect(withDefaults(undefined)).toMatchObject({ boardColour: 'burgundy', nightColour: 'midnight', imageByDay: false, imageByNight: false })
+    expect(withDefaults(undefined).dayImage).toBeUndefined()
+  })
+  it('keeps an uploaded image and the choice of it, and drops anything that is no image', () => {
+    expect(withDefaults({ nightImage: image, imageByNight: true })).toMatchObject({ nightImage: image, imageByNight: true })
+    expect(withDefaults({ dayImage: 'https://example.com/cloth.png', imageByDay: true })).toMatchObject({ imageByDay: false })
+    expect(withDefaults({ dayImage: 'https://example.com/cloth.png' }).dayImage).toBeUndefined()
+    expect(withDefaults({ imageByDay: true }).imageByDay).toBe(false)
+  })
+})

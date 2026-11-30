@@ -64,5 +64,12 @@
   "feedbackInstalled": "installierte App",
   "version": "Version {version}",
   "settingsHint": "Sprache, Grimoire-Stil, Feedback und Info",
-  "historyHint": "Frühere Spiele, Replays und Importe"
+  "historyHint": "Frühere Spiele, Replays und Importe",
+  "styleDay": "Am Tag",
+  "styleNight": "In der Nacht",
+  "styleImage": "Dein Bild",
+  "styleUpload": "Bild hochladen",
+  "styleRemove": "Bild entfernen",
+  "styleHint": "Ein eigenes Bild wirkt am besten im Querformat, mit 2560 × 1600 Pixeln oder mehr. Es füllt das Brett und wird passend zugeschnitten.",
+  "styleFailed": "Diese Datei konnte nicht als Bild gelesen werden."
 }

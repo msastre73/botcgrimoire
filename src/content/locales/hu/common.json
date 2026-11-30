@@ -64,5 +64,12 @@
   "feedbackInstalled": "telepített app",
   "version": "Verzió: {version}",
   "settingsHint": "Nyelv, grimoár stílusa, visszajelzés és névjegy",
-  "historyHint": "Korábbi játékok, visszajátszás és importálás"
+  "historyHint": "Korábbi játékok, visszajátszás és importálás",
+  "styleDay": "Nappal",
+  "styleNight": "Éjjel",
+  "styleImage": "Saját kép",
+  "styleUpload": "Kép feltöltése",
+  "styleRemove": "Kép eltávolítása",
+  "styleHint": "A saját kép fekvő formátumban, legalább 2560 × 1600 képpontos méretben mutat a legjobban. Kitölti a táblát, a szélei levágva.",
+  "styleFailed": "Ezt a fájlt nem sikerült képként beolvasni."
 }

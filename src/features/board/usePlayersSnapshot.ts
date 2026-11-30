@@ -15,8 +15,8 @@ export interface TakenSnapshot {
 }
 
 // The moment it is taken is part of the snapshot: the countdown runs from it.
-export const snapshotOf = (board: Grimoire, session: Session, locale: Locale, colour: BoardColour, now = Date.now()): TakenSnapshot => ({
-  snapshot: playersSnapshot(board, session.game.log, { locale, colour, revealed: session.game.revealed,
+export const snapshotOf = (board: Grimoire, session: Session, locale: Locale, colour: BoardColour, nightColour?: BoardColour, now = Date.now()): TakenSnapshot => ({
+  snapshot: playersSnapshot(board, session.game.log, { locale, colour, nightColour, revealed: session.game.revealed,
     reminders: session.game.revealedReminders, dayTimer: session.game.dayTimer, now }),
   at: now,
 })
@@ -25,7 +25,7 @@ export const snapshotOf = (board: Grimoire, session: Session, locale: Locale, co
 export const usePlayersSnapshot = (id: string | undefined): TakenSnapshot | undefined => {
   const { session, board, settings } = useStore()
   const open = id !== undefined && session?.game.id === id && session.lookingAt === undefined
-  const { locale, boardColour } = settings
-  return useMemo(() => open && board && session ? snapshotOf(board, session, locale, boardColour) : undefined,
-    [open, board, session, locale, boardColour])
+  const { locale, boardColour, nightColour } = settings
+  return useMemo(() => open && board && session ? snapshotOf(board, session, locale, boardColour, nightColour) : undefined,
+    [open, board, session, locale, boardColour, nightColour])
 }

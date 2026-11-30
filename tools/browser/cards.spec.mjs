@@ -58,12 +58,19 @@ test('Another player asks for a seat, shows who that player is, and History reco
   await page.getByRole('button', { name: 'Setup', exact: true }).click()
   await page.getByRole('button', { name: 'Start the first night', exact: true }).click()
   // A pick adds what each tap does to the seats' names, so the Imp's seat is held by its place.
-  const labels = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => at.querySelector('[role="button"]').getAttribute('aria-label')))
-  const impAt = labels.findIndex(label => label.endsWith(', Imp'))
+  // On a phone the night's panel can cover a seat, so the player shown the card sits in the clear.
+  const seats = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => {
+    const token = at.querySelector('[role="button"]')
+    const box = token.getBoundingClientRect()
+    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+    return { label: token.getAttribute('aria-label'), clear: !!hit && token.contains(hit) }
+  }))
+  const impAt = seats.findIndex(s => s.label.endsWith(', Imp'))
+  const toAt = seats.findIndex((s, i) => i !== impAt && s.clear)
   const imp = page.locator('[data-seat-context-target]').nth(impAt).getByRole('button').first()
-  const [about] = labels[impAt].split(', ')
-  const seat = page.locator('[data-seat-context-target]').nth(impAt === 0 ? 1 : 0).getByRole('button').first()
-  const [to] = labels[impAt === 0 ? 1 : 0].split(', ')
+  const [about] = seats[impAt].label.split(', ')
+  const seat = page.locator('[data-seat-context-target]').nth(toAt).getByRole('button').first()
+  const [to] = seats[toAt].label.split(', ')
   await seatCard(page, seat, 'Another player')
   await expect(page.getByRole('status').filter({ hasText: `Select the player to show to ${to}` })).toBeVisible()
   await imp.click()

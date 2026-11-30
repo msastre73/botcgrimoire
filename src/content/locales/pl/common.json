@@ -72,5 +72,12 @@
   "feedbackInstalled": "zainstalowana aplikacja",
   "version": "Wersja {version}",
   "settingsHint": "Język, styl Grymuaru, opinie i informacje",
-  "historyHint": "Rozegrane gry, powtórki i importy"
+  "historyHint": "Rozegrane gry, powtórki i importy",
+  "styleDay": "W dzień",
+  "styleNight": "W nocy",
+  "styleImage": "Twój obraz",
+  "styleUpload": "Prześlij obraz",
+  "styleRemove": "Usuń obraz",
+  "styleHint": "Własny obraz najlepiej wygląda poziomo, w rozmiarze 2560 × 1600 pikseli lub większym. Wypełnia planszę, przycięty do niej.",
+  "styleFailed": "Nie udało się odczytać tego pliku jako obrazu."
 }

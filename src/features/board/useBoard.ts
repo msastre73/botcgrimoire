@@ -5,6 +5,8 @@ import { useIsFocused, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { BoardColour, Translate } from '../../content'
+import type { Settings } from '../../store/settings'
+import type { BoardLook } from '../../ui/Velvet'
 import type { EventId, Grimoire, SeatId } from '../../engine'
 import type { GameId } from '../../store'
 import { canUndo, useStore } from '../../store'
@@ -21,6 +23,7 @@ import { replayStart } from '../../store/replay'
 
 export interface BoardBinding {
   readonly boardColour: BoardColour
+  readonly looks: { readonly day: BoardLook; readonly night: BoardLook } // the board's cloth by day and by night
   readonly t: Translate
   readonly missing: boolean // the store has no game under this id
   readonly board?: Grimoire // undefined while the game opens
@@ -131,6 +134,7 @@ export const useBoard = (raw: string, replay = false): BoardBinding => {
 
   return {
     boardColour: store.settings.boardColour,
+    looks: looksOf(store.settings),
     t,
     missing,
     ...(board ? { board } : {}),
@@ -156,4 +160,10 @@ export const useBoard = (raw: string, replay = false): BoardBinding => {
 }
 
 const noSeats: readonly SeatId[] = []
+
+// Each phase's cloth: its image where the Storyteller chose one, its velvet colour otherwise.
+export const looksOf = (s: Settings): { readonly day: BoardLook; readonly night: BoardLook } => ({
+  day: { colour: s.boardColour, ...(s.imageByDay && s.dayImage ? { image: s.dayImage } : {}) },
+  night: { colour: s.nightColour, ...(s.imageByNight && s.nightImage ? { image: s.nightImage } : {}) },
+})
 const noReminders: readonly EventId[] = []

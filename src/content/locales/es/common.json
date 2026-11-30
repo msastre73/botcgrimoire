@@ -64,5 +64,12 @@
   "feedbackInstalled": "app instalada",
   "version": "Versión {version}",
   "settingsHint": "Idioma, estilo del Grimorio, comentarios y acerca de",
-  "historyHint": "Partidas pasadas, repeticiones e importaciones"
+  "historyHint": "Partidas pasadas, repeticiones e importaciones",
+  "styleDay": "De día",
+  "styleNight": "De noche",
+  "styleImage": "Tu imagen",
+  "styleUpload": "Subir una imagen",
+  "styleRemove": "Quitar imagen",
+  "styleHint": "Tu propia imagen se ve mejor apaisada, de 2560 × 1600 píxeles o más. Llena el tablero, recortada para que entre.",
+  "styleFailed": "Ese archivo no se pudo leer como imagen."
 }

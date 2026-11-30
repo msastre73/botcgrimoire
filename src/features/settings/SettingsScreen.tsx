@@ -1,9 +1,9 @@
 import { useLocalSearchParams } from 'expo-router'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 
 import type { BoardColour, Locale, Translate } from '../../content'
-import { focusStyle, isFocused } from '../../ui/Button'
+import { Button, focusStyle, isFocused } from '../../ui/Button'
 import { useFocusVisible } from '../../ui/focus'
 import { Icon } from '../../ui/icons'
 import { PaperTexture } from '../../ui/PaperTexture'
@@ -16,7 +16,7 @@ import { velvetArt } from '../../ui/Velvet'
 import { AboutSection } from './AboutSection'
 import { useBuildVersion } from './feedback'
 import { FeedbackSection } from './FeedbackSection'
-import type { SettingsView } from './useSettings'
+import type { PhaseLook, SettingsView } from './useSettings'
 import { useSettings } from './useSettings'
 
 export const SettingsScreen = () => {
@@ -40,7 +40,11 @@ export const SettingsScreen = () => {
         </Section>
 
         <Section label={t('common.grimoireStyle')}>
-          <Swatches label={t('common.grimoireStyle')} options={s.colourOptions} onChange={s.setBoardColour} />
+          <View style={styles.looks}>
+            <Look t={t} label={t('common.styleDay')} look={s.looks.day} />
+            <Look t={t} label={t('common.styleNight')} look={s.looks.night} />
+            <Text style={[type.text.small, { color: palette.inkMuted }]}>{t('common.styleHint')}</Text>
+          </View>
         </Section>
 
         <View id="settings-feedback" style={styles.feedback}>
@@ -97,11 +101,36 @@ const Languages = ({ t, options, onChange }: {
   )
 }
 
+// One phase's cloth: the velvets and the Storyteller's own image as one set of swatches, then a
+// way to upload or remove that image.
+const Look = ({ t, label, look }: { readonly t: Translate; readonly label: string; readonly look: PhaseLook }) => {
+  const input = useRef<HTMLInputElement>(null)
+  const [failed, setFailed] = useState(false)
+  return <View style={styles.look}>
+    <Text style={[type.text.strong, { color: palette.ink }]}>{label}</Text>
+    <Swatches label={label} options={look.colours} onChange={look.chooseColour}
+      {...(look.image ? { image: { source: look.image, name: t('common.styleImage'), selected: look.imageChosen, onChoose: look.chooseImage } } : {})} />
+    <View style={styles.lookActions}>
+      <Button label={t('common.styleUpload')} icon="share" surface="paper" onPress={() => input.current?.click()} />
+      {look.image ? <Button label={t('common.styleRemove')} icon="trash" variant="text" surface="paper" onPress={look.remove} /> : null}
+    </View>
+    {failed ? <Text accessibilityRole="alert" style={[type.text.small, { color: palette.danger }]}>{t('common.styleFailed')}</Text> : null}
+    <input ref={input} type="file" accept="image/*" aria-label={t('common.styleUpload')} style={{ display: 'none' }} onChange={event => {
+      const file = event.target.files?.[0]
+      event.target.value = ''
+      if (!file) return
+      setFailed(false)
+      void fitImage(file).then(look.upload, () => setFailed(true))
+    }} />
+  </View>
+}
+
 // Native radios, as in Segment, give the swatches one tab stop and arrow-key selection.
-const Swatches = ({ label, options, onChange }: {
+const Swatches = ({ label, options, onChange, image }: {
   readonly label: string
   readonly options: SettingsView['colourOptions']
   readonly onChange: (colour: BoardColour) => void
+  readonly image?: { readonly source: string; readonly name: string; readonly selected: boolean; readonly onChoose: () => void }
 }) => {
   const name = useId()
   return (
@@ -117,9 +146,32 @@ const Swatches = ({ label, options, onChange }: {
             <span className="settings-swatch-name">{o.name}</span>
           </label>
         ))}
+        {image ? <label className="settings-swatch">
+          <input type="radio" name={name} value="image" checked={image.selected} aria-label={image.name} onChange={image.onChoose} />
+          <span className="settings-fabric">
+            <img src={image.source} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+            <span className="settings-check" aria-hidden="true"><Icon name="check" color={palette.onAccent} size={18} /></span>
+          </span>
+          <span className="settings-swatch-name">{image.name}</span>
+        </label> : null}
       </div>
     </div>
   )
+}
+
+// An uploaded image is kept on the device, at most this wide or tall, so it stays light and
+// works offline. A landscape board of this size is sharp on a tablet and a TV.
+const largest = 2560
+const fitImage = async (file: File): Promise<string> => {
+  const bitmap = await createImageBitmap(file)
+  const scale = Math.min(1, largest / Math.max(bitmap.width, bitmap.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bitmap.width * scale)
+  canvas.height = Math.round(bitmap.height * scale)
+  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  bitmap.close()
+  const webp = canvas.toDataURL('image/webp', 0.82)
+  return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.85)
 }
 
 // The swatches go to one row once there is room for four without cramping the names. A container
@@ -168,6 +220,9 @@ const styles = StyleSheet.create({
     backgroundColor: palette.parchment,
     borderColor: palette.parchmentShade,
   },
+  looks: { gap: space.lg },
+  look: { gap: space.sm },
+  lookActions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   // Opened from Home, the group stops a little below the top instead of under its edge.
   feedback: { scrollMarginTop: space.lg } as object,
   // A close crop shows the weave instead of shrinking the whole board into a flat colour.

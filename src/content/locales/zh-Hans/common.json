@@ -60,5 +60,12 @@
   "feedbackInstalled": "已安装的应用",
   "version": "版本 {version}",
   "settingsHint": "语言、魔典样式、反馈和关于",
-  "historyHint": "过往游戏、回放和导入"
+  "historyHint": "过往游戏、回放和导入",
+  "styleDay": "白天",
+  "styleNight": "夜晚",
+  "styleImage": "你的图片",
+  "styleUpload": "上传图片",
+  "styleRemove": "移除图片",
+  "styleHint": "自定义图片最好是横向、2560 × 1600 像素或更大。它会铺满魔典，并按需裁剪。",
+  "styleFailed": "无法将该文件读取为图片。"
 }

@@ -26,7 +26,7 @@ import { usePhone } from '../../ui/breakpoint'
 import { hairline, palette, radius, seatMetrics, shadows, space, tokenSize, touch, type } from '../../ui/theme'
 import type { Size } from '../../ui/theme'
 import { Token } from '../../ui/Token'
-import { Velvet } from '../../ui/Velvet'
+import { PhaseVelvet } from '../../ui/Velvet'
 import { useLayoutViewport } from '../../ui/Viewport'
 import { looseChoices } from './board'
 import { BluffPicker, BoardBluffs } from './BoardBluffs'
@@ -488,7 +488,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   return (
     <PageEnter>
       <View style={[styles.root, { backgroundColor: p.felt }]} accessibilityLabel={scriptName(board.script)}>
-        <Velvet colour={b.boardColour} ornaments={live ? noOrnaments : replayOrnaments} />
+        <PhaseVelvet day={b.looks.day} night={b.looks.night} isNight={board.clock.phase === 'night'} ornaments={live ? noOrnaments : replayOrnaments} />
         <View ref={tableView} style={[styles.root, styles.row]}>
           {table}
         </View>

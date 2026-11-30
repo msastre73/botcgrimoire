@@ -35,7 +35,7 @@ features.
 | `/game/[id]` | `board`, `setup`, `day` | The board; `?draw=` and `?discovery=` hold a player's turn, `?replay=1` the replay, where the older `/game/[id]/history` address redirects, and `?players=1` the players' view |
 | `/history`, `/history/[id]` | `history` | Saved games, optionally one opened |
 | `/scripts` | `scripts` | Read, compose, import, share and print scripts; homebrew characters; `?import=1` opens the import window, a `#script=` link opens its script |
-| `/settings` | `settings` | Language, grimoire colour, feedback and About |
+| `/settings` | `settings` | Language, the grimoire's day and night styles, feedback and About |
 | `/watch` | `board` | The players' view on another device, paired with a board over the local network |
 
 ## The Storyteller's path
@@ -166,10 +166,11 @@ selected you brings up the token keys, since it is about a character. Nothing is
 card to the next. The prompt to write shows only on the empty card at rest and while the letters
 are up, so a card of tokens alone never shows it to the player.
 
-You are and This player is start from a seat's menu, under Show a card, and from nowhere else: each
-is about one player, and the seat is that player. So showing a card never puts the ring in a pick.
-They open the same card with their words and their token written, and what makes each safe there,
-the side You are tells and the name under This player is.
+A seat's menu, under Show a card, offers You are, Another player and More, each a card for that
+seat's player. Another player puts the ring in a pick, with the prompt to choose whom to show
+them, and the seat tapped opens This player is with that seat's name and token. More opens the
+blank card. Each opens the same card with its words and token written, and what makes each safe
+there, the side You are tells and the name under This player is.
 
 Only You are tells a side, as the official app sends one with a thumb. It starts from the
 character its player believes and shows the side they believe, read from the board, so a side
@@ -182,8 +183,10 @@ real token must never go out on a hasty tap.
 The Storyteller can change any card's words and characters, since a poisoned player may be shown
 something false. The keys are the whole script, since a Lunatic may be shown any good characters.
 Changing the not-in-play card changes only what this card shows, never the saved bluffs. A card's
-tokens leave out the night and reminder marks, as the setup reveal does. Showing a card records
-nothing.
+tokens leave out the night and reminder marks, as the setup reveal does. A card opened from a seat
+is recorded when it closes, as it last read, with the player it went to and, for Another player,
+the player it was about, so History tells what each player was shown. A card opened from More
+went to nobody in particular and records nothing, nor does a card closed empty.
 
 The character and night references open from the board's edge. Whether they are open is a
 display choice, never a game event ([UI](ui.md#the-board)). The character reference opens on the
@@ -302,7 +305,15 @@ so the list stays the answer to who was poisoned that night. A reminder
 placed before the first night is told with its player, as part of the deal. A game
 resumes or replays in one tap from the list and opens on a page of its own, the place to read or
 delete it, and game files import as JSON. During a game, History at the board's edge
-opens the same days and nights in a window over the board, the latest phase first, so who voted
+opens the same days and nights in a window over the board, the latest phase first unless the
+Storyteller has chosen another of the four orders, days either way and lines either way within one,
+which the device keeps. That window is also where the running game is corrected: every line can
+be told differently or deleted, and the game changes with it, since a correction rewrites the edit
+where it happened rather than appending one ([Store](store.md#history-corrections)). Moving a death
+to another player leaves the first alive, deleting a nomination takes its hands with it, and a
+vote's hands can be changed and its result marked or unmarked. Marking a vote of today while
+nobody is marked puts its nominee on the block; with someone marked already, or for an earlier
+day, the mark is History's alone. A note written there is recorded in the phase being played. So who voted
 yesterday is two taps away without leaving the game or showing a past board to mistake for the
 live one. Until something is recorded there is nothing to open. Deleting a game asks first and is
 permanent ([Store](store.md#where-it-lives)). Replay never changes the saved log

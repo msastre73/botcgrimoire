@@ -60,5 +60,12 @@
   "feedbackInstalled": "インストール版アプリ",
   "version": "バージョン {version}",
   "settingsHint": "言語、グリモワールのスタイル、フィードバック、アプリについて",
-  "historyHint": "過去のゲーム、リプレイ、インポート"
+  "historyHint": "過去のゲーム、リプレイ、インポート",
+  "styleDay": "昼",
+  "styleNight": "夜",
+  "styleImage": "自分の画像",
+  "styleUpload": "画像をアップロード",
+  "styleRemove": "画像を削除",
+  "styleHint": "自分の画像は横向きで2560 × 1600ピクセル以上がおすすめです。ボード全体に合わせて切り抜かれます。",
+  "styleFailed": "このファイルは画像として読み込めませんでした。"
 }

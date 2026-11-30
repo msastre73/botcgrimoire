@@ -64,5 +64,12 @@
   "feedbackInstalled": "installert app",
   "version": "Versjon {version}",
   "settingsHint": "Språk, Grimoire-stil, tilbakemelding og om appen",
-  "historyHint": "Tidligere spill, avspillinger og importer"
+  "historyHint": "Tidligere spill, avspillinger og importer",
+  "styleDay": "Om dagen",
+  "styleNight": "Om natten",
+  "styleImage": "Ditt bilde",
+  "styleUpload": "Last opp et bilde",
+  "styleRemove": "Fjern bildet",
+  "styleHint": "Ditt eget bilde blir best liggende, på 2560 × 1600 piksler eller mer. Det fyller brettet og beskjæres for å passe.",
+  "styleFailed": "Filen kunne ikke leses som et bilde."
 }

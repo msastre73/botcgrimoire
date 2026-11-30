@@ -6,6 +6,8 @@ import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop } from 'react-nativ
 import type { BoardColour } from '../content'
 import type { ArtSource } from './Art'
 import { Art } from './Art'
+import { durationFor, useReducedMotion } from './motion'
+import { motion } from './theme'
 
 // Static imports keep every colour in the offline bundle, including colours not yet selected.
 export const velvetArt: Readonly<Record<BoardColour, ArtSource>> = {
@@ -24,15 +26,17 @@ export const PageVelvet = () => <Velvet colour={useContext(VelvetColourContext)}
 
 // One piece of cloth stretches with the surface, with its frame behind every control. The
 // surface names its free corners: half an ornament peeking around a plaque reads as a mistake.
-export const Velvet = memo(function Velvet({ colour, frame = true, ornaments = [] }: {
+export const Velvet = memo(function Velvet({ colour, image, frame = true, ornaments = [] }: {
   readonly colour: BoardColour
+  readonly image?: string | undefined // the Storyteller's own cloth, in place of the colour's
   readonly frame?: boolean
   readonly ornaments?: readonly Corner[]
 }) {
   const gradientId = useId()
   return (
     <View style={[StyleSheet.absoluteFill, styles.surface]} pointerEvents="none" aria-hidden>
-      <Art source={velvetArt[colour]} fit="fill" style={{ position: 'absolute', inset: 0 }} />
+      {image ? <img src={image} alt="" draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        : <Art source={velvetArt[colour]} fit="fill" style={{ position: 'absolute', inset: 0 }} />}
       <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
         <Defs>
           <RadialGradient id={gradientId} cx="50%" cy="43%" rx="70%" ry="70%">
@@ -71,3 +75,28 @@ const styles = StyleSheet.create({
   brass: { position: 'absolute', top: 6, right: 6, bottom: 6, left: 6, borderWidth: 1, borderColor: '#80663f' },
   corner: { position: 'absolute' },
 })
+
+// One look of the board: a velvet colour, or the Storyteller's own image.
+export interface BoardLook {
+  readonly colour: BoardColour
+  readonly image?: string | undefined
+}
+
+// The board by day and by night. The night's cloth lies over the day's and fades in as night
+// falls and out as day breaks, so the change of phase is seen on the whole board at once.
+export const PhaseVelvet = ({ day, night, isNight, frame = true, ornaments = [] }: {
+  readonly day: BoardLook
+  readonly night: BoardLook
+  readonly isNight: boolean
+  readonly frame?: boolean
+  readonly ornaments?: readonly Corner[]
+}) => {
+  const reduced = useReducedMotion()
+  return <>
+    <Velvet colour={day.colour} image={day.image} frame={frame} ornaments={ornaments} />
+    <div aria-hidden data-night-cloth style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: isNight ? 1 : 0,
+      transition: `opacity ${durationFor(motion.duration.phase, reduced, true)}ms ${motion.css.ease}` }}>
+      <Velvet colour={night.colour} image={night.image} frame={frame} ornaments={ornaments} />
+    </div>
+  </>
+}

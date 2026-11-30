@@ -64,5 +64,12 @@
   "feedbackInstalled": "aplicació instal·lada",
   "version": "Versió {version}",
   "settingsHint": "Llengua, estil del grimori, comentaris i informació sobre l’aplicació",
-  "historyHint": "Partides anteriors, repeticions i importacions"
+  "historyHint": "Partides anteriors, repeticions i importacions",
+  "styleDay": "De dia",
+  "styleNight": "De nit",
+  "styleImage": "La teva imatge",
+  "styleUpload": "Puja una imatge",
+  "styleRemove": "Treu la imatge",
+  "styleHint": "La teva imatge queda millor apaïsada, de 2560 × 1600 píxels o més. Omple el tauler, retallada perquè hi càpiga.",
+  "styleFailed": "Aquest fitxer no s'ha pogut llegir com a imatge."
 }

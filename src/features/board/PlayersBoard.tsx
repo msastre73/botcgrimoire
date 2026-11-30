@@ -11,6 +11,7 @@ import type { GameId } from '../../store'
 import { useStore } from '../../store'
 import { palette, space, type } from '../../ui/theme'
 import { PlayersStage } from './PlayersStage'
+import { looksOf } from './useBoard'
 import { usePlayersSnapshot } from './usePlayersSnapshot'
 import { announceWindow } from './viewers'
 
@@ -35,7 +36,7 @@ export const PlayersBoard = ({ id }: { readonly id: string }) => {
   if (!taken) return <View style={[styles.message, { backgroundColor: palette.felt }]}>
     <Text style={[type.text.body, { color: palette.muted }]}>{store.t(missing ? 'board.missing' : 'common.loading')}</Text>
   </View>
-  return <PlayersStage snapshot={taken.snapshot} at={taken.at} t={store.t} />
+  return <PlayersStage snapshot={taken.snapshot} at={taken.at} t={store.t} looks={looksOf(store.settings)} />
 }
 
 const styles = StyleSheet.create({

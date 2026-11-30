@@ -54,7 +54,7 @@
   "supportCreators": "Vous aimez Blood on the Clocktower ? Pensez à {link} pour soutenir The Pandemonium Institute, les créateurs du jeu.",
   "buyGrimoire": "acheter votre propre grimoire physique",
   "feedback": "Vos retours",
-  "feedbackLead": "Un bug, une idée\u00a0?",
+  "feedbackLead": "Un bug, une idée ?",
   "sendFeedback": "Envoyer un retour",
   "copyAddress": "Copier l'adresse",
   "addressCopied": "Adresse copiée",
@@ -64,5 +64,12 @@
   "feedbackInstalled": "appli installée",
   "version": "Version {version}",
   "settingsHint": "Langue, style du grimoire, retours et à propos",
-  "historyHint": "Parties passées, replays et imports"
+  "historyHint": "Parties passées, replays et imports",
+  "styleDay": "Le jour",
+  "styleNight": "La nuit",
+  "styleImage": "Votre image",
+  "styleUpload": "Importer une image",
+  "styleRemove": "Retirer l'image",
+  "styleHint": "Votre image rend mieux à l'horizontale, en 2560 × 1600 pixels ou plus. Elle remplit le plateau, recadrée pour tenir.",
+  "styleFailed": "Ce fichier n'a pas pu être lu comme une image."
 }
