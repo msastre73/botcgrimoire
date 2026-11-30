@@ -87,5 +87,7 @@
   "marked": "Marcat",
   "shown": "A {name} se li ha mostrat una carta",
   "shownWords": "A {name} se li ha mostrat: {words}",
-  "shownAbout": "A {name} se li ha mostrat que {other} és"
+  "shownAbout": "A {name} se li ha mostrat que {other} és",
+  "shownTo": "Mostrada a",
+  "editCard": "Edita la carta"
 }

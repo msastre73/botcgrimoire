@@ -41,10 +41,13 @@ test('History takes a note, tells a death and a vote differently, and takes a no
   await expect(log).toContainText('Seat 5 dies')
   await expect(log).not.toContainText('Seat 4 dies')
 
-  // Taking the note back asks first.
+  // A note changes nothing on the board, so taking it back asks nothing; a death does.
   await log.locator('.history-fact').filter({ hasText: 'The Artist asked' }).getByRole('button', { name: 'Delete', exact: true }).click()
-  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(page.getByRole('alertdialog')).toHaveCount(0)
   await expect(log).not.toContainText('The Artist asked')
+  await log.locator('.history-fact').filter({ hasText: 'Seat 5 dies' }).getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(page.getByRole('alertdialog')).toBeVisible()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel', exact: true }).click()
   await button(page, 'Close').click()
   expect(await label(page, 4)).toMatch(/, dead, /)
   expect(await label(page, 3)).not.toMatch(/, dead, /)
@@ -79,4 +82,35 @@ test('History takes a note, tells a death and a vote differently, and takes a no
   await expect(page.locator('#root')).toHaveAttribute('data-hydrated')
   await button(page, 'History').click()
   await expect(log.getByRole('heading', { level: 3 })).toHaveText(['Night 1', 'Day 1'])
+})
+
+// A card already shown is told again in History: to whom, and the card itself, which comes up to
+// be changed and comes back to the line.
+test('History tells a shown card to another player and changes the card', async ({ page }) => {
+  await open(page, '/new')
+  await button(page, 'Trouble Brewing').click()
+  await button(page, 'Shuffle characters').click()
+  await button(page, 'Open grimoire').click()
+  await button(page, 'Deal at random').click()
+  await button(page, 'Setup').click()
+  await button(page, 'Start the first night').click()
+  await seat(page, 0).click()
+  await page.getByRole('group', { name: 'Seat 1', exact: true }).getByRole('button', { name: 'Show a card', exact: true }).click()
+  const card = page.getByRole('dialog', { name: 'Show a card' })
+  await card.getByRole('button', { name: 'Yes', exact: true }).click()
+  await card.getByRole('button', { name: 'Close', exact: true }).click()
+
+  const log = page.getByRole('dialog', { name: 'History', exact: true })
+  await button(page, 'History').click()
+  await expect(log).toContainText('Seat 1 was shown: YES')
+  await log.locator('.history-fact').filter({ hasText: 'Seat 1 was shown' }).getByRole('button', { name: 'Edit', exact: true }).click()
+  const editor = page.getByRole('dialog', { name: 'Edit' })
+  await editor.getByRole('button', { name: 'Seat 2', exact: true }).click()
+  await editor.getByRole('button', { name: 'Edit the card', exact: true }).click()
+  await card.getByRole('textbox', { name: 'Message' }).fill('NO')
+  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await expect(editor.getByRole('button', { name: 'Edit the card', exact: true })).toContainText('NO')
+  await editor.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(log).toContainText('Seat 2 was shown: NO')
+  await expect(log).not.toContainText('Seat 1 was shown')
 })

@@ -126,8 +126,7 @@
     "other": "{count} skjermer tilkoblet"
   },
   "disconnectScreens": "Koble fra skjermer",
-  "cardAnotherPlayer": "En annen spiller",
-  "cardMore": "Mer",
-  "pickToShow": "Velg spilleren du vil vise {name}",
-  "showWhoIs": "Vis {to} hvem {name} er"
+  "cardPlayerName": "Spillernavn",
+  "choosePlayer": "Velg en spiller",
+  "changePlayer": "Bytt spiller"
 }

@@ -21,16 +21,29 @@ export interface PrintedCharacter {
   readonly name: string
 }
 
-// What a card comes up with: the words in display.hero, the printed tokens under them, the tint
-// the player is meant to see (a disguised seat's believed side, never the truth). The Storyteller
-// can then rewrite the words and change the tokens on the card itself.
-export interface CardSpec {
+// A player on a card: who This player is names under the token, or a name token on its own.
+export interface PrintedPlayer {
+  readonly id: string
+  readonly name: string
+}
+
+// A card as written: the words in display.hero, the printed tokens under them, the tint the player
+// is meant to see (a disguised seat's believed side, never the truth), the player This player is
+// names under the tokens, and a player's name on a token of its own.
+export interface WrittenCard {
   readonly words: string // empty for the tokens alone
   readonly characters: readonly PrintedCharacter[] // drawn as printed tokens, left to right; none for words alone
   readonly tint?: 'good' | 'evil'
-  readonly caption?: string // a seat's name under the token, for THIS PLAYER IS
-  // The player the card is shown to, and the one it is about, so closing it records what they saw.
-  readonly record?: { readonly to: string; readonly about?: string }
+  readonly about?: PrintedPlayer
+  readonly named?: PrintedPlayer
+}
+
+// What a card comes up with. The Storyteller can then rewrite all of it on the card itself.
+export interface CardSpec extends WrittenCard {
+  // The player the card is shown to: it offers You are for them, and closing records what they saw.
+  readonly to?: string
+  // Takes the card back as it closed instead, for History, which corrects a card already shown.
+  readonly onClose?: (card: WrittenCard) => void
 }
 
 // One seat to pick from those allowed; the first tap on one completes it. A pick that starts from
@@ -41,7 +54,6 @@ export interface SeatRequest {
   readonly onDone: (seat: string) => void
   readonly chosen?: string
   readonly label?: (seat: string, name: string) => string
-  readonly prompt?: string // said in the ring's middle while the pick waits
 }
 
 export interface SeatAction {

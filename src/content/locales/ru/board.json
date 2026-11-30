@@ -128,8 +128,7 @@
     "other": "Подключено {count} экрана"
   },
   "disconnectScreens": "Отключить экраны",
-  "cardAnotherPlayer": "Другой игрок",
-  "cardMore": "Ещё",
-  "pickToShow": "Выберите игрока, которого покажете игроку {name}",
-  "showWhoIs": "Показать игроку {to}, кто такой {name}"
+  "cardPlayerName": "Имя игрока",
+  "choosePlayer": "Выберите игрока",
+  "changePlayer": "Сменить игрока"
 }

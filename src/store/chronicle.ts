@@ -29,7 +29,7 @@ export type Fact =
       readonly opened: EventId // the nomination's own edit, which its hands and total name
       readonly marked: boolean } // marked for execution, as the vote ended or as History was told since
   | { readonly kind: 'note'; readonly text: string; readonly edit: EventId } // the Storyteller's own words, at the time they were written
-  | { readonly kind: 'shown'; readonly to: Player; readonly about?: Player; readonly words: string; readonly characters: readonly CharacterId[]; readonly edit: EventId }
+  | { readonly kind: 'shown'; readonly to: Player; readonly about?: Player; readonly named?: Player; readonly words: string; readonly characters: readonly CharacterId[]; readonly edit: EventId }
 
 // A reminder or note put on a player during a phase and still there when the phase ended. One
 // taken off again in the same phase was a slip or a move, so it leaves no trace, and taking an
@@ -219,7 +219,9 @@ export const chronicleOf = (log: readonly Event[], script: Script): Chronicle =>
       case 'showed': {
         const to = seatById(before, event.to)
         const about = event.about === undefined ? undefined : seatById(before, event.about)
-        if (to) record({ kind: 'shown', to: playerOf(to), ...(about ? { about: playerOf(about) } : {}), words: event.words, characters: event.characters, edit: event.id })
+        const named = event.named === undefined ? undefined : seatById(before, event.named)
+        if (to) record({ kind: 'shown', to: playerOf(to), ...(about ? { about: playerOf(about) } : {}), ...(named ? { named: playerOf(named) } : {}),
+          words: event.words, characters: event.characters, edit: event.id })
         break
       }
       case 'execute':

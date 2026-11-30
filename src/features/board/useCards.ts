@@ -5,7 +5,7 @@ import type { CharacterId } from '../../content'
 import type { SeatId } from '../../engine'
 import { useBoardInteraction } from '../../ui/BoardInteraction'
 import type { CardPreset } from './Card'
-import type { Phrase, SeatCard, SeatMenuCard } from './show'
+import type { Phrase, SeatCard } from './show'
 import { phrases, seatCard } from './show'
 import { useEdits } from './useEdits'
 
@@ -26,43 +26,22 @@ export const useCardWords = () => {
   return (card: SeatCard | Phrase) => e.t(cardNameKey[card]).toLocaleUpperCase(e.locale)
 }
 
-// Brings up a card for a seat's player, from that seat: You are, any card from blank, or, once
-// another seat is picked, who that player is. Each records what its player was shown on closing.
+// Brings up the blank card for a seat's player, from that seat. It offers You are for them, and
+// records what they were shown on closing.
 export const useOpenSeatCard = () => {
-  const e = useEdits()
   const interaction = useBoardInteraction()
-  const words = useCardWords()
-  return (kind: SeatMenuCard, seat: SeatId) => {
-    const board = e.board
-    if (!board) return
-    if (kind === 'more') { interaction.showCard({ words: '', characters: [], record: { to: seat } }); return }
-    if (kind === 'youAre') {
-      const card = seatCard(board, 'youAre', seat, words('youAre'), e.name)
-      if (card) interaction.showCard({ ...card, record: { to: seat } })
-      return
-    }
-    const to = board.seats.find(each => each.id === seat)?.name ?? ''
-    interaction.requestSeats({
-      allowed: board.seats.filter(each => each.id !== seat).map(each => each.id),
-      chosen: seat,
-      prompt: e.t('board.pickToShow', { name: to }),
-      label: (_id, name) => e.t('board.showWhoIs', { name, to }),
-      onDone: about => {
-        const card = seatCard(board, 'thisPlayerIs', about as SeatId, words('thisPlayerIs'), e.name)
-        if (card) interaction.showCard({ ...card, record: { to: seat, about } })
-      },
-    })
-  }
+  return (seat: SeatId) => interaction.showCard({ words: '', characters: [], to: seat })
 }
 
 // The answers a night asks for most, after tokens: a yes or a no, and a small count. A larger
 // number is typed.
 const counts = ['0', '1', '2', '3', '4', '5']
 
-// What the blank card offers while it is empty: the one-tap answers in their rows, then the
-// official phrases and the script's own character cards, one line each. Each is only written
-// onto the card, where it can still be changed.
-export const useCardOffers = (savedBluffs: readonly CharacterId[], onBluffs: () => void): { readonly answers: readonly (readonly CardPreset[])[]; readonly presets: readonly CardPreset[] } => {
+// What the blank card offers while it is empty: the one-tap answers in their rows, then the cards
+// about a player, You are for the player it is shown to, This player is and a player's name,
+// then the official phrases and the script's own character cards, one line each. Each is only
+// written onto the card, where it can still be changed.
+export const useCardOffers = (savedBluffs: readonly CharacterId[], onBluffs: () => void, to?: SeatId): { readonly answers: readonly (readonly CardPreset[])[]; readonly presets: readonly CardPreset[] } => {
   const e = useEdits()
   const interaction = useBoardInteraction()
   const words = useCardWords()
@@ -74,7 +53,11 @@ export const useCardOffers = (savedBluffs: readonly CharacterId[], onBluffs: () 
     ['board.cardYes', 'board.cardNo'].map((key) => answer(e.t(key), e.t(key).toLocaleUpperCase(e.locale))),
     counts.map((count) => answer(count)),
   ]
+  const youAre = to ? seatCard(board, 'youAre', to, words('youAre'), e.name) : undefined
   const presets = [
+    ...(youAre ? [{ label: e.t(cardNameKey.youAre), official: true, note: youAre }] : []),
+    { label: e.t(cardNameKey.thisPlayerIs), official: true, note: { words: words('thisPlayerIs'), characters: [] }, choose: 'about' as const },
+    { label: e.t('board.cardPlayerName'), official: true, note: { words: '', characters: [] }, choose: 'named' as const },
     ...phrases.map((phrase): CardPreset => ({
       label: e.t(cardNameKey[phrase]),
       official: true,

@@ -87,5 +87,7 @@
   "marked": "Markerad",
   "shown": "{name} visades ett kort",
   "shownWords": "{name} visades: {words}",
-  "shownAbout": "{name} visades att {other} är"
+  "shownAbout": "{name} visades att {other} är",
+  "shownTo": "Visat för",
+  "editCard": "Redigera kortet"
 }

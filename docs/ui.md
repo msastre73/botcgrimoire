@@ -217,8 +217,8 @@ token size and no default name loses its number.
 
 The seat menu opens beside its token, wherever it covers the fewest other seats, so a neighbour
 stays tappable to move the menu there. It has no backdrop. On a seat with a token, Show a card
-comes first and turns the menu in place to the two cards about a player, so You are, shown to every
-player on the first night, is three taps from the board. Add a reminder follows, since on a touch
+comes first and opens the card for that seat's player, so You are, shown to every player on the
+first night, is three taps from the board. Add a reminder follows, since on a touch
 screen it is the only way to the reminder drawer, then by day Nominate a player. While the nominee
 is picked the nominator stays marked, as a seat being moved does. [App](app.md#board-edits) owns
 the actions.

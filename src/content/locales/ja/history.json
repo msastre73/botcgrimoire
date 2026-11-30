@@ -85,5 +85,7 @@
   "marked": "マーク済み",
   "shown": "{name}にカードを見せた",
   "shownWords": "{name}に見せた：{words}",
-  "shownAbout": "{name}に{other}は次だと見せた："
+  "shownAbout": "{name}に{other}は次だと見せた：",
+  "shownTo": "見せた相手",
+  "editCard": "カードを編集"
 }

@@ -9,7 +9,7 @@ import { Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, View, use
 import type { TextInputInstance, TextStyle } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import type { CardSpec, PrintedCharacter } from '../../ui/BoardInteraction'
+import type { CardSpec, PrintedCharacter, PrintedPlayer, WrittenCard } from '../../ui/BoardInteraction'
 import { IconButton, focusStyle, isFocused } from '../../ui/Button'
 import { usePhone } from '../../ui/breakpoint'
 import { fieldCount } from '../../ui/fieldCount'
@@ -19,6 +19,7 @@ import { PaperTexture } from '../../ui/PaperTexture'
 import { border, card, focusRing, font, gutter, hairline, motion, palette, radius, space, tabular, tokenSize, touch, type } from '../../ui/theme'
 import type { Size } from '../../ui/theme'
 import { Icon } from '../../ui/icons'
+import { NameToken } from '../../ui/NameToken'
 import { Token } from '../../ui/Token'
 import type { TokenKey, TokenKeyGroup } from '../../ui/TokenKeys'
 import { TokenKeys } from '../../ui/TokenKeys'
@@ -36,12 +37,18 @@ export interface CardLabels {
   readonly keyboard: string // the switch between the two, for a screen reader
   readonly letters: string
   readonly tokens: string
+  readonly choosePlayer: string // over the list of players a card can name
+  readonly changePlayer: string // a named player, which a tap changes
+  readonly back: string // from that list to the card
 }
 
-// A card as written: its words and the tokens under them, or the tokens alone.
-export interface WrittenNote {
-  readonly words: string
-  readonly characters: readonly PrintedCharacter[]
+// A player the card can name: the token the list shows beside them, and the tokens This player
+// is starts from, which on a disguised seat is none.
+export interface CardSeat {
+  readonly id: string
+  readonly name: string
+  readonly token?: string
+  readonly start: readonly PrintedCharacter[]
 }
 
 // One line the empty card offers: an official phrase, or one of the script's own cards. Picking
@@ -49,8 +56,10 @@ export interface WrittenNote {
 export interface CardPreset {
   readonly label: string // the line as read: a phrase in sentence case, or a script card's words
   readonly official: boolean
-  readonly note: WrittenNote
+  readonly note: WrittenCard
   readonly wantsToken?: boolean // a phrase about a character, so its keys come up with it
+  // A card about a player, This player is or a name token: the players come up to choose from first.
+  readonly choose?: 'about' | 'named'
   readonly instead?: () => void // done in place of writing, where the card is not the place to fill it
 }
 
@@ -63,12 +72,13 @@ export interface CardProps {
   readonly keys: readonly TokenKeyGroup[]
   readonly answers: readonly (readonly CardPreset[])[] // short answers a tap writes, a row each
   readonly presets: readonly CardPreset[]
+  readonly seats: readonly CardSeat[] // the players a card can name
   readonly onDismiss: () => void
-  readonly onChange?: (words: string, characters: readonly PrintedCharacter[]) => void // what the card shows, as it changes
+  readonly onChange?: (card: WrittenCard) => void // what the card shows, as it changes
   readonly labels: CardLabels
 }
 
-export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels }: CardProps) => {
+export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange, labels }: CardProps) => {
   const p = palette
   const insets = useSafeAreaInsets()
   const phone = usePhone()
@@ -84,9 +94,17 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
   // cross drops whatever was typed.
   const [printed, setPrinted] = useState<readonly PrintedCharacter[]>(spec.characters)
   const [written, setWritten] = useState(spec.words)
+  const [tint, setTint] = useState(spec.tint)
+  const [about, setAbout] = useState<PrintedPlayer | undefined>(spec.about)
+  const [named, setNamed] = useState<PrintedPlayer | undefined>(spec.named)
+  // The players come up over the card to choose who it names: for a preset, which then writes
+  // the card, or to change the player already on it.
+  const [choosing, setChoosing] = useState<{ readonly what: 'about' | 'named'; readonly preset?: CardPreset }>()
   const report = useRef(onChange)
   useEffect(() => { report.current = onChange })
-  useEffect(() => { report.current?.(written, printed) }, [written, printed])
+  useEffect(() => {
+    report.current?.({ words: written, characters: printed, ...(tint ? { tint } : {}), ...(about ? { about } : {}), ...(named ? { named } : {}) })
+  }, [written, printed, tint, about, named])
   // The two keyboards share the foot: the device's for the words, the keys for the tokens. A card
   // that comes up with words still waiting for their token starts with the keys.
   const [up, setUp] = useState<Up>(spec.words !== '' && spec.characters.length === 0 ? 'tokens' : 'none')
@@ -101,15 +119,15 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
   const keysUp = dock || holding
   // An empty card at rest offers its phrases. They go as soon as a keyboard is up, so the card
   // is already the preview of what is about to be typed.
-  const offered = written === '' && printed.length === 0 && up === 'none'
+  const offered = written === '' && printed.length === 0 && !about && !named && up === 'none'
   // The placeholder asks for words only where words are the next step: on the card at rest, and
   // while the letters are up. A card of tokens alone never shows it to the player.
   const placeholder = offered || up === 'letters' ? labels.placeholder : ''
   const worded = written !== '' || placeholder !== ''
   // While the keys are up and nothing is typed from them, an empty disc holds the first token's place.
-  const empty = dock && printed.length === 0
-  const slots = empty ? 1 : printed.length
-  const wordsOnly = slots === 0 && !spec.caption
+  const empty = dock && printed.length === 0 && !named
+  const slots = empty ? 1 : printed.length + (named ? 1 : 0)
+  const wordsOnly = slots === 0 && !about
   const numberOnly = wordsOnly && /^\d+$/.test(written.trim())
   const large = Math.min(page.width, page.height) >= card.largeWordsFrom
   const wordsStyle = numberOnly ? styles.number : written.length > 100 ? type.display.title : large ? type.display.heroLarge : type.display.hero
@@ -121,7 +139,7 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
   const [belowHeight, setBelowHeight] = useState(0)
   const tokens = cardTokens({
     width: box.width, height: box.height, count: slots, roomy: !phone,
-    words: wordsHeight, below: spec.caption ? belowHeight : 0,
+    words: wordsHeight, below: about ? belowHeight : 0,
   })
   const { size, columns, gap, captioned } = tokens
   const cell = captioned ? size + captionExtra : size
@@ -190,14 +208,45 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
   }
   // A homebrew card's words have no limit, and a field's own limit does not cut a value set from
   // code, so it is cut here.
+  const write = (note: WrittenCard) => {
+    setWritten(note.words.slice(0, noteLength))
+    setPrinted(note.characters)
+    setTint(note.tint)
+    setAbout(note.about)
+    setNamed(note.named)
+  }
   const pick = (preset: CardPreset) => {
     if (preset.instead) {
       preset.instead()
       return
     }
-    setWritten(preset.note.words.slice(0, noteLength))
-    setPrinted(preset.note.characters)
+    if (preset.choose) {
+      setChoosing({ what: preset.choose, preset })
+      return
+    }
+    write(preset.note)
     if (preset.wantsToken) setUp('tokens')
+  }
+  // A player chosen for a preset writes its card: This player is starts from the player's safe
+  // tokens, and with none the keys come up for the Storyteller to type one. Chosen to change the
+  // player on the card, only the name changes.
+  const choose = (seat: CardSeat) => {
+    const player = { id: seat.id, name: seat.name }
+    const now = choosing
+    setChoosing(undefined)
+    if (!now) return
+    if (!now.preset) {
+      if (now.what === 'about') setAbout(player)
+      else setNamed(player)
+      return
+    }
+    if (now.what === 'about') {
+      write({ ...now.preset.note, characters: seat.start, about: player })
+      setUp(seat.start.length === 0 ? 'tokens' : 'none')
+    } else {
+      write({ ...now.preset.note, named: player })
+      setUp('none')
+    }
   }
 
   const horizontal = phone ? gutter.phone : gutter.tablet
@@ -239,7 +288,8 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
           {/* Leaves the card; a tap is enough, since nothing on it is kept. First in the card, so
               the focus lands here as it comes up. */}
           <View style={[styles.corner, { top: insets.top + space.md, left: space.md }]}>
-            <IconButton icon="close" label={labels.close} onPress={onDismiss} />
+            {choosing ? <IconButton icon="back" label={labels.back} onPress={() => setChoosing(undefined)} />
+              : <IconButton icon="close" label={labels.close} onPress={onDismiss} />}
           </View>
           <ScrollView
             onLayout={(event) => {
@@ -249,6 +299,7 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.content}
           >
+            {choosing ? <Players title={labels.choosePlayer} seats={seats} chosen={choosing.what === 'about' ? about?.id : named?.id} onPick={choose} /> : <>
             <View onLayout={(event) => setWordsHeight(event.nativeEvent.layout.height)} style={{ paddingHorizontal: horizontal }}>
               {/* A tap on the words, or a Tab onto them, is for typing: the letters come up. */}
               <NoteField inputRef={input} value={written} onChange={setWritten} onFocus={() => { if (up !== 'letters') raise('letters') }} onBlur={lettersLeft} style={wordsStyle} label={labels.message} placeholder={placeholder} />
@@ -262,11 +313,15 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
             {!wordsOnly ? <Animated.View style={[styles.stage, { opacity: rise, transform: [{ scale }] }, worded ? { marginTop: card.wordsGap } : null]}>
               {slots > 0 ? (
                 <div data-card-tokens style={{ display: 'contents' }}><View style={[styles.grid, { gap, width: columns * cell + (columns - 1) * gap }]}>
+                  {named ? <Pressable accessibilityRole="button" accessibilityLabel={`${labels.changePlayer}, ${named.name}`}
+                    onPress={() => setChoosing({ what: 'named' })} style={[styles.cell, { width: cell }]}>
+                    <NameToken name={named.name} size={size} />
+                  </Pressable> : null}
                   {empty ? <div data-card-token style={{ display: 'contents' }}><Token size={size} /></div> : printed.map((c, i) => (
                     // The night and reminder leaves are the Storyteller's, as on the setup reveal.
                     <div key={`${c.id}-${i}`} data-card-token style={{ display: 'contents' }}>
                       <View style={[styles.cell, { width: cell }]}>
-                        <Token character={c.id} name={c.name} size={size} printName={!captioned} markers={false} {...(spec.tint ? { alignment: spec.tint } : {})} />
+                        <Token character={c.id} name={c.name} size={size} printName={!captioned} markers={false} {...(tint ? { alignment: tint } : {})} />
                         {captioned ? (
                           <Text style={[type.display.title, styles.caption, captionStyle, { color: p.text }]} numberOfLines={card.captionLines}>
                             {c.name}
@@ -277,27 +332,30 @@ export const Card = ({ spec, keys, answers, presets, onDismiss, onChange, labels
                   ))}
                 </View></div>
               ) : null}
-              {spec.caption ? (
-                <Text
-                  onLayout={(event) => setBelowHeight(event.nativeEvent.layout.height)}
-                  // Who the card is about is half of what it says, so the name is set as large as the words.
-                  style={[large ? type.display.heroLarge : type.display.hero, styles.caption, { color: p.text, paddingHorizontal: horizontal, marginTop: card.captionGap }]}
-                >
-                  {spec.caption}
-                </Text>
+              {about ? (
+                // Who the card is about is half of what it says, so the name is set as large as
+                // the words. A tap chooses another player and leaves the token as it is.
+                <Pressable accessibilityRole="button" accessibilityLabel={`${labels.changePlayer}, ${about.name}`}
+                  onPress={() => setChoosing({ what: 'about' })}
+                  onLayout={(event) => setBelowHeight(event.nativeEvent.layout.height)}>
+                  <Text style={[large ? type.display.heroLarge : type.display.hero, styles.caption, { color: p.text, paddingHorizontal: horizontal, marginTop: card.captionGap }]}>
+                    {about.name}
+                  </Text>
+                </Pressable>
               ) : null}
             </Animated.View> : null}
+            </>}
           </ScrollView>
           {/* Under the card it belongs to: above the keys at the foot, and beside them when they
               stand on the right, where the paper takes the whole height. Drawn in this one place,
               so the switch keeps the focus as the keys come and go. */}
-          <div data-card-bar style={{ display: 'contents' }}>
+          {!choosing ? <div data-card-bar style={{ display: 'contents' }}>
             <View style={[styles.bar, { paddingHorizontal: horizontal }]}>
               <Keyboards up={up} labels={labels} onUp={raise} />
             </View>
-          </div>
+          </div> : null}
         </View>
-        {keysUp ? <div data-card-keys inert={holding} style={holding
+        {keysUp && !choosing ? <div data-card-keys inert={holding} style={holding
           ? { display: 'flex', flexDirection: side ? 'row' : 'column', flexShrink: 0, overflow: 'hidden', [along]: room,
               transition: held?.folding ? `${along} ${fold}ms ${motion.css.ease}` : 'none' }
           : { display: 'contents' }}>
@@ -405,11 +463,27 @@ const Presets = ({ answers, presets, onPick }: {
   </View>
 )
 
-const Preset = ({ label, short = false, onPress, children }: { readonly label: string; readonly short?: boolean; readonly onPress: () => void; readonly children: ReactNode }) => {
+// The players a card can name, each behind the token on their seat, which only the Storyteller
+// sees here: the card shows what they then write.
+const Players = ({ title, seats, chosen, onPick }: {
+  readonly title: string; readonly seats: readonly CardSeat[]; readonly chosen: string | undefined; readonly onPick: (seat: CardSeat) => void
+}) => (
+  <View style={styles.offers} role="list" aria-label={title}>
+    <Text style={[type.display.title, styles.caption, { color: palette.text }]}>{title}</Text>
+    {seats.map((seat) => (
+      <Preset key={seat.id} label={seat.name} selected={seat.id === chosen} onPress={() => onPick(seat)}>
+        {seat.token ? <Token character={seat.token} size={tokenSize.corner} /> : <Token size={tokenSize.corner} />}
+        <Text numberOfLines={1} style={[type.text.strong, styles.presetWords, { color: palette.text }]}>{seat.name}</Text>
+      </Preset>
+    ))}
+  </View>
+)
+
+const Preset = ({ label, short = false, selected, onPress, children }: { readonly label: string; readonly short?: boolean; readonly selected?: boolean; readonly onPress: () => void; readonly children: ReactNode }) => {
   const focusVisible = useFocusVisible()
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
-      style={(state) => [short ? styles.answer : styles.preset, { backgroundColor: palette.feltRaised },
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} {...(selected !== undefined ? { 'aria-pressed': selected } : {})}
+      style={(state) => [short ? styles.answer : styles.preset, { backgroundColor: palette.feltRaised }, selected ? { borderWidth: border, borderColor: palette.accent } : null,
         focusStyle(palette, isFocused(state) && focusVisible), { opacity: state.pressed ? motion.pressedOpacity : 1 }]}>
       {children}
     </Pressable>

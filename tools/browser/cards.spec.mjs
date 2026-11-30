@@ -42,48 +42,52 @@ const openTokens = async page => {
 // The Imp's seat: the deal may seat the Drunk anywhere, and a disguised seat starts empty.
 const impSeat = page => page.locator('[data-seat-context-target]').getByRole('button', { name: /, Imp$/ }).first()
 
-// A card about a player starts from that player's seat, and the eye lists only the others.
+// A seat's Show a card opens the card for that seat's player, which then offers You are for them.
 const seatCard = async (page, seat, words) => {
   const [player] = (await seat.getAttribute('aria-label')).split(', ')
   await seat.click()
-  const menu = page.getByRole('group', { name: player, exact: true })
-  await menu.getByRole('button', { name: 'Show a card', exact: true }).click()
-  await menu.getByRole('button', { name: words, exact: true }).click()
+  await page.getByRole('group', { name: player, exact: true }).getByRole('button', { name: 'Show a card', exact: true }).click()
+  await theCard(page).getByRole('button', { name: words, exact: true }).click()
   return player
 }
 
-test('Another player asks for a seat, shows who that player is, and History records who saw it', async ({ page }) => {
+test('This player is lists the players with their tokens, and either half can be changed on the card', async ({ page }) => {
   await openBoard(page)
   // History tells a night or a day, so the card is shown on the first night.
   await page.getByRole('button', { name: 'Setup', exact: true }).click()
   await page.getByRole('button', { name: 'Start the first night', exact: true }).click()
-  // A pick adds what each tap does to the seats' names, so the Imp's seat is held by its place.
-  // On a phone the night's panel can cover a seat, so the player shown the card sits in the clear.
-  const seats = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => {
-    const token = at.querySelector('[role="button"]')
-    const box = token.getBoundingClientRect()
-    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
-    return { label: token.getAttribute('aria-label'), clear: !!hit && token.contains(hit) }
-  }))
-  const impAt = seats.findIndex(s => s.label.endsWith(', Imp'))
-  const toAt = seats.findIndex((s, i) => i !== impAt && s.clear)
-  const imp = page.locator('[data-seat-context-target]').nth(impAt).getByRole('button').first()
-  const [about] = seats[impAt].label.split(', ')
-  const seat = page.locator('[data-seat-context-target]').nth(toAt).getByRole('button').first()
-  const [to] = seats[toAt].label.split(', ')
-  await seatCard(page, seat, 'Another player')
-  await expect(page.getByRole('status').filter({ hasText: `Select the player to show to ${to}` })).toBeVisible()
-  await imp.click()
+  const labels = await page.locator('[data-seat-context-target]').evaluateAll(all => all.map(at => at.querySelector('[role="button"]').getAttribute('aria-label')))
+  const imp = labels.find(label => label.endsWith(', Imp')).split(', ')[0]
+  const to = labels.find(label => !label.endsWith(', Imp') && !label.endsWith(', Drunk')).split(', ')[0]
+  const other = labels.find(label => ![imp, to].includes(label.split(', ')[0])).split(', ')[0]
+  const seat = page.locator('[data-seat-context-target]').getByRole('button', { name: new RegExp(`^${to}, `) }).first()
+  await seatCard(page, seat, 'This player is')
   const card = theCard(page)
+  // The player it is shown to is not among those it can name.
+  const players = card.getByRole('list', { name: 'Choose a player', exact: true })
+  await expect(players.getByRole('button', { name: to, exact: true })).toHaveCount(0)
+  await players.getByRole('button', { name: imp, exact: true }).click()
   await expect(field(card)).toHaveValue('THIS PLAYER IS')
   await expect(printed(card)).toHaveText(['IMP'])
-  await expect(card.getByText(about, { exact: true })).toBeVisible()
-  // Its content is known, so neither keyboard is up and the card is ready to turn round.
   for (const radio of [lettersSwitch(card), tokensSwitch(card)]) await expect(radio).not.toBeChecked()
+  // A tap on the name chooses another player and leaves the token.
+  await card.getByRole('button', { name: `Change the player, ${imp}`, exact: true }).click()
+  await card.getByRole('list', { name: 'Choose a player', exact: true }).getByRole('button', { name: other, exact: true }).click()
+  await expect(card.getByRole('button', { name: `Change the player, ${other}`, exact: true })).toBeVisible()
+  await expect(printed(card)).toHaveText(['IMP'])
   await card.getByRole('button', { name: 'Close', exact: true }).click()
   await expect(card).toBeHidden()
   await page.getByRole('button', { name: 'History', exact: true }).click()
-  await expect(page.getByRole('dialog', { name: 'History', exact: true })).toContainText(`${to} was shown that ${about} is`)
+  await expect(page.getByRole('dialog', { name: 'History', exact: true })).toContainText(`${to} was shown that ${other} is`)
+})
+
+test('Player name puts a player on a token of their own', async ({ page }) => {
+  await openBoard(page)
+  const card = await openBlank(page)
+  await card.getByRole('button', { name: 'Player name', exact: true }).click()
+  await card.getByRole('list', { name: 'Choose a player', exact: true }).getByRole('button', { name: 'Seat 3', exact: true }).click()
+  await expect(card.getByRole('button', { name: 'Change the player, Seat 3', exact: true })).toContainText('SEAT 3')
+  await expect(field(card)).toHaveValue('')
 })
 
 test('the eye opens the blank card at rest, with the phrases about no seat and neither keyboard up', async ({ page }) => {
@@ -92,8 +96,9 @@ test('the eye opens the blank card at rest, with the phrases about no seat and n
   for (const name of ['This is the Demon', 'These are your Minions', 'These characters are not in play', 'This character selected you']) {
     await expect(card.getByRole('button', { name, exact: true })).toBeVisible()
   }
-  // The two cards about a player start from that player's seat.
-  for (const name of ['You are', 'This player is', 'Another player']) await expect(card.getByRole('button', { name, exact: true })).toHaveCount(0)
+  // You are is for the player a seat's card is shown to; the eye's card is shown to nobody in particular.
+  await expect(card.getByRole('button', { name: 'You are', exact: true })).toHaveCount(0)
+  for (const name of ['This player is', 'Player name']) await expect(card.getByRole('button', { name, exact: true })).toBeVisible()
   await expect(field(card)).not.toBeFocused()
   for (const radio of [lettersSwitch(card), tokensSwitch(card)]) await expect(radio).not.toBeChecked()
   await expect(card.getByRole('button', { name: 'Chef', exact: true })).toHaveCount(0)
@@ -110,18 +115,10 @@ test('a seat menu shows You are for its player in three taps', async ({ page }) 
   await seat.click()
   const menu = page.getByRole('group', { name: player, exact: true })
   await menu.getByRole('button', { name: 'Show a card', exact: true }).click()
-  // The menu turns in place to the two cards about a player; the others stay under the eye.
-  await expect(menu.getByRole('button', { name: 'Add a reminder', exact: true })).toHaveCount(0)
-  await expect(menu.getByRole('button', { name: 'This is the Demon', exact: true })).toHaveCount(0)
-  await expect(menu.getByRole('button', { name: 'Back', exact: true })).toBeFocused()
-  await menu.getByRole('button', { name: 'Back', exact: true }).click()
-  await expect(menu.getByRole('button', { name: 'Add a reminder', exact: true })).toBeVisible()
-  await expect(menu.getByRole('button', { name: 'Show a card', exact: true })).toBeFocused()
-  await menu.getByRole('button', { name: 'Show a card', exact: true }).click()
-  await menu.getByRole('button', { name: 'You are', exact: true }).click()
-
+  // Show a card is the card itself, for this player.
   await expect(menu).toHaveCount(0)
   const card = theCard(page)
+  await card.getByRole('button', { name: 'You are', exact: true }).click()
   await expect(field(card)).toHaveValue('YOU ARE')
   await expect(printed(card)).toHaveText(['IMP'])
 })

@@ -21,7 +21,7 @@ log, and an audience that controls nothing ([Model](model.md#one-offline-device)
   `execute`. A Traveller's exile is a `nominate` flagged `exile`, so it shares the vote edits, and
   the execution's threshold and block leave it out.
 - Records that change no board field: `setBluffs`, which the store reads back from the log,
-  `override`, a free-text note, `showed`, the card a player was shown and whom it was about,
+  `override`, a free-text note, `showed`, the card a player was shown and the players it named,
 `markNomination`, a vote's result as History marks it, and `nightChecklist`, `wake`, `nightProgress`, `info` and the
   older `exile` record, kept for older games.
 

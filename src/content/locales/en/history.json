@@ -87,5 +87,7 @@
   "marked": "Marked",
   "shown": "{name} was shown a card",
   "shownWords": "{name} was shown: {words}",
-  "shownAbout": "{name} was shown that {other} is"
+  "shownAbout": "{name} was shown that {other} is",
+  "shownTo": "Shown to",
+  "editCard": "Edit the card"
 }

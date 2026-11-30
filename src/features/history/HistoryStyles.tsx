@@ -165,6 +165,8 @@ export const HistoryStyles = () => <style href="grimoire-history" precedence="de
   .history-actions { display: flex; flex-shrink: 0; margin-left: auto; }
   .history-reminder .history-actions { margin-left: 0; }
   .history-shown-tokens { display: inline-flex; gap: 2px; margin-left: ${space.xs}px; vertical-align: middle; }
+  .history-shown-name { display: inline-block; margin-left: ${space.xs}px; padding: 0 ${space.sm}px; border-radius: 999px;
+    background-color: ${palette.accent}; color: ${palette.onAccent}; font-family: ${font.body.bold}; vertical-align: middle; }
   .history-vote-marked { display: flex; flex-shrink: 0; }
   .history-fact strong { font-family: ${font.body.bold}; font-weight: normal; }
   .history-vote { flex: 1; min-width: 0; }

@@ -1,10 +1,11 @@
+import { asCharacterId } from '../../content'
 import type { Event, Payload } from '../../engine'
 import { asEventId, reduce } from '../../engine'
 import { game, kill, nominate, vote } from '../../engine/testing/board'
 import type { Fact } from '../../store/chronicle'
 import { chronicleOf } from '../../store/chronicle'
 import { rewriteLog } from '../../store/rewrite'
-import { correction, deletion, editorOf } from './corrections'
+import { changesBoard, correction, deletion, editorOf } from './corrections'
 
 const table = () => game().seat('Ann', 'imp').seat('Bob', 'chef').seat('Cat', 'monk').seat('Dan', 'empath')
 const facts = (log: readonly Event[]): readonly Fact[] => chronicleOf(log, 'tb').chapters.flatMap(c => c.facts)
@@ -52,5 +53,22 @@ describe('History\'s corrections', () => {
     expect(append).toEqual([{ kind: 'markNomination', nomination: asEventId(log.length - 1), marked: true } as Payload])
     const told = facts([...log, { ...append![0]!, id: asEventId(log.length), audience: 'storyteller', manual: true } as Event])
     expect(told.filter(f => f.kind === 'nomination').map(f => f.kind === 'nomination' && f.marked)).toEqual([true, true])
+  })
+
+  test('a card shown is told again to another player, with what it showed', () => {
+    const { log, id } = table().night(1, [seat => ({ kind: 'showed', to: seat('Bob'), words: 'THIS PLAYER IS', characters: [asCharacterId('imp')], about: seat('Ann') })]).build()
+    const board = reduce('tb', log)
+    const line = fact(log, 'shown')
+    expect(editorOf(log, board, line)).toEqual({ kind: 'shown', to: id('Bob'), words: 'THIS PLAYER IS', characters: ['imp'], about: id('Ann') })
+    const { change } = correction(log, board, line, { kind: 'shown', to: id('Cat'), words: '', characters: [], named: id('Dan') })
+    const told = facts(rewriteLog('tb', log, change!)!.log).find(f => f.kind === 'shown')
+    expect(told).toMatchObject({ to: { name: 'Cat' }, named: { name: 'Dan' }, words: '', characters: [] })
+    expect(told && 'about' in told).toBe(false)
+  })
+
+  test('only a deletion that changes the board asks first', () => {
+    const { log } = table().night(1, [kill('Cat'), () => ({ kind: 'override', note: 'Asked about Bob' })]).build()
+    expect(changesBoard(log, deletion(log, fact(log, 'note'))!)).toBe(false)
+    expect(changesBoard(log, deletion(log, fact(log, 'dies'))!)).toBe(true)
   })
 })

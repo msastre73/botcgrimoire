@@ -85,5 +85,7 @@
   "marked": "표시됨",
   "shown": "{name}에게 카드를 보여 줌",
   "shownWords": "{name}에게 보여 줌: {words}",
-  "shownAbout": "{name}에게 {other}의 정체를 보여 줌:"
+  "shownAbout": "{name}에게 {other}의 정체를 보여 줌:",
+  "shownTo": "보여 준 대상",
+  "editCard": "카드 편집"
 }

@@ -12,7 +12,6 @@ import type { Size } from '../../ui/theme'
 import { useViewport } from '../../ui/Viewport'
 import { MenuItem, menuClass, menuFrame, menuStyles } from '../../ui/popover'
 import type { Point, SeatMenuPlace, SeatMenuRoom } from './seatMenu'
-import type { SeatMenuCard } from './show'
 
 export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anchor, place, width, t, onClose, onShowCard, onReminder, onCharacter, onAlignment, onNominate, onCallExile, onRemove, onRename, onLife, onGhostVote }: {
   readonly seatId: string // the seat whose token takes focus back when the menu closes
@@ -25,7 +24,7 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
   readonly width: number
   readonly t: Translate
   readonly onClose: () => void
-  readonly onShowCard?: (kind: SeatMenuCard) => void // set on a seat with a token, which a card about its player starts from
+  readonly onShowCard?: () => void // set on a seat with a token: the card for its player
   readonly onReminder?: () => void
   readonly onCharacter: () => void
   readonly onAlignment: () => void
@@ -41,11 +40,6 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
   const [renaming, setRenaming] = useState(false)
   const [draft, setDraft] = useState(name)
   const editing = useRef(false)
-  // Show a card turns the menu in place to the cards about this player, and focus follows.
-  const [cards, setCards] = useState(false)
-  const turned = useRef(false)
-  const showLabel = useRef('')
-  useLayoutEffect(() => { showLabel.current = t('board.show') })
   const saveName = () => {
     if (!editing.current) return
     editing.current = false
@@ -55,18 +49,10 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
   }
   const focusVisible = useFocusVisible()
   const reduced = useReducedMotion()
-  useLayoutEffect(() => {
-    if (!turned.current) { turned.current = true; return }
-    // Turned, the focus goes to Back; turned back, to Show a card, where the user came from.
-    const show = cards ? undefined : menu.current?.querySelector<HTMLElement>(`[role="button"][aria-label="${CSS.escape(showLabel.current)}"]`)
-    ;(show ?? menu.current?.querySelector<HTMLElement>('[role="button"]'))?.focus({ preventScroll: true })
-  }, [cards])
   // Placed from its measured size on every render, since renaming, a death or a wrapped
   // translation changes it, within the part of the band the screen shows, which a scrolled
-  // ring or a software keyboard cuts short. The cards turn it in place: shorter, it still fits
-  // where it was, so it does not jump away from the thumb.
+  // ring or a software keyboard cuts short.
   useLayoutEffect(() => {
-    if (cards) return
     const element = menu.current
     const parent = element?.offsetParent
     if (!element || !(parent instanceof HTMLElement)) return
@@ -118,7 +104,7 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
   }, [onClose])
   const actions: readonly { label: string; icon: IconName; run: () => void }[] = [
     // First: You are, the card shown to every player on the first night, is then three taps.
-    ...(onShowCard ? [{ label: t('board.show'), icon: 'show' as const, run: () => setCards(true) }] : []),
+    ...(onShowCard ? [{ label: t('board.show'), icon: 'show' as const, run: onShowCard }] : []),
     // The action a Storyteller repeats most, and the only way to it on touch.
     ...(onReminder ? [{ label: t('board.addReminder'), icon: 'add' as const, run: onReminder }] : []),
     // By day the next most repeated, and the only way to a nomination.
@@ -134,13 +120,7 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
 
   return <div ref={menu} role="group" aria-label={name} data-layer className={menuClass} style={{ ...menuFrame, position: 'absolute', width,
     maxHeight: Math.max(0, viewport.height - space.sm * 2), overflowY: 'auto', zIndex: 30 }}>
-    {cards && onShowCard ? <>
-      {row({ label: t('common.back'), icon: 'back', run: () => setCards(false) })}
-      {row({ label: t('board.youAre'), icon: 'show', run: () => onShowCard('youAre') })}
-      {row({ label: t('board.cardAnotherPlayer'), icon: 'player', run: () => onShowCard('another') })}
-      {row({ label: t('board.cardMore'), icon: 'more', run: () => onShowCard('more') })}
-    </> : <>
-      {renaming ? <TextInput autoFocus selectTextOnFocus value={draft} onChangeText={setDraft}
+    {renaming ? <TextInput autoFocus selectTextOnFocus value={draft} onChangeText={setDraft}
         maxLength={80} accessibilityLabel={t('board.playerName')} returnKeyType="done"
         onBlur={saveName} onSubmitEditing={saveName}
         onKeyPress={event => {
@@ -163,7 +143,6 @@ export const SeatContextMenu = ({ seatId, name, alignment, dead, ghostVote, anch
       {/* Removal sits apart from the toggles above it, since it asks before it acts. */}
       <View style={menuStyles.rule} />
       {row({ label: t('board.removeSeat'), icon: 'trash', run: onRemove })}
-    </>}
   </div>
 }
 

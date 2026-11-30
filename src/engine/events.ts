@@ -126,9 +126,9 @@ export type Payload =
   | { readonly kind: 'grant'; readonly seat: SeatId | 'storyteller'; readonly of: CharacterId; readonly source: SeatId | 'self' | 'storyteller' }
   | { readonly kind: 'revoke'; readonly grantedBy: EventId }
   | { readonly kind: 'override'; readonly note: string }
-  // What a player was shown on a card, recorded when the card closed: its words and tokens, and
-  // the player it was about when it said who another player is.
-  | { readonly kind: 'showed'; readonly to: SeatId; readonly words: string; readonly characters: readonly CharacterId[]; readonly about?: SeatId }
+  // What a player was shown on a card, recorded when the card closed: its words and tokens, the
+  // side it tinted them, the player This player is named and a player's name token.
+  | { readonly kind: 'showed'; readonly to: SeatId; readonly words: string; readonly characters: readonly CharacterId[]; readonly about?: SeatId; readonly named?: SeatId; readonly alignment?: Alignment }
   // History's own mark on a vote, which changes no board field: the vote marked or not as the
   // Storyteller tells it, whoever stands on the block.
   | { readonly kind: 'markNomination'; readonly nomination: EventId; readonly marked: boolean }

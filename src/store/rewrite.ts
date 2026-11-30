@@ -29,11 +29,10 @@ const payloadOf = (e: Event): Payload => {
   return payload as Payload
 }
 
-// The new log, and where each kept edit went, or nothing when the result would not reduce.
-export const rewriteLog = (script: Script, log: readonly Event[], change: LogChange):
-  { readonly log: readonly Event[]; readonly moved: ReadonlyMap<EventId, EventId> } | undefined => {
-  const gone = new Set(change.remove ?? [])
-  // A removal takes every edit that names a removed one, and those that name them in turn.
+// The edits a removal takes: those named, every edit that names one of them, and those that name
+// them in turn.
+export const removedBy = (log: readonly Event[], remove: readonly EventId[]): ReadonlySet<EventId> => {
+  const gone = new Set(remove)
   for (let grew = true; grew;) {
     grew = false
     for (const e of log) {
@@ -41,6 +40,13 @@ export const rewriteLog = (script: Script, log: readonly Event[], change: LogCha
       if (!gone.has(e.id) && target !== undefined && gone.has(target)) { gone.add(e.id); grew = true }
     }
   }
+  return gone
+}
+
+// The new log, and where each kept edit went, or nothing when the result would not reduce.
+export const rewriteLog = (script: Script, log: readonly Event[], change: LogChange):
+  { readonly log: readonly Event[]; readonly moved: ReadonlyMap<EventId, EventId> } | undefined => {
+  const gone = removedBy(log, change.remove ?? [])
   type Entry = { readonly payload: Payload; readonly from?: Event; readonly anchor: Event }
   const entries: Entry[] = []
   for (const e of log) {

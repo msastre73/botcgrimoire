@@ -210,7 +210,8 @@ const validate = (raw: Record<string, unknown>): SavedGame => {
       typeof e.note !== 'string' || e.note.trim() === '')) fail(`event ${i} note`)
     if (e.kind === 'placeToken' && (typeof e.seat !== 'string' || e.seat === '' || e.seat === 'storyteller')) fail(`event ${i} reminder seat`)
     if (e.kind === 'showed' && (typeof e.to !== 'string' || e.to === '' || typeof e.words !== 'string' || !Array.isArray(e.characters) ||
-      !e.characters.every((id: unknown) => typeof id === 'string' && id !== '') || (e.about !== undefined && (typeof e.about !== 'string' || e.about === '')))) fail(`event ${i} shown card`)
+      !e.characters.every((id: unknown) => typeof id === 'string' && id !== '') || [e.about, e.named].some((seat: unknown) => seat !== undefined && (typeof seat !== 'string' || seat === '')) ||
+      (e.alignment !== undefined && e.alignment !== 'good' && e.alignment !== 'evil'))) fail(`event ${i} shown card`)
     if (e.kind === 'markNomination' && (!Number.isInteger(e.nomination) || Number(e.nomination) < 0 || Number(e.nomination) >= i || typeof e.marked !== 'boolean')) fail(`event ${i} history mark`)
     if (e.recordedAt !== undefined &&
       (typeof e.recordedAt !== 'number' || !Number.isFinite(e.recordedAt) || e.recordedAt < 0)) fail(`event ${i} timestamp`)

@@ -85,5 +85,7 @@
   "marked": "ทำเครื่องหมายแล้ว",
   "shown": "{name} ได้ดูการ์ด",
   "shownWords": "{name} ได้ดู: {words}",
-  "shownAbout": "{name} ได้รู้ว่า {other} คือ"
+  "shownAbout": "{name} ได้รู้ว่า {other} คือ",
+  "shownTo": "แสดงให้",
+  "editCard": "แก้ไขการ์ด"
 }

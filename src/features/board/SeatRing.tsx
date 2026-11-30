@@ -394,7 +394,7 @@ export const SeatRing = memo(function SeatRing({ seats, band: viewport, geometry
           place={(menu, room) => placeSeatMenu({ at: contextAt, size, centre, room, menu, controls: obstacles, others: positions.filter((_, i) => i !== contextIndex && i < seats.length) })}
           onClose={closeContext} onCharacter={() => openSeatAction('character')}
           {...(showCards && e.board && believed(e.board, contextPlayer.id) !== undefined
-            ? { onShowCard: kind => { closeContext(); openSeat(kind, contextPlayer.id) } } : {})}
+            ? { onShowCard: () => { closeContext(); openSeat(contextPlayer.id) } } : {})}
           {...(onAddReminder ? { onReminder: () => { closeContext(); onAddReminder(contextPlayer.id) } } : {})}
           onRemove={() => openSeatAction('remove')}
           onRename={name => e.append(edits.renameSeat(contextPlayer.id, name))}

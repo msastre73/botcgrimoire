@@ -87,5 +87,7 @@
   "marked": "Merket",
   "shown": "{name} ble vist et kort",
   "shownWords": "{name} ble vist: {words}",
-  "shownAbout": "{name} ble vist at {other} er"
+  "shownAbout": "{name} ble vist at {other} er",
+  "shownTo": "Vist til",
+  "editCard": "Rediger kortet"
 }

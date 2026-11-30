@@ -1,7 +1,7 @@
 import type { SeatId } from '../../engine'
 import { game, info, token } from '../../engine/testing/board'
 import { bluffsOf } from '../../store/bluffs'
-import { believed, seatCard, seatStart } from './show'
+import { believed, cardSeats, seatCard, seatStart } from './show'
 
 // Uppercase ids verify that card names come from the supplied locale lookup.
 const name = (id: string) => id.toUpperCase()
@@ -28,15 +28,15 @@ describe('a card from a seat', () => {
 
   test('THIS PLAYER IS names the player under the token and keeps it in its team colours, never the seat side', () => {
     const { g, id } = table().build()
-    expect(seatCard(g, 'thisPlayerIs', id('Ann'), 'This player is', name)).toEqual({ words: 'This player is', characters: printed('imp'), caption: 'Ann' })
+    expect(seatCard(g, 'thisPlayerIs', id('Ann'), 'This player is', name)).toEqual({ words: 'This player is', characters: printed('imp'), about: { id: id('Ann'), name: 'Ann' } })
     // A Nightwatchman who has turned evil wakes their target: red would give the side away.
     const turned = game().seat('Nat', 'nightwatchman', { alignment: 'evil' }).build()
-    expect(seatCard(turned.g, 'thisPlayerIs', turned.id('Nat'), 'w', name)).toEqual({ words: 'w', characters: printed('nightwatchman'), caption: 'Nat' })
+    expect(seatCard(turned.g, 'thisPlayerIs', turned.id('Nat'), 'w', name)).toEqual({ words: 'w', characters: printed('nightwatchman'), about: { id: turned.id('Nat'), name: 'Nat' } })
   })
 
   test('THIS PLAYER IS comes up without a token on a disguised seat, for the Storyteller to type', () => {
     const { g, id } = table().build()
-    expect(seatCard(g, 'thisPlayerIs', id('Cat'), 'w', name)).toEqual({ words: 'w', characters: [], caption: 'Cat' })
+    expect(seatCard(g, 'thisPlayerIs', id('Cat'), 'w', name)).toEqual({ words: 'w', characters: [], about: { id: id('Cat'), name: 'Cat' } })
   })
 
   test('YOU ARE starts from what the player believes, THIS PLAYER IS from the seat unless it is disguised', () => {
@@ -72,5 +72,13 @@ describe('a card from a seat', () => {
     expect(seatCard(g, 'youAre', 'nobody' as SeatId, 'w', name)).toBeUndefined()
     expect(seatCard(g, 'youAre', id('Empty'), 'w', name)).toBeUndefined()
     expect(seatCard(g, 'thisPlayerIs', id('Empty'), 'w', name)).toBeUndefined()
+  })
+
+  test('the players a card can name leave out its player, and a disguised seat starts with no token', () => {
+    const { g, id } = table().build()
+    const seats = cardSeats(g, name, id('Ann'))
+    expect(seats.map((seat) => seat.name)).toEqual(['Bob', 'Cat', 'Dan'])
+    expect(seats.find((seat) => seat.name === 'Bob')).toEqual({ id: id('Bob'), name: 'Bob', token: 'poisoner', start: printed('poisoner') })
+    expect(seats.find((seat) => seat.name === 'Cat')?.start).toEqual([])
   })
 })

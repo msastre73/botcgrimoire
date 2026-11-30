@@ -1,19 +1,23 @@
 import { useMemo, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 
-import { gameText, scriptCharacters } from '../../content'
+import { asCharacterId, gameText, scriptCharacters } from '../../content'
 import type { SeatId } from '../../engine'
 import { useStore } from '../../store'
 import type { Chapter } from '../../store/chronicle'
-import { Button, IconButton } from '../../ui/Button'
+import { useBoardInteraction } from '../../ui/BoardInteraction'
+import { Button, IconButton, focusStyle, isFocused } from '../../ui/Button'
+import { CharacterIcon } from '../../ui/CharacterIcon'
+import { useFocusVisible } from '../../ui/focus'
+import { NameToken } from '../../ui/NameToken'
 import { Confirm } from '../../ui/Confirm'
 import { Field } from '../../ui/Field'
 import { Sheet } from '../../ui/Sheet'
-import { palette, space, type } from '../../ui/theme'
+import { border, palette, radius, space, type } from '../../ui/theme'
 import type { Line } from './GameChronicle'
 import { Chapters } from './GameChronicle'
-import type { Edited, Editor } from './corrections'
-import { correction, deletion, editorOf } from './corrections'
+import type { Edited, Editor, ShownCard } from './corrections'
+import { changesBoard, correction, deletion, editorOf } from './corrections'
 import { HistoryOrderMenu } from './HistoryOrder'
 import { HistoryStyles } from './HistoryStyles'
 
@@ -44,7 +48,9 @@ export const GameLog = ({ visible, chapters, onClose }: {
     const removable = deletion(log, line)
     return <span className="history-actions">
       {editor ? <IconButton icon="edit" label={t('history.editLine')} surface="paper" quiet onPress={() => setEditing({ line, editor })} /> : null}
-      {removable ? <IconButton icon="trash" label={t('history.deleteLine')} surface="paper" quiet onPress={() => setDeleting(line)} /> : null}
+      {/* Taking back what History alone tells needs no question: the game stays as it is. */}
+      {removable ? <IconButton icon="trash" label={t('history.deleteLine')} surface="paper" quiet
+        onPress={() => changesBoard(log, removable) ? setDeleting(line) : rewrite(removable)} /> : null}
     </span>
   }
   const save = (edited: Edited) => {
@@ -56,7 +62,7 @@ export const GameLog = ({ visible, chapters, onClose }: {
   }
 
   return (
-    <Sheet visible={visible} title={editing ? t('history.editLine') : t('common.history')} onClose={() => { setEditing(undefined); onClose() }}
+    <Sheet visible={visible} width={560} title={editing ? t('history.editLine') : t('common.history')} onClose={() => { setEditing(undefined); onClose() }}
       closeLabel={t('common.close')} {...(editing ? { onBack: () => setEditing(undefined), backLabel: t('common.back') } : {})}
       {...(!editing ? { right: <HistoryOrderMenu t={t} order={order} onOrder={historyOrder => setSettings({ historyOrder })} /> } : {})}>
       <HistoryStyles />
@@ -94,6 +100,8 @@ const EditLine = ({ editor, onSave }: { readonly editor: Editor; readonly onSave
   const [text, setText] = useState(editor.kind === 'text' ? editor.current : '')
   const [hands, setHands] = useState<readonly SeatId[]>(editor.kind === 'votes' ? editor.hands : [])
   const [marked, setMarked] = useState(editor.kind === 'votes' && editor.marked)
+  const [shown, setShown] = useState<ShownCard | undefined>(editor.kind === 'shown' ? editor : undefined)
+  const interaction = useBoardInteraction()
   if (!board) return null
   const seats = board.seats
   switch (editor.kind) {
@@ -133,10 +141,59 @@ const EditLine = ({ editor, onSave }: { readonly editor: Editor; readonly onSave
           variant={marked ? 'primary' : 'secondary'} onPress={() => setMarked(!marked)} />
         <Button label={t('common.save')} variant="primary" surface="paper" onPress={() => onSave({ kind: 'votes', hands, marked })} />
       </View>
+    case 'shown': {
+      if (!shown) return null
+      const text = gameText(settings.locale)
+      const player = (id: SeatId | undefined) => {
+        const seat = id === undefined ? undefined : seats.find(each => each.id === id)
+        return seat ? { id: seat.id, name: seat.name } : undefined
+      }
+      const about = player(shown.about)
+      const named = player(shown.named)
+      // The card itself comes up to be changed, as it was shown, and comes back here on closing.
+      const open = () => interaction.showCard({
+        words: shown.words, characters: shown.characters.map(id => ({ id, name: text.role(id).name })), to: shown.to,
+        ...(shown.alignment ? { tint: shown.alignment } : {}), ...(about ? { about } : {}), ...(named ? { named } : {}),
+        onClose: card => setShown({
+          kind: 'shown', to: shown.to, words: card.words.trim(), characters: card.characters.map(c => asCharacterId(c.id)),
+          ...(card.tint ? { alignment: card.tint } : {}), ...(card.about ? { about: card.about.id as SeatId } : {}),
+          ...(card.named ? { named: card.named.id as SeatId } : {}),
+        }),
+      })
+      return <View style={styles.body}>
+        <Text style={styles.prompt}>{t('history.shownTo')}</Text>
+        <View style={styles.wrap}>{seats.map(seat => <Button key={seat.id} label={seat.name} surface="paper"
+          variant={seat.id === shown.to ? 'primary' : 'secondary'} onPress={() => setShown({ ...shown, to: seat.id })} />)}</View>
+        <CardPreview label={t('history.editCard')} words={shown.words} characters={shown.characters} about={about?.name} named={named?.name} onPress={open} />
+        <Button label={t('common.save')} variant="primary" surface="paper" onPress={() => onSave(shown)} />
+      </View>
+    }
   }
 }
 
+// The card as shown, small, on the felt it is shown on: a tap brings it up to be changed.
+const CardPreview = ({ label, words, characters, about, named, onPress }: {
+  readonly label: string; readonly words: string; readonly characters: readonly string[]
+  readonly about?: string | undefined; readonly named?: string | undefined; readonly onPress: () => void
+}) => {
+  const focusVisible = useFocusVisible()
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+    style={state => [styles.card, focusStyle(palette, isFocused(state) && focusVisible)]}>
+    {words ? <Text style={[type.display.title, styles.cardText]}>{words}</Text> : null}
+    {characters.length || named ? <View style={styles.cardTokens}>
+      {named ? <NameToken name={named} size={48} /> : null}
+      {characters.map((id, k) => <CharacterIcon key={k} id={id} size={48} />)}
+    </View> : null}
+    {about ? <Text style={[type.display.title, styles.cardText]}>{about}</Text> : null}
+    <Text style={[type.text.small, styles.cardText, { color: palette.muted }]}>{label}</Text>
+  </Pressable>
+}
+
 const styles = StyleSheet.create({
+  card: { alignItems: 'center', gap: space.sm, padding: space.lg, borderRadius: radius.control, backgroundColor: palette.felt,
+    borderWidth: border, borderColor: palette.accent },
+  cardText: { color: palette.text, textAlign: 'center' },
+  cardTokens: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.sm },
   body: { gap: space.md },
   note: { gap: space.sm },
   row: { flexDirection: 'row', justifyContent: 'flex-end', gap: space.sm },

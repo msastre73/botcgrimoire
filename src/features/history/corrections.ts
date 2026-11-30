@@ -6,6 +6,7 @@ import type { Alignment, CharacterId } from '../../content'
 import type { Event, EventId, Grimoire, Payload, SeatId } from '../../engine'
 import { today } from '../../engine'
 import type { LogChange } from '../../store/rewrite'
+import { removedBy } from '../../store/rewrite'
 import type { Line } from './GameChronicle'
 
 export type Editor =
@@ -14,6 +15,18 @@ export type Editor =
   | { readonly kind: 'alignment'; readonly current: Alignment }
   | { readonly kind: 'text'; readonly current: string }
   | { readonly kind: 'votes'; readonly hands: readonly SeatId[]; readonly marked: boolean }
+  | ShownCard
+
+// A card shown, as History tells it again: whom it went to and everything it showed.
+export interface ShownCard {
+  readonly kind: 'shown'
+  readonly to: SeatId
+  readonly words: string
+  readonly characters: readonly CharacterId[]
+  readonly about?: SeatId
+  readonly named?: SeatId
+  readonly alignment?: Alignment
+}
 
 export type Edited =
   | { readonly kind: 'player'; readonly seat: SeatId }
@@ -21,6 +34,7 @@ export type Edited =
   | { readonly kind: 'alignment'; readonly alignment: Alignment }
   | { readonly kind: 'text'; readonly text: string }
   | { readonly kind: 'votes'; readonly hands: readonly SeatId[]; readonly marked: boolean }
+  | ShownCard
 
 // The edits a line stands for: one for most, an execution with its death for that line, and for
 // a vote the nomination, whose hands and totals go with it, and the actions that confirmed it.
@@ -40,6 +54,13 @@ export const deletion = (log: readonly Event[], line: Line): LogChange | undefin
   return remove.length > 0 ? { remove } : undefined
 }
 
+// Edits that change no board field: taking them back changes only what History tells.
+const toldOnly = new Set<Event['kind']>(['override', 'showed', 'markNomination'])
+
+// Whether a deletion changes the game itself, which is worth a question first.
+export const changesBoard = (log: readonly Event[], change: LogChange): boolean =>
+  [...removedBy(log, change.remove ?? [])].some(id => { const e = log[id]; return !!e && !toldOnly.has(e.kind) })
+
 const seatOf = (e: Payload | undefined): SeatId | undefined =>
   e && 'seat' in e && typeof e.seat === 'string' && e.seat !== 'storyteller' ? e.seat as SeatId : undefined
 
@@ -55,7 +76,13 @@ export const editorOf = (log: readonly Event[], board: Grimoire, line: Line): Ed
       return { kind: 'votes', hands: votes, marked: fact.marked }
     }
     case 'note': return { kind: 'text', current: fact.text }
-    case 'shown': return { kind: 'text', current: fact.words }
+    case 'shown': {
+      const e = log[fact.edit]
+      return e?.kind === 'showed' ? {
+        kind: 'shown', to: e.to, words: e.words, characters: e.characters, ...(e.about ? { about: e.about } : {}),
+        ...(e.named ? { named: e.named } : {}), ...(e.alignment ? { alignment: e.alignment } : {}),
+      } : undefined
+    }
     case 'joins': {
       const e = fact.edit === undefined ? undefined : log[fact.edit]
       return e?.kind === 'addSeat' ? { kind: 'text', current: e.name } : undefined
@@ -126,9 +153,13 @@ export const correction = (log: readonly Event[], board: Grimoire, line: Line, e
     return { ...(changed ? { change: { remove, after, replace } } : {}), ...(append.length ? { append } : {}) }
   }
   switch (edited.kind) {
+    case 'shown': {
+      const { kind: _kind, ...card } = edited
+      if (fact.kind === 'shown') edit(fact.edit, e => e.kind === 'showed' ? { kind: 'showed', ...card } : undefined)
+      break
+    }
     case 'text':
       if (fact.kind === 'note') edit(fact.edit, () => ({ kind: 'override', note: edited.text }))
-      if (fact.kind === 'shown') edit(fact.edit, e => e.kind === 'showed' ? { ...strip(e), words: edited.text } as Payload : undefined)
       if (fact.kind === 'joins') edit(fact.edit, e => e.kind === 'addSeat' ? { ...strip(e), name: edited.text } as Payload : undefined)
       break
     case 'character':

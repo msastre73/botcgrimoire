@@ -126,8 +126,7 @@
     "other": "{count} screens connected"
   },
   "disconnectScreens": "Disconnect screens",
-  "cardAnotherPlayer": "Another player",
-  "cardMore": "More",
-  "pickToShow": "Select the player to show to {name}",
-  "showWhoIs": "Show {to} who {name} is"
+  "cardPlayerName": "Player name",
+  "choosePlayer": "Choose a player",
+  "changePlayer": "Change the player"
 }

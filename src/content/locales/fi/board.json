@@ -126,8 +126,7 @@
     "other": "{count} näyttöä yhdistetty"
   },
   "disconnectScreens": "Katkaise näytöt",
-  "cardAnotherPlayer": "Toinen pelaaja",
-  "cardMore": "Lisää",
-  "pickToShow": "Valitse pelaaja, jonka näytät pelaajalle {name}",
-  "showWhoIs": "Näytä pelaajalle {to}, kuka {name} on"
+  "cardPlayerName": "Pelaajan nimi",
+  "choosePlayer": "Valitse pelaaja",
+  "changePlayer": "Vaihda pelaaja"
 }

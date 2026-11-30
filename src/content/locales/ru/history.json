@@ -91,5 +91,7 @@
   "marked": "Отмечен",
   "shown": "Игроку {name} показали карту",
   "shownWords": "Игроку {name} показали: {words}",
-  "shownAbout": "Игроку {name} показали, кто такой {other}:"
+  "shownAbout": "Игроку {name} показали, кто такой {other}:",
+  "shownTo": "Кому показана",
+  "editCard": "Изменить карту"
 }

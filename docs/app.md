@@ -154,10 +154,12 @@ tokens, so the tokens alone, which the night sheet asks for more often than any 
 card with no words. A tap on the felt, or on the keyboard that is up, puts the keyboards away
 before the device is turned to the player. The cross closes the card on a tap.
 
-Show a card, in More, opens the card blank, with neither keyboard up, so everything it offers is in view.
-While it is empty and at rest it offers first the answers a night asks for most after tokens, each
-one tap: Yes and No, then the counts 0 to 5. A larger number is typed. Under them it offers, one
-line each, the official phrases in the order a first night uses them, This is the Demon, These are
+Show a card, in More or in a seat's menu, opens the card blank, with neither keyboard up, so
+everything it offers is in view. From a seat it is the card for that seat's player. While it is
+empty and at rest it offers first the answers a night asks for most after tokens, each one tap:
+Yes and No, then the counts 0 to 5. A larger number is typed. Under them it offers, one line each,
+the cards about a player: You are, only on a seat's card and for its player, then This player is
+and Player name. Then come the official phrases in the order a first night uses them, This is the Demon, These are
 your Minions, These characters are not in play and This character selected you, then the script's
 own character cards ([Content](content.md#homebrew-characters)). Picking one only writes the card,
 in capitals for a word or an official phrase as the printed info tokens are, and it can still be
@@ -166,11 +168,11 @@ selected you brings up the token keys, since it is about a character. Nothing is
 card to the next. The prompt to write shows only on the empty card at rest and while the letters
 are up, so a card of tokens alone never shows it to the player.
 
-A seat's menu, under Show a card, offers You are, Another player and More, each a card for that
-seat's player. Another player puts the ring in a pick, with the prompt to choose whom to show
-them, and the seat tapped opens This player is with that seat's name and token. More opens the
-blank card. Each opens the same card with its words and token written, and what makes each safe
-there, the side You are tells and the name under This player is.
+This player is and Player name first list the other players, each behind the token on their seat,
+which only the Storyteller sees there. The player chosen writes This player is with their token and
+their name under it, or puts their name on a brass token of its own, which belongs to no team. A
+tap on that name, or on the name token, chooses another player and leaves the token alone, and a
+tap on the token brings up the keys, so each half changes on its own.
 
 Only You are tells a side, as the official app sends one with a thumb. It starts from the
 character its player believes and shows the side they believe, read from the board, so a side
@@ -184,9 +186,9 @@ The Storyteller can change any card's words and characters, since a poisoned pla
 something false. The keys are the whole script, since a Lunatic may be shown any good characters.
 Changing the not-in-play card changes only what this card shows, never the saved bluffs. A card's
 tokens leave out the night and reminder marks, as the setup reveal does. A card opened from a seat
-is recorded when it closes, as it last read, with the player it went to and, for Another player,
-the player it was about, so History tells what each player was shown. A card opened from More
-went to nobody in particular and records nothing, nor does a card closed empty.
+is recorded when it closes, as it last read, with the player it went to and the players it named,
+so History tells what each player was shown. A card opened from More went to nobody in particular
+and records nothing, nor does a card closed empty.
 
 The character and night references open from the board's edge. Whether they are open is a
 display choice, never a game event ([UI](ui.md#the-board)). The character reference opens on the
@@ -313,7 +315,10 @@ where it happened rather than appending one ([Store](store.md#history-correction
 to another player leaves the first alive, deleting a nomination takes its hands with it, and a
 vote's hands can be changed and its result marked or unmarked. Marking a vote of today while
 nobody is marked puts its nominee on the block; with someone marked already, or for an earlier
-day, the mark is History's alone. A note written there is recorded in the phase being played. So who voted
+day, the mark is History's alone. A shown card can go to another player, and a tap on it brings
+the card up to change, as it was shown. Deleting asks first only where the board changes with it:
+a note, a shown card or a vote's mark is taken back at once. A note written there is recorded in
+the phase being played. So who voted
 yesterday is two taps away without leaving the game or showing a past board to mistake for the
 live one. Until something is recorded there is nothing to open. Deleting a game asks first and is
 permanent ([Store](store.md#where-it-lives)). Replay never changes the saved log

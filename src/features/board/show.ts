@@ -6,12 +6,11 @@
 import type { CharacterId } from '../../content'
 import type { Grimoire, SeatId } from '../../engine'
 import { markedCharacters, playerIdentity, seatById } from '../../engine'
-import type { CardSpec } from '../../ui/BoardInteraction'
+import type { WrittenCard } from '../../ui/BoardInteraction'
+import type { CardSeat } from './Card'
 
 // The two cards about one player, which start from that player's seat.
 export type SeatCard = 'youAre' | 'thisPlayerIs'
-// What a seat's menu shows its player: You are, who another player is, or any card at all.
-export type SeatMenuCard = 'youAre' | 'another' | 'more'
 
 // The info tokens the night sheet names that are about no seat, offered as phrases on the blank
 // card in the order a first night uses them.
@@ -36,12 +35,23 @@ export const seatStart = (g: Grimoire, kind: SeatCard, seat: SeatId): readonly C
 // A seat's card as it comes up: the words, the token it starts from, and what keeps it safe
 // there, the side You are tells or the name under This player is. Nothing comes back for a seat
 // without a token.
-export const seatCard = (g: Grimoire, kind: SeatCard, seat: SeatId, words: string, name: (id: CharacterId) => string): CardSpec | undefined => {
+export const seatCard = (g: Grimoire, kind: SeatCard, seat: SeatId, words: string, name: (id: CharacterId) => string): WrittenCard | undefined => {
   const identity = playerIdentity(g, seat)
   const record = seatById(g, seat)
   if (!identity || !record) return undefined
   const characters = seatStart(g, kind, seat).map((id) => ({ id, name: name(id) }))
   // This player is tells a character, never a side: an evil Nightwatchman shown in red would
   // give their alignment away to the player they woke.
-  return kind === 'youAre' ? { words, characters, tint: identity.alignment } : { words, characters, caption: record.name }
+  return kind === 'youAre' ? { words, characters, tint: identity.alignment } : { words, characters, about: { id: seat, name: record.name } }
 }
+
+// The players a card can name, in seat order, each with the token on their seat and where This
+// player is starts for them. The player the card is shown to is left out.
+export const cardSeats = (g: Grimoire, name: (id: CharacterId) => string, to?: SeatId): readonly CardSeat[] =>
+  g.seats.filter((seat) => seat.id !== to).map((seat) => {
+    const token = playerIdentity(g, seat.id) ? seat.character : undefined
+    return {
+      id: seat.id, name: seat.name, ...(token ? { token } : {}),
+      start: seatStart(g, 'thisPlayerIs', seat.id).map((id) => ({ id, name: name(id) })),
+    }
+  })

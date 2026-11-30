@@ -37,6 +37,7 @@ interface Sentence {
   readonly names: readonly string[] // set in bold
   readonly icon: Player | IconName
   readonly tokens?: readonly CharacterId[] // a shown card's tokens, after its words
+  readonly named?: string // a shown card's name token, after those
 }
 
 // The sentence split around the names it mentions, longest name first so "Ann" never cuts "Anna".
@@ -97,10 +98,11 @@ const lineOf = (fact: Exclude<Told, Nomination>, locale: Locale, t: Translate): 
       return { text: fact.text, names: [], icon: 'edit' }
     case 'shown': {
       const words = fact.words.trim()
+      const named = fact.named ? { named: name(fact.named) } : {}
       if (fact.about) return { text: t('history.shownAbout', { name: name(fact.to), other: name(fact.about) }), names: [name(fact.to), name(fact.about)],
-        icon: 'show', tokens: fact.characters }
+        icon: 'show', tokens: fact.characters, ...named }
       return { text: words ? t('history.shownWords', { name: name(fact.to), words }) : t('history.shown', { name: name(fact.to) }),
-        names: [name(fact.to)], icon: 'show', tokens: fact.characters }
+        names: [name(fact.to)], icon: 'show', tokens: fact.characters, ...named }
     }
   }
 }
@@ -253,6 +255,7 @@ export const Chapters = ({ chapters, ending, locale, t, factsOrder = 'earliest',
                 <span className="history-fact-text"><Bold text={line.text} names={line.names} />
                   {line.tokens?.length ? <span className="history-shown-tokens">{line.tokens.map((id, k) =>
                     <span key={k} title={gameText(locale).role(id as CharacterId).name}><CharacterIcon id={id} size={20} lazy /></span>)}</span> : null}
+                  {line.named ? <span className="history-shown-name">{line.named}</span> : null}
                 </span>
                 {actions?.({ kind: 'fact', fact })}
               </li>
