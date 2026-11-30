@@ -128,5 +128,6 @@
   "disconnectScreens": "Disconnect screens",
   "cardPlayerName": "Player name",
   "choosePlayer": "Choose a player",
-  "changePlayer": "Change the player"
+  "changePlayer": "Change the player",
+  "notePlayers": "Players"
 }

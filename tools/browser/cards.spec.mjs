@@ -75,7 +75,7 @@ test('This player is lists the players with their tokens, and either half can be
   await card.getByRole('list', { name: 'Choose a player', exact: true }).getByRole('button', { name: other, exact: true }).click()
   await expect(card.getByRole('button', { name: `Change the player, ${other}`, exact: true })).toBeVisible()
   await expect(printed(card)).toHaveText(['IMP'])
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(card).toBeHidden()
   await page.getByRole('button', { name: 'History', exact: true }).click()
   await expect(page.getByRole('dialog', { name: 'History', exact: true })).toContainText(`${to} was shown that ${other} is`)
@@ -194,8 +194,8 @@ test('a tap on the felt or on the keyboard that is up puts it away, and the card
   await expect(tokensSwitch(card)).not.toBeChecked()
   await expect(card.getByRole('button', { name: 'Chef', exact: true })).toHaveCount(0)
   await expect(printed(card)).toHaveText(['CHEF'])
-  // Nothing else changes: no second state, and the card's two controls stay.
-  await expect(card.getByRole('button', { name: 'Close', exact: true })).toBeVisible()
+  // Nothing else changes: no second state, and the card's controls stay.
+  await expect(card.getByRole('button', { name: 'Done', exact: true })).toBeVisible()
   await expect(keyboard(card)).toBeVisible()
 
   await tokensSwitch(card).check()
@@ -213,11 +213,11 @@ test('a tap on the felt or on the keyboard that is up puts it away, and the card
   await expect(printed(card)).toHaveText(['CHEF'])
 })
 
-test('the card leaves on its cross', async ({ page }) => {
+test('a written card leaves on its tick', async ({ page }) => {
   await openBoard(page)
   const card = await openTokens(page)
   await card.getByRole('button', { name: 'Chef', exact: true }).click()
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(card).toBeHidden()
   // Nothing is kept from one card to the next.
   await openBlank(page)
@@ -332,7 +332,7 @@ test('the not-in-play phrase with no bluffs saved opens the tray\'s drawer, so t
   await expect(field(card)).toHaveValue('THESE CHARACTERS ARE NOT IN PLAY')
   await expect(printed(card)).toHaveCount(3)
   const shown = await printed(card).allTextContents()
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(card).toBeHidden()
   const saved = (await trayNames(tray)).map(label => label.replace('Bluff: ', '').toUpperCase())
   expect(saved).toHaveLength(3)
@@ -399,7 +399,7 @@ test('the not-in-play phrase writes the saved bluffs, and changing the card save
   await tokenBlock(card).click()
   await card.getByRole('button', { name: bluffs[2], exact: true }).click()
   await expect(printed(card)).toHaveCount(2)
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(card).toBeHidden()
   expect(await trayNames(tray)).toEqual(before)
 })
@@ -414,7 +414,7 @@ test('the bluffs drawer shows the set on screen and saves it, so the tray holds 
 
   const card = theCard(page)
   await expect(printed(card)).toHaveCount(3)
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(card).toBeHidden()
   await expect(tray.getByRole('button', { name: /^Bluff: / })).toHaveCount(3)
 })
@@ -437,7 +437,7 @@ test('a yes, a no and a small count are each one tap on the empty card', async (
   await expect(card.getByRole('button', { name: 'Yes', exact: true })).toHaveCount(0)
   for (const radio of [lettersSwitch(card), tokensSwitch(card)]) await expect(radio).not.toBeChecked()
   // A word is written in capitals, as a phrase is.
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await openBlank(page)
   await card.getByRole('button', { name: 'No', exact: true }).click()
   await expect(field(card)).toHaveValue('NO')
@@ -572,3 +572,34 @@ for (const [name, ids, players] of [['Tiny', ['washerwoman', 'empath', 'monk', '
     await expect(tokenBlock(card).getByText(new RegExp(`^${last.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'))).toBeVisible()
   })
 }
+
+test('the arrow takes a written card back to what the blank card offers, and the cross leaves from there', async ({ page }) => {
+  await openBoard(page)
+  const card = await openBlank(page)
+  await card.getByRole('button', { name: 'This is the Demon', exact: true }).click()
+  await expect(card.getByRole('button', { name: 'Close', exact: true })).toHaveCount(0)
+  await card.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(field(card)).toHaveValue('')
+  await expect(card.getByRole('button', { name: 'These are your Minions', exact: true })).toBeVisible()
+  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await expect(card).toBeHidden()
+})
+
+test('the players keyboard names a player on a token of their own, or under the tokens', async ({ page }) => {
+  await openBoard(page)
+  const card = await openBlank(page)
+  const players = keyboard(card).getByRole('radio', { name: 'Players', exact: true })
+  await players.check()
+  await card.getByRole('list', { name: 'Choose a player', exact: true }).getByRole('button', { name: 'Seat 2', exact: true }).click()
+  await expect(card.getByRole('button', { name: 'Change the player, Seat 2', exact: true })).toContainText('SEAT 2')
+  await expect(printed(card)).toHaveCount(0)
+
+  await card.getByRole('button', { name: 'Back', exact: true }).click()
+  await tokensSwitch(card).check()
+  await card.getByRole('button', { name: 'Chef', exact: true }).click()
+  await players.check()
+  await card.getByRole('list', { name: 'Choose a player', exact: true }).getByRole('button', { name: 'Seat 3', exact: true }).click()
+  await expect(printed(card)).toHaveText(['CHEF'])
+  await expect(card.getByRole('button', { name: 'Change the player, Seat 3', exact: true })).toHaveText('Seat 3')
+})
+

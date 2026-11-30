@@ -128,5 +128,6 @@
   "disconnectScreens": "Katkaise näytöt",
   "cardPlayerName": "Pelaajan nimi",
   "choosePlayer": "Valitse pelaaja",
-  "changePlayer": "Vaihda pelaaja"
+  "changePlayer": "Vaihda pelaaja",
+  "notePlayers": "Pelaajat"
 }

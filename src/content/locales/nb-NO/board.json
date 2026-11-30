@@ -128,5 +128,6 @@
   "disconnectScreens": "Koble fra skjermer",
   "cardPlayerName": "Spillernavn",
   "choosePlayer": "Velg en spiller",
-  "changePlayer": "Bytt spiller"
+  "changePlayer": "Bytt spiller",
+  "notePlayers": "Spillere"
 }

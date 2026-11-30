@@ -98,7 +98,7 @@ test('History tells a shown card to another player and changes the card', async 
   await page.getByRole('group', { name: 'Seat 1', exact: true }).getByRole('button', { name: 'Show a card', exact: true }).click()
   const card = page.getByRole('dialog', { name: 'Show a card' })
   await card.getByRole('button', { name: 'Yes', exact: true }).click()
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
 
   const log = page.getByRole('dialog', { name: 'History', exact: true })
   await button(page, 'History').click()
@@ -108,7 +108,7 @@ test('History tells a shown card to another player and changes the card', async 
   await editor.getByRole('button', { name: 'Seat 2', exact: true }).click()
   await editor.getByRole('button', { name: 'Edit the card', exact: true }).click()
   await card.getByRole('textbox', { name: 'Message' }).fill('NO')
-  await card.getByRole('button', { name: 'Close', exact: true }).click()
+  await card.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(editor.getByRole('button', { name: 'Edit the card', exact: true })).toContainText('NO')
   await editor.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(log).toContainText('Seat 2 was shown: NO')

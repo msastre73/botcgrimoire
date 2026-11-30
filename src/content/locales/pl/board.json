@@ -130,5 +130,6 @@
   "disconnectScreens": "Rozłącz ekrany",
   "cardPlayerName": "Imię gracza",
   "choosePlayer": "Wybierz gracza",
-  "changePlayer": "Zmień gracza"
+  "changePlayer": "Zmień gracza",
+  "notePlayers": "Gracze"
 }

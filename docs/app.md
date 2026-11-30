@@ -152,7 +152,11 @@ both. A tap on its words raises the device's keyboard, and its switch or a tap o
 the token keys, where a second tap on a key takes its token back off. It takes any number of
 tokens, so the tokens alone, which the night sheet asks for more often than any info token, are the
 card with no words. A tap on the felt, or on the keyboard that is up, puts the keyboards away
-before the device is turned to the player. The cross closes the card on a tap.
+before the device is turned to the player. A third keyboard lists the players: one chosen goes
+under the tokens, as This player is names them, or on a token of its own on a card without any.
+The blank card leaves on its cross. A written card closes on its tick, which records it, and its
+arrow wipes it back to what the blank card offers, so a card started wrong is started again
+without leaving it.
 
 Show a card, in More or in a seat's menu, opens the card blank, with neither keyboard up, so
 everything it offers is in view. From a seat it is the card for that seat's player. While it is

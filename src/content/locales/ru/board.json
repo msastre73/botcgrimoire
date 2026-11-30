@@ -130,5 +130,6 @@
   "disconnectScreens": "Отключить экраны",
   "cardPlayerName": "Имя игрока",
   "choosePlayer": "Выберите игрока",
-  "changePlayer": "Сменить игрока"
+  "changePlayer": "Сменить игрока",
+  "notePlayers": "Игроки"
 }

@@ -39,7 +39,9 @@ export interface CardLabels {
   readonly tokens: string
   readonly choosePlayer: string // over the list of players a card can name
   readonly changePlayer: string // a named player, which a tap changes
-  readonly back: string // from that list to the card
+  readonly back: string // from that list to the card, and from the card to what it offers
+  readonly done: string // closes the card as it stands, which records it
+  readonly players: string // the third keyboard: the players, to name one on the card
 }
 
 // A player the card can name: the token the list shows beside them, and the tokens This player
@@ -63,9 +65,10 @@ export interface CardPreset {
   readonly instead?: () => void // done in place of writing, where the card is not the place to fill it
 }
 
-// Which keyboard is up. The blank card opens with neither, so everything it offers is in view: a
+// Which keyboard is up. The blank card opens with none, so everything it offers is in view: a
 // tap on the words raises the device's, and the switch or a tap on a token raises the token keys.
-type Up = 'none' | 'letters' | 'tokens'
+// The players come up over the card, as the list a card about a player chooses from.
+type Up = 'none' | 'letters' | 'tokens' | 'players'
 
 export interface CardProps {
   readonly spec: CardSpec // what the card comes up with
@@ -73,12 +76,13 @@ export interface CardProps {
   readonly answers: readonly (readonly CardPreset[])[] // short answers a tap writes, a row each
   readonly presets: readonly CardPreset[]
   readonly seats: readonly CardSeat[] // the players a card can name
-  readonly onDismiss: () => void
+  readonly onDismiss: () => void // done: the card closes as it stands
+  readonly onCancel: () => void // the cross, from what the empty card offers: nothing was shown
   readonly onChange?: (card: WrittenCard) => void // what the card shows, as it changes
   readonly labels: CardLabels
 }
 
-export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange, labels }: CardProps) => {
+export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onCancel, onChange, labels }: CardProps) => {
   const p = palette
   const insets = useSafeAreaInsets()
   const phone = usePhone()
@@ -109,6 +113,8 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange,
   // that comes up with words still waiting for their token starts with the keys.
   const [up, setUp] = useState<Up>(spec.words !== '' && spec.characters.length === 0 ? 'tokens' : 'none')
   const dock = up === 'tokens'
+  // The players listed over the card, for a preset, a name to change, or the players' keyboard.
+  const listing = choosing?.what ?? (up === 'players' ? 'either' : undefined)
   // Going from the keys to the letters, the keys stay where they are, inert, while the device's
   // keyboard rises over them, and give up only the height it has covered so far: the card and its
   // bar stand still instead of dropping to the foot and climbing back. Once that keyboard has
@@ -230,11 +236,18 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange,
   // A player chosen for a preset writes its card: This player is starts from the player's safe
   // tokens, and with none the keys come up for the Storyteller to type one. Chosen to change the
   // player on the card, only the name changes.
+  // From the players' keyboard, a player goes under the tokens on a card that has one, as This
+  // player is names them, and on a token of their own on a card without.
   const choose = (seat: CardSeat) => {
     const player = { id: seat.id, name: seat.name }
     const now = choosing
     setChoosing(undefined)
-    if (!now) return
+    if (!now) {
+      if (printed.length > 0) setAbout(player)
+      else setNamed(player)
+      setUp('none')
+      return
+    }
     if (!now.preset) {
       if (now.what === 'about') setAbout(player)
       else setNamed(player)
@@ -285,11 +298,16 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange,
       <div ref={root} onPointerDown={(event) => { pressed.current = event.target instanceof Element ? event.target : null }} onClick={tapFelt} onDragStart={(event: DragEvent<HTMLDivElement>) => event.preventDefault()}
         style={{ ...frame, display: 'flex', flexDirection: side ? 'row' : 'column', minHeight: 0, backgroundColor: p.felt }}>
         <View style={[styles.root, { paddingTop: insets.top, paddingBottom: keysUp && !side ? 0 : insets.bottom }]}>
-          {/* Leaves the card; a tap is enough, since nothing on it is kept. First in the card, so
-              the focus lands here as it comes up. */}
+          {/* First in the card, so the focus lands here as it comes up. What the empty card offers
+              is left by the cross, which shows nothing; a card written is closed by the tick, which
+              records it, or taken back to those offers by the arrow, which wipes it. */}
           <View style={[styles.corner, { top: insets.top + space.md, left: space.md }]}>
-            {choosing ? <IconButton icon="back" label={labels.back} onPress={() => setChoosing(undefined)} />
-              : <IconButton icon="close" label={labels.close} onPress={onDismiss} />}
+            {listing ? <IconButton icon="back" label={labels.back} onPress={() => { setChoosing(undefined); if (up === 'players') setUp('none') }} />
+              : offered ? <IconButton icon="close" label={labels.close} onPress={onCancel} />
+                : <>
+                  <IconButton icon="back" label={labels.back} onPress={() => { write({ words: '', characters: [] }); setHeld(undefined); setUp('none') }} />
+                  <IconButton icon="check" label={labels.done} onPress={onDismiss} />
+                </>}
           </View>
           <ScrollView
             onLayout={(event) => {
@@ -299,7 +317,7 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange,
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.content}
           >
-            {choosing ? <Players title={labels.choosePlayer} seats={seats} chosen={choosing.what === 'about' ? about?.id : named?.id} onPick={choose} /> : <>
+            {listing ? <Players title={labels.choosePlayer} seats={seats} chosen={listing === 'about' ? about?.id : listing === 'named' ? named?.id : (about ?? named)?.id} onPick={choose} /> : <>
             <View onLayout={(event) => setWordsHeight(event.nativeEvent.layout.height)} style={{ paddingHorizontal: horizontal }}>
               {/* A tap on the words, or a Tab onto them, is for typing: the letters come up. */}
               <NoteField inputRef={input} value={written} onChange={setWritten} onFocus={() => { if (up !== 'letters') raise('letters') }} onBlur={lettersLeft} style={wordsStyle} label={labels.message} placeholder={placeholder} />
@@ -374,8 +392,8 @@ export const Card = ({ spec, keys, answers, presets, seats, onDismiss, onChange,
   )
 }
 
-// The two keyboards a note is typed from, one up at a time: native radios drawn as a switch of
-// two, so the pair is one tab stop and the arrows move between them. A checked radio fires no
+// The keyboards a card is written from, one up at a time: native radios drawn as a switch, so
+// the set is one tab stop and the arrows move between them. A checked radio fires no
 // change, so a second press on the one that is up is caught as a click and puts it away. From a
 // keyboard a checked radio sends no click either, so its Space and Enter are read as keys.
 const Keyboards = ({ up, labels, onUp }: { readonly up: Up; readonly labels: CardLabels; readonly onUp: (up: Up) => void }) => {
@@ -384,7 +402,7 @@ const Keyboards = ({ up, labels, onUp }: { readonly up: Up; readonly labels: Car
   const [focused, setFocused] = useState<Up>()
   return (
     <div role="radiogroup" aria-label={labels.keyboard} style={{ display: 'flex', borderRadius: radius.control, backgroundColor: palette.feltRaised }}>
-      {([['letters', 'letters', labels.letters], ['tokens', 'token', labels.tokens]] as const).map(([on, icon, label]) => {
+      {([['letters', 'letters', labels.letters], ['tokens', 'token', labels.tokens], ['players', 'player', labels.players]] as const).map(([on, icon, label]) => {
         const checked = up === on
         return (
           <label key={icon} title={label} style={{
@@ -523,7 +541,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-start' },
   cell: { alignItems: 'center', gap: space.md },
   caption: { textAlign: 'center' },
-  corner: { position: 'absolute', zIndex: 1 },
+  corner: { position: 'absolute', zIndex: 1, flexDirection: 'row', gap: space.sm },
   offers: { alignItems: 'center', marginTop: card.wordsGap, gap: space.sm, paddingHorizontal: space.md },
   // The bar sits on the felt over the keys.
   bar: { flexDirection: 'row', alignItems: 'center', paddingVertical: space.sm },

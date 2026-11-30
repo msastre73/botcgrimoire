@@ -127,5 +127,6 @@
   "disconnectScreens": "断开屏幕",
   "cardPlayerName": "玩家名字",
   "choosePlayer": "选择一名玩家",
-  "changePlayer": "更换玩家"
+  "changePlayer": "更换玩家",
+  "notePlayers": "玩家"
 }

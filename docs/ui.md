@@ -320,9 +320,9 @@ under the token is set as large as the words: who it is about is half of what th
 count of a note's length shows only while the letters are up, never on the card a player reads.
 
 The card has no second state for showing: the Storyteller puts the keyboards away with a tap on
-the felt and turns the device round. Its only controls are then the cross in the top corner and
-the keyboard switch at the foot, and neither says anything about the game. The cross closes on a
-tap, as Escape does. The keys are printed tokens grouped under their team's label, a chosen one
+the felt and turns the device round. Its only controls are then the arrow and the tick in the top
+corner, or the cross on the blank card, and the keyboard switch at the foot, and none says anything
+about the game. The tick closes on a tap, as Escape does. The keys are printed tokens grouped under their team's label, a chosen one
 ringed and checked.
 
 A card about a player starts from that player's seat. The first row of the seat's menu turns in

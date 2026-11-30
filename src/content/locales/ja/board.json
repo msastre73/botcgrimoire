@@ -127,5 +127,6 @@
   "disconnectScreens": "画面の接続を切る",
   "cardPlayerName": "プレイヤー名",
   "choosePlayer": "プレイヤーを選択",
-  "changePlayer": "プレイヤーを変更"
+  "changePlayer": "プレイヤーを変更",
+  "notePlayers": "プレイヤー"
 }

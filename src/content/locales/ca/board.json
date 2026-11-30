@@ -128,5 +128,6 @@
   "disconnectScreens": "Desconnecta les pantalles",
   "cardPlayerName": "Nom de jugador",
   "choosePlayer": "Tria un jugador",
-  "changePlayer": "Canvia el jugador"
+  "changePlayer": "Canvia el jugador",
+  "notePlayers": "Jugadors"
 }
