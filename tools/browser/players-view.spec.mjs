@@ -105,7 +105,15 @@ test('the players\' view follows the game, hides every character, and shows each
   const hint = page.getByText('Tap a token or a reminder to reveal it to the players', { exact: true })
   await expect(hint).toBeVisible()
   await expect(seat(page, 1)).not.toHaveAttribute('aria-label', /^Reveal /)
+  // Until then the ending is as it always was, the actions under the result; after it they move
+  // under Undo, and the middle is the grimoire's.
+  const words = await page.getByRole('status').filter({ hasText: 'Evil wins' }).boundingBox()
+  expect((await button(page, 'Play again').boundingBox()).y).toBeGreaterThan(words.y)
   await button(page, 'Start revealing').click()
+  const undo = await button(page, 'Undo').boundingBox()
+  const playAgain = await button(page, 'Play again').boundingBox()
+  expect(Math.abs(playAgain.x - undo.x)).toBeLessThan(8)
+  expect(playAgain.y).toBeGreaterThan(undo.y + undo.height)
   await expect(hint).toHaveCount(0)
   await expect(button(page, 'Start revealing')).toHaveCount(0)
   await expect(page.getByRole('status').filter({ hasText: 'Evil wins' })).toHaveCount(0)

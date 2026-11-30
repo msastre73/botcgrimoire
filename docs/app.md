@@ -235,15 +235,15 @@ block. It ends with Done alone: the Storyteller records the death.
 
 End game asks who won, good or evil. The app never detects a win.
 
-A finished game offers three things in a column under Undo: Play again, Replay and Home. Show a card, in
+A finished game offers three things under the result: Play again, Replay and Home. Show a card, in
 the toolbar and in a seat's menu, and More go, since nothing is left to show or arrange, and Undo
 stays, the way back from a wrong winner. Home leaves without asking, as there is nothing to resume.
 
-While a players' view is open, in a window on this device or on another screen, the result
-offers Start revealing, with a line saying a tap reveals a token or a reminder. With none open
-there is no one to reveal to, so the board stays as it ended. Starting the reveal clears the
-middle of both screens, the result moving to the plaque, so the table watches the grimoire turned
-up a seat at a time. Every token is then grey on the Storyteller's board, and a tap on one turns
+While a players' view is open, in a window on this device or on another screen, Start revealing
+leads those three, with a line saying a tap reveals a token or a reminder. With none open there
+is no one to reveal to, so the ending is as it always was. Starting the reveal clears the middle
+of both screens, the result moving to the plaque and the three actions to a column under Undo, so
+the table watches the grimoire turned up a seat at a time. Every token is then grey on the Storyteller's board, and a tap on one turns
 it up; once it is up, a tap opens the seat's menu as before. A reminder is grey too, and a tap
 turns it up with its seat, after which a tap takes it off as ever. Reveal all, in the toolbar's
 corner beside the players' view, turns up the rest. The reveal is not an edit

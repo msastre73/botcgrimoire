@@ -58,7 +58,7 @@ import { ConnectScreen } from './ConnectScreen'
 import { PlayersButton } from './PlayersButton'
 import { usePlayersSnapshot } from './usePlayersSnapshot'
 import { isWatched, shareSnapshot, subscribeViewers } from './viewers'
-import { GameOverActions, StartReveal, revealRoom } from './GameOverActions'
+import { GameOverActions, GameOverColumn, actionsRoom } from './GameOverActions'
 import { fitsUnder } from './victory'
 
 export interface BoardHistoryProps {
@@ -231,10 +231,10 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   const live = !b.lookingBack
   const seatCount = b.view?.seats.length ?? 0
   const stripCount = b.view ? b.view.loose.length + b.view.grants.length : 0
-  // A finished game's actions stand under Undo, and the ring keeps clear of the whole column.
+  // While the reveal runs a finished game's actions stand under Undo, and the ring keeps clear of the column.
   const over = b.board?.clock.phase === 'over' && !b.lookingBack
   const [actionsHeight, setActionsHeight] = useState(3 * touch + 2 * space.xxs + 2 * (space.xxs + hairline))
-  const corner = over ? undoSize + space.xs + actionsHeight : undoSize
+  const corner = over && b.revealing ? undoSize + space.xs + actionsHeight : undoSize
   const measures = useMemo(() => ({ width: availableWidth, height: availableHeight, landscape, live, corner,
     reserved: reservedWidth, toolbar: live ? toolbarSize : exitSize, bluffs: bluffsSize, clockHeight, seats: seatCount, strip: stripCount }),
   [availableWidth, availableHeight, landscape, live, corner, reservedWidth, toolbarSize, exitSize, bluffsSize, clockHeight, seatCount, stripCount])
@@ -243,18 +243,23 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   const places = useMemo(() => b.view?.seats.map(seat => seat.place) ?? [], [b.view])
   const free = isFree(places)
   const placed = useCallback((at: RingGeometry) => free ? { ...at, positions: layoutPositions(at, places, seatMetrics) } : at, [free, places])
-  // With a players' view open, a finished game offers Start revealing under the result where the
-  // middle holds both. On a phone, or where the middle is too small, it docks at the foot, and a
-  // board on its side then gives its foot up to it as a portrait one always does. Once the reveal
-  // begins the middle clears, so the table watches the grimoire.
+  // A finished game's actions go under the result where the middle holds them both. On a phone,
+  // in thumb reach, or where the middle is too small, they dock at the foot, and a board on its
+  // side then gives its foot up to them as a portrait one always does. With a players' view open
+  // Start revealing leads them; once the reveal begins the middle clears for the grimoire, and the
+  // actions move under Undo.
   const winner = b.board?.clock.phase === 'over' ? b.board.result?.winner : undefined
   const watched = useSyncExternalStore(subscribeViewers, () => isWatched(id), () => false)
   const offerReveal = over && watched && !b.revealing
-  const revealCentred = useMemo(() => offerReveal && !!winner && !phone
-    && fitsUnder(centreBoxes(placed(opened.ring), seatMetrics, resultWidth), revealRoom), [offerReveal, winner, phone, placed, opened])
-  const actionsDocked = offerReveal && !revealCentred
+  const settled = over && !b.revealing
+  const actionsCentred = useMemo(() => settled && !!winner && !phone
+    && fitsUnder(centreBoxes(placed(opened.ring), seatMetrics, resultWidth), actionsRoom(offerReveal)), [settled, winner, phone, placed, opened, offerReveal])
+  const actionsDocked = settled && !actionsCentred
   const footDocked = actionsDocked && landscape
-  const geometry = useMemo(() => footDocked ? boardGeometry({ ...measures, foot: true }) : opened, [footDocked, measures, opened])
+  // Docked actions taller than the foot's band, as with Start revealing above them, push the ring up.
+  const [dockHeight, setDockHeight] = useState(0)
+  const geometry = useMemo(() => footDocked ? boardGeometry({ ...measures, foot: true, dock: dockHeight + space.md })
+    : actionsDocked ? boardGeometry({ ...measures, dock: dockHeight + space.md }) : opened, [footDocked, actionsDocked, dockHeight, measures, opened])
   const ring = useMemo(() => placed(geometry.ring), [placed, geometry.ring])
   const resultBoxes = useMemo(() => centreBoxes(ring, seatMetrics, resultWidth), [ring])
   // A laid-out room may have a seat in its middle, so the vote goes where none is, or to the foot.
@@ -397,7 +402,9 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
     onLoose={openLoose} looseDisabled={looseChoices(board.script).length === 0}
     onHistory={openHistory} historyDisabled={b.chapters.length === 0} onPlayers={openPlayers} onPlayersElsewhere={openConnect} onEnd={openEnd} onHome={askHome}
     />
-  const startReveal = <StartReveal t={t} onStart={b.startReveal} />
+  // A finished game leaves nothing to resume, so its Home leaves without asking.
+  const actions = <GameOverActions t={t} {...(offerReveal ? { onStartReveal: b.startReveal } : {})}
+    onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome} />
 
   const table = (
     <View
@@ -452,7 +459,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
           </View>
           {winner && !revealing ? <VictoryAnnouncement winner={winner} label={t(winner === 'good' ? 'board.goodWins' : 'board.evilWins')}
             boxes={resultBoxes} band={ring.band} left={(columnWidth - geometry.band.width) / 2}
-            {...(revealCentred ? { actions: { node: startReveal, room: revealRoom } } : {})}
+            {...(actionsCentred ? { actions: { node: actions, room: actionsRoom(offerReveal) } } : {})}
             top={geometry.fitted ? 0 : utilitiesHeight} /> : null}
         </View>
 
@@ -516,12 +523,14 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
           hint={seatCount > 1 ? chosenSeat !== undefined ? t('board.arrangeChosen', { name: board.seats.find(seat => seat.id === chosenSeat)?.name ?? '' })
             : t('board.arrangeHint') : undefined}
           style={[styles.dockedPanel, { left: insets.left + (availableWidth - dockWidth) / 2, width: dockWidth, bottom: insets.bottom + space.xs }]} /> : null}
-        {actionsDocked ? <StartReveal t={t} docked onStart={b.startReveal}
-          style={[styles.dockedPanel, styles.dockedActions, { left: insets.left, right: insets.right, bottom: insets.bottom + space.md }]} /> : null}
-        {/* A finished game leaves nothing to resume, so its Home leaves without asking. */}
-        {live && over ? <View onLayout={event => setActionsHeight(event.nativeEvent.layout.height)}
+        {actionsDocked ? <View onLayout={event => setDockHeight(event.nativeEvent.layout.height)} pointerEvents="box-none"
+          style={[styles.dockedPanel, styles.dockedActions, { left: insets.left, right: insets.right, bottom: insets.bottom + space.md }]}>
+          <GameOverActions t={t} docked {...(offerReveal ? { onStartReveal: b.startReveal } : {})}
+            onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome} />
+        </View> : null}
+        {revealing ? <View onLayout={event => setActionsHeight(event.nativeEvent.layout.height)}
           style={[styles.floatingToolbar, { top: insets.top + space.md + undoSize + space.xs, left: insets.left + space.md }]}>
-          <GameOverActions t={t} onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome} />
+          <GameOverColumn t={t} onPlayAgain={b.playAgain} onReplay={b.enterReplay} onHome={b.goHome} />
         </View> : null}
         {/* A finished game needs neither Show a card nor More: what it offers is under the result. */}
         {live && !over ? <View onLayout={event => {
@@ -535,7 +544,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
           setToolbarSize(sameSize({ width, height }))
         }} style={[styles.floatingToolbar, styles.edge, { top: insets.top + space.md, right: insets.right + space.md }]}>
           <PlayersButton t={t} onHere={openPlayers} onElsewhere={openConnect} />
-          {revealing ? <EdgeButton icon="show" label={t('board.revealAll')} onPress={() => b.reveal(veiled)} disabled={veiled.length === 0} /> : null}
+          {revealing ? <EdgeButton icon="token" label={t('board.revealAll')} onPress={() => b.reveal(veiled)} disabled={veiled.length === 0} /> : null}
         </View> : null}
         {/* Alone in its corner, away from Show a card and More: nothing puts an undone action
             back, so a tap aimed at another control must never land here. */}

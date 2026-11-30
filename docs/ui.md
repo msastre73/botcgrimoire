@@ -353,14 +353,16 @@ result at once, and the rest is only the way out: the loser greys as a dead toke
 glides to where the result shows and fades as its words rise.
 
 The result of End game shows at the ring's centre without covering any token or name, and never
-blocks or dims the board. In replay the seats are read only. Play again, Replay and Home stand
-in a column of glyphs under Undo, in the toolbar's frame, so the middle is left to the result and
-the ring keeps clear of the column as it does of Undo. Start revealing sits under the result
-where the middle holds it as well. On a phone it always docks at the foot, so it is in the same
-place every game whatever the table's size, and the bluffs and the plaque step aside for it. On a
-wider screen it docks there only when the middle is too small, and a board on its side then gives
-its foot up to it, as a portrait one always keeps it. Once the reveal starts the result leaves
-the middle and the plaque reads it in place of the phase.
+blocks or dims the board. In replay the seats are read only. Play again, Replay and Home sit
+under the result where the middle holds them as well, with Start revealing above them while it is
+offered. On a phone they always dock at the foot in a compact row, Play again first and Start
+revealing over the row, so they are in the same place every game whatever the table's size; the
+bluffs and the plaque step aside for them, and the ring rises clear of whatever is docked. On a
+wider screen they dock there only when the middle is too small, and a board on its side then
+gives its foot up to them, as a portrait one always keeps it. Once the reveal starts the result
+leaves the middle and the plaque reads it in place of the phase, and the three actions stand as
+glyphs in a column under Undo, in the toolbar's frame, which the ring keeps clear of as it does of
+Undo. Start revealing and Reveal all wear the token glyph, since the eye is Show a card's.
 
 A token not yet turned up after the ending is drawn fully grey, dead or alive, so its side does not
 show before it is revealed, and it turns to its colours on the tap that reveals it.
